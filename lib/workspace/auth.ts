@@ -42,6 +42,14 @@ export async function setSession(token: string) {
     maxAge: sessionAge,
   });
 }
+export async function revokeSession() {
+  const jar = await cookies();
+  const token = jar.get(sessionCookie)?.value;
+  if (token) await (await workspaceDatabase()).query(
+    "DELETE FROM pg_workspace_sessions WHERE token_hash=$1", [digest(token)],
+  );
+  jar.delete(sessionCookie);
+}
 export async function accountForSession() {
   const token = (await cookies()).get(sessionCookie)?.value;
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;

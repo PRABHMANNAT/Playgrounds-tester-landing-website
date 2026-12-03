@@ -7,6 +7,8 @@ const config: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
+      { source: "/login", destination: "/sign-in", permanent: false },
+      { source: "/signup", destination: "/join", permanent: false },
       { source: "/sample-report", destination: "/#how-it-works", permanent: true },
       { source: "/how-it-works", destination: "/#how-it-works", permanent: true },
     ];

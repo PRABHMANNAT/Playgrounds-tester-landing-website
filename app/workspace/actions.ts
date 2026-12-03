@@ -1,7 +1,7 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import {
@@ -10,10 +10,11 @@ import {
   digest,
   hashPassword,
   newToken,
-  sessionCookie,
+  revokeSession,
   setSession,
   verifyPassword,
 } from "@/lib/workspace/auth";
+import { founderStart, localFounderMode } from "@/lib/workspace/founder-product";
 import { workspaceDatabase } from "@/lib/workspace/store";
 import { outcomes, stages, type FormReply } from "@/lib/workspace/types";
 
@@ -97,6 +98,7 @@ export async function authenticate(
   } catch {
     return unavailable;
   }
+  if (localFounderMode && founderStart) redirect(founderStart);
   if (mode === "join")
     redirect(
       question ? "/workspace?joined=with-question" : "/workspace?joined=new",
@@ -109,15 +111,7 @@ export async function authenticate(
 }
 
 export async function signOut() {
-  const jar = await cookies(),
-    token = jar.get(sessionCookie)?.value;
-  if (token)
-    await (
-      await workspaceDatabase()
-    ).query("DELETE FROM pg_workspace_sessions WHERE token_hash=$1", [
-      digest(token),
-    ]);
-  jar.delete(sessionCookie);
+  await revokeSession();
   redirect("/sign-in");
 }
 

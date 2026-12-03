@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ScanLine, Telescope, Video } from "lucide-react";
+import { founderStart, localFounderMode, productLogin } from "@/lib/workspace/founder-product";
 import { accountForSession } from "@/lib/workspace/auth";
 import { AccountForm } from "./AccountForm";
 import "./workspace.css";
@@ -12,8 +13,10 @@ export async function EntryPage({
   join: boolean;
   fromDemo: boolean;
 }) {
+  const login = productLogin(join, fromDemo);
+  if (login) redirect(login);
   if (await accountForSession())
-    redirect(fromDemo ? "/workspace?question=signup" : "/workspace");
+    redirect(localFounderMode && founderStart ? founderStart : fromDemo ? "/workspace?question=signup" : "/workspace");
   return (
     <main id="main" className="ws-entry pg-wrap">
       <div className="ws-entry-copy">

@@ -6,6 +6,12 @@ A Next.js marketing website and private founder workspace for product and market
 
 Use Node.js 22, install dependencies with `npm ci`, and run `npm run dev`. Open the URL printed by Next.js. A local workspace uses embedded PostgreSQL in the ignored `.workspace-data/` directory. Use a dedicated `WORKSPACE_DATA_DIR` for an isolated test instance. Each local database supports a single running application process.
 
+## Connect the founder product locally
+
+Use `http://localhost:5188` for this site and `http://localhost:5189` for the founder app. In this site's `.env.local`, set `FOUNDER_PRODUCT_ORIGIN=http://localhost:5189` and `LOCAL_FOUNDER_ACCOUNTS=true`. In the founder app's `.env.local`, set `PLAYGROUND_LOCAL_LANDING_ORIGIN=http://localhost:5188` in a development environment without Supabase. Run `npm run dev -- --port 5188` here and start the founder app on 5189. Use the hostname `localhost` consistently so both ports receive the local session cookie.
+
+Join from the homepage, answer the startup questions and open the founder dashboard. This mode saves each account's answers in the landing database. On deployment, set `FOUNDER_PRODUCT_ORIGIN` to the founder application's HTTPS origin. Join and Sign in then use the founder app's Supabase authentication and context store. The local account database is independent of Supabase.
+
 ## Deploy to your existing Vercel project
 
 1. Import this Next.js directory or deploy it from the Vercel project assigned to `tryplayground.net`. Use the Node.js 22 runtime.

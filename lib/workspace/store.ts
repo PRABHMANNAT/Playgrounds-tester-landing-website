@@ -21,6 +21,10 @@ CREATE TABLE IF NOT EXISTS pg_workspace_sessions (
   token_hash text PRIMARY KEY, account_id uuid NOT NULL REFERENCES pg_workspace_accounts(id) ON DELETE CASCADE,
   expires_at timestamptz NOT NULL
 );
+CREATE TABLE IF NOT EXISTS pg_workspace_founder_context (
+  account_id uuid PRIMARY KEY REFERENCES pg_workspace_accounts(id) ON DELETE CASCADE,
+  data jsonb NOT NULL, completed boolean NOT NULL DEFAULT false
+);
 CREATE TABLE IF NOT EXISTS pg_workspace_questions (
   id uuid PRIMARY KEY, account_id uuid NOT NULL REFERENCES pg_workspace_accounts(id) ON DELETE CASCADE,
   title text NOT NULL, stage text NOT NULL DEFAULT 'To investigate', evidence text NOT NULL DEFAULT '',
