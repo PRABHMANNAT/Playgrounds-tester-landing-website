@@ -13,7 +13,7 @@ import {
   Telescope,
   Video,
 } from "lucide-react";
-import { DemoConsole } from "@/components/demo/DemoConsole";
+import { WorkspacePreview } from "@/components/demo/WorkspacePreview";
 import { Mark } from "@/components/ui/Primitives";
 import { siteDescription, siteOrigin } from "@/lib/site";
 
@@ -59,7 +59,7 @@ export default function Home() {
           </div>
         </div>
         <div className="pg-console-wrap">
-          <DemoConsole compact />
+          <WorkspacePreview />
         </div>
       </section>
       <section
