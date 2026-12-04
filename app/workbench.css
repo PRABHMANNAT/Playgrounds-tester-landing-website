@@ -35,7 +35,6 @@ body {
 .pg-button,
 .pg-inline,
 .pg-kicker,
-.pg-category,
 .pg-navjoin {
   display: flex;
   align-items: center;
@@ -130,7 +129,6 @@ body {
 .pg-intro {
   text-align: center;
 }
-.pg-category,
 .pg-kicker {
   justify-content: center;
   gap: 9px;
@@ -141,15 +139,8 @@ body {
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
-.pg-category span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #55764b;
-  box-shadow: 0 0 0 3px #dae5c9;
-}
 .pg-intro h1 {
-  margin: 14px auto 16px;
+  margin: 0 auto 16px;
   color: #172a23;
   font-size: clamp(3.1rem, 6.2vw, 6.55rem);
   line-height: 1.01;
@@ -508,12 +499,9 @@ body {
     padding-top: 41px;
     padding-bottom: 34px;
   }
-  .pg-category {
-    font-size: 0.66rem;
-  }
   .pg-intro h1 {
     font-size: clamp(2.9rem, 12.1vw, 4.4rem);
-    margin: 13px auto 16px;
+    margin: 0 auto 16px;
     max-width: 9em;
     text-wrap: balance;
   }

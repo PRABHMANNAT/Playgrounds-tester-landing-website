@@ -38,9 +38,6 @@ export default function Home() {
       <section className="pg-hero" aria-labelledby="home-title">
         <div className="pg-valley" aria-hidden="true" />
         <div className="pg-intro pg-wrap">
-          <div className="pg-category">
-            <span aria-hidden="true" /> Product &amp; market research
-          </div>
           <h1 id="home-title">
             Know what to <em>test next.</em>
           </h1>
