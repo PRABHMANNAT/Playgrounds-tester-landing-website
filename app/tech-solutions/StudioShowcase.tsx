@@ -15,7 +15,7 @@ const serviceTiming = [6500, 6500, 6500, 6500, 6500, 6500] as const;
 const capabilities: { label: string; mark: CapabilityMarkName; target: string }[] = [
   { label: "Websites", mark: "website", target: "project" },
   { label: "Online stores", mark: "store", target: "project" },
-  { label: "Software & SaaS", mark: "software", target: "new-product" },
+  { label: "Enterprise software", mark: "software", target: "new-product" },
   { label: "AI tools & chatbots", mark: "ai", target: "project" },
   { label: "AI receptionists", mark: "voice", target: "data-ai" },
   { label: "Automations", mark: "automation", target: "data-ai" },
@@ -57,10 +57,10 @@ export function WebsiteShowcase() {
   const { root, resting } = useAutoplay(portfolioTiming);
   return (
     <section id="website-showcase" className={styles.portfolio} aria-labelledby="websites-title">
-      <h2 id="websites-title">Software we’ve delivered.</h2>
-      <p>We’ve built websites and custom software for <strong>250+ businesses worldwide</strong>, helping clients save thousands in hiring costs.</p>
+      <h2 id="websites-title">Software and website examples</h2>
+      <p>Explore portfolio concepts across finance dashboards, public websites and online stores.</p>
       <div ref={root} className={styles.rails} data-resting={resting}>
-        <div className={styles.rail} role="region" aria-label="Delivered projects" tabIndex={0}>
+        <div className={styles.rail} role="region" aria-label="Portfolio examples" tabIndex={0}>
           <div className={styles.projectTrack} style={{ animationDuration: `${projects.length * 10}s` }}>
             {[false, true].map(duplicate => (
               <div key={String(duplicate)} className={styles.projectGroup} aria-hidden={duplicate || undefined}>

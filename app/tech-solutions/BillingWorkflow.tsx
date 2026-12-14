@@ -21,7 +21,7 @@ const stages = [
 
 export function BillingWorkflow() {
   return (
-    <section className={styles.buildApproach} id="billing" aria-labelledby="billing-title">
+    <section className={`${styles.buildApproach} ${styles.billingWorkflow}`} id="billing" aria-labelledby="billing-title">
       <div className={styles.buildCopy}>
         <h2 id="billing-title">Supplier invoicing and billing</h2>
         <p>Build a clear path from invoice to payment for medical suppliers, clinical research organisations and other teams with complex billing rules.</p>

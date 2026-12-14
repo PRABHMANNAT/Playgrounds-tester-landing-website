@@ -70,7 +70,7 @@ export default function RootLayout({
         </a>
         <SiteHeader />
         {children}
-        <SiteFooter year={new Date().getFullYear()} />
+        <SiteFooter />
         <Enhancements />
       </body>
     </html>

@@ -40,11 +40,11 @@ Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. To test
 
 `lib/analytics.ts` dispatches provider-neutral browser events, including demo completion, signup and first saved question. The default build sends no interaction data to a third-party analytics provider.
 
-The reusable Software Solutions portfolio artwork and reels are from the [Webstell Studio source repository](https://github.com/PRABHMANNAT/webstell). The project dialog follows Webstell’s three-option flow and uses Playground’s contact inbox and Australian WhatsApp number.
+The Software Solutions portfolio previews, capability artwork and reels are from the [Webstell Studio source repository](https://github.com/PRABHMANNAT/webstell). Project images are presented as studio concepts. The project dialog follows Webstell’s three-option flow and uses Playground’s contact inbox and the supplied Australian WhatsApp number.
 
 ## Homepage presentation
 
-The homepage uses an original paper-and-cloud composition, a light research board, four dimensional product icons, and a Sherlock recruitment demonstration. Marketing headings use a system serif; product interfaces retain the local Manrope font. The Software Solutions page leads with enterprise invoicing and supplier billing, followed by portals, integrations, modernisation and workflow automation. Its enquiry form uses the confirmed-delivery contact endpoint.
+The homepage uses an original paper-and-cloud composition, a light research board, four dimensional product icons, and a Sherlock recruitment demonstration. Marketing headings use a system serif; product interfaces retain the local Manrope font. Software Solutions leads with a supplier billing workflow and includes a capabilities grid, portfolio, service details, delivery approach and FAQ. Its enquiry form uses the confirmed-delivery contact endpoint.
 
 - `app/SherlockDemo.tsx` adapts the product app's profile-scanning sequence. `app/SherlockPress.tsx` reuses its conveyor artwork in blue and peach. Profiles are illustrative; the homepage does not run searches or send invitations.
 - `app/useAutoplay.ts` suspends both loops offscreen, in hidden tabs, when paused, or under reduced motion. Sherlock displays completed example matches when reduced motion is requested.
