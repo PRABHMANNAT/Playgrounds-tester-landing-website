@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { load } from 'cheerio';
 
 test('the tech hostname serves Software Solutions directly at its root', async ({ request }) => {
   const headers = { Host: 'tech.tryplayground.net' };
@@ -8,6 +9,10 @@ test('the tech hostname serves Software Solutions directly at its root', async (
   const html = await homepage.text();
   expect(html).toContain('<title>Software Solutions | Playground</title>');
   expect(html).toContain('id="project-title"');
+  const techHeader = load(html)('header.pg-header');
+  expect(techHeader.find('nav, .pg-signin, .pg-navjoin, .pg-menu')).toHaveLength(0);
+  expect(techHeader.find('.pg-navbar > a').attr('href')).toBe('/');
+  expect(techHeader.find('.pg-navbar > button').attr('aria-label')).toBe('Discuss your project');
 
   const previousUrl = await request.get('/tech-solutions?source=legacy', { headers, maxRedirects: 0 });
   expect(previousUrl.status()).toBe(307);
@@ -18,7 +23,9 @@ test('the tech hostname serves Software Solutions directly at its root', async (
   expect(otherPage.headers().location).toBe('https://tryplayground.net/schedule-project');
   const landingHomepage = await request.get('/', { maxRedirects: 0 });
   expect(landingHomepage.status()).toBe(200);
-  expect(await landingHomepage.text()).not.toContain('<title>Software Solutions | Playground</title>');
+  const mainSite = load(await landingHomepage.text());
+  expect(mainSite('title').text()).not.toBe('Software Solutions | Playground');
+  expect(mainSite('header.pg-header a.pg-signin')).toHaveLength(1);
 });
 
 test('tech solutions helps visitors choose a starting point and reach the enquiry form', async ({ page }) => {

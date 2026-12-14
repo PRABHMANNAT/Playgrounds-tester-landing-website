@@ -13,8 +13,33 @@ const pages = [
   ["/about", "About"],
 ];
 
+function HomeLink({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link href="/" className="pg-lockup" aria-label="Playground home" onClick={onClick}>
+      <Mark />
+      playground
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const path = "/" + useSelectedLayoutSegments().join("/");
+
+  if (path === "/tech-home") {
+    return (
+      <header className="pg-header">
+        <div className="pg-navbar">
+          <HomeLink />
+          <ProjectConversation compact messageHref="#project" />
+        </div>
+      </header>
+    );
+  }
+
+  return <MarketingHeader path={path} />;
+}
+
+function MarketingHeader({ path }: { path: string }) {
   const projectsPage = path === "/tech-solutions" || path === "/contact";
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -54,15 +79,7 @@ export function SiteHeader() {
       }}
     >
       <div className="pg-navbar">
-        <Link
-          href="/"
-          className="pg-lockup"
-          aria-label="Playground home"
-          onClick={closeMenus}
-        >
-          <Mark />
-          playground
-        </Link>
+        <HomeLink onClick={closeMenus} />
         <nav className="pg-toplinks" aria-label="Main navigation">
           {links}
           {path === "/" && <details className="pg-research-menu" ref={research}>

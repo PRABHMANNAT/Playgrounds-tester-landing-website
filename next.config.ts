@@ -14,12 +14,14 @@ const config: NextConfig = {
   devIndicators: false,
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", has: [...techHost], destination: "/tech-solutions" }],
+      beforeFiles: [{ source: "/", has: [...techHost], destination: "/tech-home" }],
     };
   },
   async redirects() {
     return [
       { source: "/tech-solutions", has: [...techHost], destination: "/", permanent: false },
+      { source: "/tech-home", has: [...techHost], destination: "/", permanent: false },
+      { source: "/tech-home", destination: "/tech-solutions", permanent: false },
       {
         // Serve the Software Solutions page, its public assets and its enquiry endpoint.
         source: "/:path((?!(?:tech-solutions|_next|brand|fonts|research)(?:/|$)|(?:api/contact|opengraph-image|favicon\\.ico)$).+)",
