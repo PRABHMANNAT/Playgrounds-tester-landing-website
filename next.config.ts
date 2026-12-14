@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const techHost = [{ type: "host", value: "tech\\.tryplayground\\.com" }] as const;
+
 const config: NextConfig = {
   outputFileTracingExcludes: {
     "/*": [".workspace-data/**", "test-results/**",
@@ -12,6 +14,14 @@ const config: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
+      { source: "/", has: [...techHost], destination: "/tech-solutions", permanent: false },
+      {
+        // Serve the Software Solutions page, its public assets and its enquiry endpoint.
+        source: "/:path((?!(?:tech-solutions|_next|brand|fonts|research)(?:/|$)|(?:api/contact|opengraph-image|favicon\\.ico)$).+)",
+        has: [...techHost],
+        destination: "https://tryplayground.net/:path",
+        permanent: false,
+      },
       { source: "/login", destination: "/sign-in", permanent: false },
       { source: "/signup", destination: "/join", permanent: false },
       { source: "/sample-report", destination: "/#how-it-works", permanent: true },
