@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const techHost = [{ type: "host", value: "tech\\.tryplayground\\.com" }] as const;
+const techHost = [{ type: "host", value: "tech\\.tryplayground\\.net" }] as const;
 
 const config: NextConfig = {
   outputFileTracingExcludes: {
