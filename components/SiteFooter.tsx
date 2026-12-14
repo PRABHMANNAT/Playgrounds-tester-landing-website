@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { Mark } from "@/components/ui/Primitives";
 
 const groups = [
@@ -20,11 +23,14 @@ const groups = [
   ] },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ year }: { year: number }) {
+  const section = useSelectedLayoutSegment();
+  const softwarePage = section === "tech-home" || section === "tech-solutions";
+
   return (
-    <footer className="pg-footer">
+    <footer className={softwarePage ? "pg-footer pg-footer-compact" : "pg-footer"}>
       <div className="pg-wrap">
-        <div className="pg-footgrid">
+        {!softwarePage && <div className="pg-footgrid">
           <div>
             <Link className="pg-lockup" href="/">
               <Mark />
@@ -42,9 +48,9 @@ export function SiteFooter() {
               ))}
             </div>
           ))}
-        </div>
+        </div>}
         <div className="pg-footbase">
-          <span>© {new Date().getFullYear()} Playground</span>
+          <span>© {year} Playground</span>
           <div>
             {[
               ["Privacy", "/privacy"],

@@ -7,12 +7,15 @@ test('the tech hostname serves Software Solutions directly at its root', async (
   const homepage = await request.get('/', { headers, maxRedirects: 0 });
   expect(homepage.status()).toBe(200);
   const html = await homepage.text();
-  expect(html).toContain('<title>Software Solutions | Playground</title>');
+  expect(html).toContain('<title>Enterprise Software Solutions | Playground</title>');
   expect(html).toContain('id="project-title"');
-  const techHeader = load(html)('header.pg-header');
+  const techSite = load(html);
+  const techHeader = techSite('header.pg-header');
   expect(techHeader.find('nav, .pg-signin, .pg-navjoin, .pg-menu')).toHaveLength(0);
   expect(techHeader.find('.pg-navbar > a').attr('href')).toBe('/');
   expect(techHeader.find('.pg-navbar > button').attr('aria-label')).toBe('Discuss your project');
+  expect(techSite('footer a[href="/privacy"]')).toHaveLength(1);
+  expect(techSite('main, footer').text()).not.toMatch(/\bstartups?\b/i);
 
   const previousUrl = await request.get('/tech-solutions?source=legacy', { headers, maxRedirects: 0 });
   expect(previousUrl.status()).toBe(307);
@@ -24,30 +27,30 @@ test('the tech hostname serves Software Solutions directly at its root', async (
   const landingHomepage = await request.get('/', { maxRedirects: 0 });
   expect(landingHomepage.status()).toBe(200);
   const mainSite = load(await landingHomepage.text());
-  expect(mainSite('title').text()).not.toBe('Software Solutions | Playground');
+  expect(mainSite('title').text()).not.toBe('Enterprise Software Solutions | Playground');
   expect(mainSite('header.pg-header a.pg-signin')).toHaveLength(1);
+  expect(mainSite('footer a[href="/startup-graveyard"]')).toHaveLength(1);
 });
 
-test('tech solutions helps visitors choose a starting point and reach the enquiry form', async ({ page }) => {
+test('tech solutions leads with enterprise billing and retains broader engineering services', async ({ page }) => {
   await page.goto('/tech-solutions');
-  await expect(page.getByRole('heading', { name: 'The right engineers for your next launch.' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Get found locally' })).toBeVisible();
-  await expect(page.locator('#website-showcase + figure')).toContainText('Gagan');
-  await expect(page.locator('[aria-labelledby="finder-title"] article p strong')).toHaveCount(3);
-  await expect(page.locator('#project-title')).toHaveText('Let’s plan your launch.');
-  const retail = page.getByRole('article', { name: 'Retail POS & inventory management' });
-  await expect(retail).toContainText('Cin7');
-  await expect(retail.getByRole('listitem')).toHaveCount(4);
-  await expect(retail.getByRole('listitem').first()).toHaveText('Connect your point of sale, inventory and online store.');
-  await expect(page.locator('#services article').last()).toHaveAttribute('id', 'retail-systems');
-  await expect(page.locator('#data-ai + #retail-systems img')).toHaveAttribute('src', /service-retail/);
-  await expect(page.locator('#services article li')).toHaveCount(16);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Custom software for complex operations');
+  await page.getByRole('link', { name: 'Explore billing software' }).click();
+  await expect(page).toHaveURL(/#billing$/);
+  const billing = page.getByRole('region', { name: 'Supplier invoicing and billing' });
+  await expect(billing.getByRole('heading', { level: 3 })).toHaveText([
+    'Create and check invoices', 'Route approvals', 'Reconcile payments',
+  ]);
+  await expect(billing).toContainText('study, sponsor or cost centre');
+  const services = page.getByRole('region', { name: 'What else we build' });
+  await expect(services.getByRole('heading', { level: 3 })).toHaveText([
+    'Portals and internal tools', 'Integrations and reporting', 'Modernise existing software', 'Workflow automation',
+  ]);
   await expect(page.locator('main').getByRole('link', { name: 'Book a discovery call', exact: true })).toHaveAttribute('href', '/schedule-project');
-  await page.getByRole('link', { name: 'Tell us what you need' }).click();
+  await page.getByRole('link', { name: 'Discuss your workflow' }).click();
   await expect(page).toHaveURL(/#project$/);
+  await expect(page.locator('#project-title')).toHaveText('Talk through your project');
   await expect(page.getByLabel('Your reply email')).toBeVisible();
-  await page.getByText('Do I need a technical brief?', { exact: true }).click();
-  await expect(page.locator('details[open]')).toContainText('A description of the problem is enough');
 });
 
 for (const width of [1440, 768, 390, 320]) {
@@ -55,9 +58,6 @@ for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/tech-solutions');
     await expect(page.locator('main h1')).toHaveCount(1);
-    const retail = page.locator('#retail-systems');
-    const [card, grid] = await Promise.all([retail.boundingBox(), retail.locator('..').boundingBox()]);
-    expect(card?.width).toBeCloseTo(grid!.width, 0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
@@ -75,7 +75,7 @@ test('project enquiry sends the project topic and reports delivery errors and su
   });
   await expect(page.getByLabel('What is your message about?')).toHaveCount(0);
   await page.getByLabel('Your reply email').fill('visitor@example.com');
-  await page.getByLabel('Tell us about your idea').fill('I need a website for my small business.');
+  await page.getByLabel('Describe your project').fill('We need to match supplier invoices to purchase orders and route them for approval.');
   await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page.locator('#project [role=alert]')).toContainText('Please try again.');
   await page.getByRole('button', { name: 'Send message' }).click();
@@ -149,54 +149,8 @@ test('the call form sends a local date and time and waits for confirmed delivery
   await expect(page.getByRole('status')).toContainText('We’ll reply by email to confirm a time.');
 });
 
-test('the saved service animation is not displayed on the page', async ({ page }) => {
+test('the enterprise page keeps the focus on billing and software services', async ({ page }) => {
   await page.goto('/tech-solutions');
-  await expect(page.locator('#service-previews')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'See what we can build.' })).toHaveCount(0);
-});
-
-test('the website marquee loops and supports manual browsing with reduced motion', async ({ page }) => {
-  await page.goto('/tech-solutions');
-  const portfolio = page.getByRole('region', { name: 'Delivered projects' });
-  await expect(page.locator('#website-showcase > p')).toContainText('websites and custom software');
-  await expect(portfolio.getByRole('heading', { name: 'Noctra · Night-sky editorial' })).toHaveCount(1);
-  await expect(portfolio.getByRole('heading', { name: 'Latte Haven · Coffee tasting' })).toHaveCount(1);
-  await expect(portfolio.getByRole('heading', { name: /Above · Property showcase|Latte Haven Journal/ })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /Pause website animation/ })).toHaveCount(0);
-  await expect(page.locator('#services a')).toHaveCount(0);
-  const track = portfolio.locator(':scope > div');
-  await expect(track).toHaveCSS('animation-name', 'none');
-  await portfolio.evaluate(rail => rail.scrollLeft = 300);
-  await expect.poll(() => portfolio.evaluate(rail => rail.scrollLeft)).toBeGreaterThan(0);
-  const quote = page.locator('main blockquote');
-  await expect(quote).toContainText('saved us over A$80,000');
-  await quote.scrollIntoViewIfNeeded();
-  await expect(quote.locator('[data-revealed] span').first()).toHaveCSS('animation-name', 'none');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.mouse.move(1, 1);
-  await portfolio.scrollIntoViewIfNeeded();
-  await expect(track).toHaveCSS('animation-play-state', 'running');
-  await expect.poll(() => track.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m41)).toBeLessThan(-1);
-  await portfolio.hover();
-  await expect(track).toHaveCSS('animation-play-state', 'paused');
-});
-
-test('capabilities use a chalkboard hover and respect reduced motion', async ({ page }) => {
-  await page.goto('/tech-solutions');
-  const tile = page.getByRole('link', { name: 'Websites', exact: true });
-  await tile.hover();
-  await expect(tile).toHaveCSS('background-color', 'rgb(6, 6, 7)');
-  await expect(tile).toHaveCSS('color', 'rgb(255, 253, 244)');
-  await expect(tile).toHaveCSS('transform', 'none');
-
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  // Keep moving the pointer while the page hydrates and the media query changes.
-  let x = 20;
-  await expect.poll(async () => {
-    x = x === 20 ? 30 : 20;
-    await tile.hover({ position: { x, y: 15 } });
-    return tile.evaluate(el => !new DOMMatrix(getComputedStyle(el).transform).isIdentity);
-  }).toBe(true);
-  await page.mouse.move(4, 4);
-  await expect(tile).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  await expect(page.locator('#service-previews, #website-showcase, main blockquote')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(/\bstartups?\b/i);
 });

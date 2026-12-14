@@ -122,9 +122,9 @@ export function ContactForm({ initialTopic, initialMessage, projectStyle = false
               {emailField}
             </div>
             <label>
-              {projectStyle ? "Tell us about your idea" : "Message"}
+              {projectStyle ? "Describe your project" : "Message"}
               <textarea name="message" rows={6} defaultValue={initialMessage}
-                placeholder={projectStyle ? "What would you like to build or make easier?" : "What can we help with?"}
+                placeholder={projectStyle ? "Which workflow or system do you need to improve?" : "What can we help with?"}
                 minLength={10} maxLength={topic === "project" ? 12000 : 3000} required />
             </label>
           </>
