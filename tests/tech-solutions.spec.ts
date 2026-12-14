@@ -1,6 +1,26 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('the tech hostname serves Software Solutions directly at its root', async ({ request }) => {
+  const headers = { Host: 'tech.tryplayground.net' };
+  const homepage = await request.get('/', { headers, maxRedirects: 0 });
+  expect(homepage.status()).toBe(200);
+  const html = await homepage.text();
+  expect(html).toContain('<title>Software Solutions | Playground</title>');
+  expect(html).toContain('id="project-title"');
+
+  const previousUrl = await request.get('/tech-solutions?source=legacy', { headers, maxRedirects: 0 });
+  expect(previousUrl.status()).toBe(307);
+  const target = new URL(previousUrl.headers().location, previousUrl.url());
+  expect(target.pathname + target.search).toBe('/?source=legacy');
+
+  const otherPage = await request.get('/schedule-project', { headers, maxRedirects: 0 });
+  expect(otherPage.headers().location).toBe('https://tryplayground.net/schedule-project');
+  const landingHomepage = await request.get('/', { maxRedirects: 0 });
+  expect(landingHomepage.status()).toBe(200);
+  expect(await landingHomepage.text()).not.toContain('<title>Software Solutions | Playground</title>');
+});
+
 test('tech solutions helps visitors choose a starting point and reach the enquiry form', async ({ page }) => {
   await page.goto('/tech-solutions');
   await expect(page.getByRole('heading', { name: 'The right engineers for your next launch.' })).toBeVisible();

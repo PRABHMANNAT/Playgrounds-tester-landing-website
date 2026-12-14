@@ -12,9 +12,14 @@ const config: NextConfig = {
   serverExternalPackages: ["pg", "@electric-sql/pglite"],
   poweredByHeader: false,
   devIndicators: false,
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/", has: [...techHost], destination: "/tech-solutions" }],
+    };
+  },
   async redirects() {
     return [
-      { source: "/", has: [...techHost], destination: "/tech-solutions", permanent: false },
+      { source: "/tech-solutions", has: [...techHost], destination: "/", permanent: false },
       {
         // Serve the Software Solutions page, its public assets and its enquiry endpoint.
         source: "/:path((?!(?:tech-solutions|_next|brand|fonts|research)(?:/|$)|(?:api/contact|opengraph-image|favicon\\.ico)$).+)",

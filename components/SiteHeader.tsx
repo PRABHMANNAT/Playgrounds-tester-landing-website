@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegments } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Mark } from "@/components/ui/Primitives";
@@ -14,7 +14,7 @@ const pages = [
 ];
 
 export function SiteHeader() {
-  const path = usePathname();
+  const path = "/" + useSelectedLayoutSegments().join("/");
   const projectsPage = path === "/tech-solutions" || path === "/contact";
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
