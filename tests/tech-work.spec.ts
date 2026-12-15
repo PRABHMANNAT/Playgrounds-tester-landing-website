@@ -15,13 +15,19 @@ test("the tech hostname serves Work and links to it from the homepage", async ({
   expect(workHtml(".project-grid article")).toHaveLength(46);
   expect(workHtml(".project-category, .project-filter-label, .refresh-eyebrow")).toHaveLength(0);
   expect(workHtml(".case-grid article")).toHaveLength(3);
-  expect((await request.get("/tech-solutions/webstell/work/field-at-dusk.webp", { headers, maxRedirects: 0 })).status()).toBe(200);
+  const hero = await request.get("/tech-solutions/webstell/work/optimized/v1/field-at-dusk-1080.avif", { headers, maxRedirects: 0 });
+  expect(hero.status()).toBe(200);
+  expect(hero.headers()["content-type"]).toContain("image/avif");
+  expect(hero.headers()["cache-control"]).toContain("immutable");
 });
 
 test("Work filters and searches concepts and restores a shared result on phones", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/projects");
   await expect(page.getByRole("heading", { name: "All projects." })).toBeVisible();
+  const heroImage = page.locator(".work-hero-image");
+  await expect(heroImage).toHaveAttribute("fetchpriority", "high");
+  await expect.poll(() => heroImage.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/field-at-dusk-mobile-\d+\.avif$/);
   await page.getByRole("button", { name: "Filter projects", exact: true }).click();
   await page.getByRole("button", { name: /Travel & tourism/ }).click();
   await expect(page).toHaveURL(/industry=travel/);
@@ -30,8 +36,10 @@ test("Work filters and searches concepts and restores a shared result on phones"
   await expect(cards).toHaveCount(1);
   await expect(cards.first().getByRole("heading")).toHaveText("The Stay · Booking and guest operations");
   const hero = cards.first().getByRole("img");
+  await expect(hero).toHaveAttribute("loading", "lazy");
   await hero.scrollIntoViewIfNeeded();
   await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  expect(await hero.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/work\/optimized\/v1\/project-the-stay-\d+\.avif$/);
 
   await page.reload();
   await expect(cards).toHaveCount(1);

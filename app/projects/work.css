@@ -3,6 +3,9 @@
   color: #111514;
   font-family: var(--font-sans), Arial, sans-serif;
 }
+body:has(.tech-work) .brand-mark {
+  mask-image: url("/tech-solutions/webstell/work/optimized/v1/playground-mark.webp");
+}
 .tech-work :is(h1, h2, h3, p) { margin: 0; }
 .tech-work :is(h1, h2, h3) { font-family: inherit; }
 .tech-work .wrap { width: min(1360px, 85%); margin-inline: auto; }
@@ -81,7 +84,7 @@
   position: absolute;
   width: clamp(240px, 48vw, 620px);
   aspect-ratio: 1500 / 773;
-  background: url("/research/faq/cloud.png") center / contain no-repeat;
+  background: url("/tech-solutions/webstell/work/optimized/v1/cloud.webp") center / contain no-repeat;
 }
 .tech-work .project-clouds::before { right: -8%; top: -23%; opacity: .82; }
 .tech-work .project-clouds::after { left: -19%; bottom: -62%; opacity: .54; transform: scaleX(-1); }
@@ -203,7 +206,7 @@
   .tech-work .projects-hero::after {
     background: linear-gradient(0deg, #101d17 0%, #101d17f5 20%, #101d17dc 42%, #101d1700 72%);
   }
-  .tech-work .work-hero-image { object-position: 76% center; }
+  .tech-work .work-hero-image { object-position: center; }
   .tech-work .project-grid { grid-template-columns: minmax(0, 1fr); }
   .tech-work .project-toolbar { flex-direction: column; align-items: stretch; }
   .tech-work .project-clouds::before { top: -8%; right: -22%; }

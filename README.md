@@ -44,6 +44,8 @@ The Software Solutions portfolio previews, capability artwork and reels are from
 
 The tech site's `/projects` Work page adapts the [Webstell Projects page](https://github.com/PRABHMANNAT/webstell/tree/4089c8886a61f2926addadebd74eb4ebcee5fa2b/app/projects). It uses the existing optimized concept images and separately credited international project contributions. The Work hero uses a wide, text-free adaptation of the owner-supplied sunset reference.
 
+Work uses prebuilt responsive images. Run `node scripts/optimize-work-images.mjs` from this app after changing gallery artwork. Bump the versioned image directory and its references when replacing artwork that has already shipped.
+
 ## Homepage presentation
 
 The homepage uses an original paper-and-cloud composition, a light research board, four dimensional product icons, and a Sherlock recruitment demonstration. Marketing headings use a system serif; product interfaces retain the local Manrope font. Software Solutions leads with a supplier billing workflow and includes a capabilities grid, portfolio, service details, delivery approach and FAQ. Its enquiry form uses the confirmed-delivery contact endpoint.

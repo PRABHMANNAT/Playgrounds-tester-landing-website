@@ -8,6 +8,8 @@ import recentWorkProjects from './work-projects.json';
 import { projectWhatsAppUrl } from '@/lib/project-whatsapp';
 import home from '@/app/validation.module.css';
 import InternationalProjectsSection from './InternationalProjectsSection';
+import { WorkGalleryImage } from './WorkGalleryImage';
+import { workHeroImages } from './work-image-assets';
 
 type ProjectFilter = {
   value: string;
@@ -184,14 +186,20 @@ export default function ProjectsPage() {
   return (
     <main id="main" className={`${home.page} tech-work`}>
         <section className="projects-hero">
-          <Image
-            className="work-hero-image"
-            src="/tech-solutions/webstell/work/field-at-dusk.webp"
-            sizes="(max-width: 700px) 900px, (max-width: 1836px) calc(100vw - 36px), 1800px"
-            alt=""
-            fill
-            preload
-          />
+          <picture>
+            <source media="(max-width: 700px)" type="image/avif" srcSet={workHeroImages.mobile} sizes="calc(100vw - 24px)" />
+            <source media="(max-width: 700px)" type="image/webp" srcSet={workHeroImages.mobileFallback} />
+            <source type="image/avif" srcSet={workHeroImages.desktop} sizes="(max-width: 1836px) calc(100vw - 36px), 1800px" />
+            <Image
+              className="work-hero-image"
+              src="/tech-solutions/webstell/work/field-at-dusk.webp"
+              alt=""
+              fill
+              unoptimized
+              loading="eager"
+              fetchPriority="high"
+            />
+          </picture>
           <div className="projects-hero-inner wrap">
             <h1>Clear design for complex systems.</h1>
             <p>We build POS, CRM and custom software for complex operations, with role-based access and data protection built in from the start.</p>
@@ -305,13 +313,10 @@ export default function ProjectsPage() {
                   aria-label={`Ask Playground about ${project.title}`}
                 >
                   <div className="project-image">
-                    <Image
-                      src={`/tech-solutions/webstell/${project.asset}`}
+                    <WorkGalleryImage
+                      asset={project.asset}
                       alt={`${project.title} design preview`}
-                      fill
-                      sizes="(max-width: 700px) 100vw, 50vw"
-                      loading="lazy"
-                      decoding="async"
+                      sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1600px) calc(42.5vw - 15px), 665px"
                     />
                     <span className="project-arrow" aria-hidden="true">
                       ↗
