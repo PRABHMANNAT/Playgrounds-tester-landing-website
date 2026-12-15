@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/components/editorial/FieldGuide";
 import WorkGallery from "./WorkGallery";
 import "./webstell-projects.css";
-import "./international-projects.css";
 import "./work.css";
 
 export const metadata = pageMetadata(

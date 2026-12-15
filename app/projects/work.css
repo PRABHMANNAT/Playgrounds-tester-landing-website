@@ -57,7 +57,6 @@ body:has(.tech-work) .brand-mark {
   font-weight: 700;
 }
 .tech-work .work-hero-link:hover { background: #e2f1e8; }
-.tech-work .international-projects-anchor { scroll-margin-top: 0; }
 .tech-work .case-tone-araku :is(.case-index, .case-location) { color: #343617; }
 .tech-work .project-discovery {
   position: relative;

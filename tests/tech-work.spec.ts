@@ -14,7 +14,8 @@ test("the tech hostname serves Work and links to it from the homepage", async ({
   expect(workHtml("nav[aria-label='Tech navigation'] [aria-current='page']").text()).toBe("Work");
   expect(workHtml(".project-grid article")).toHaveLength(46);
   expect(workHtml(".project-category, .project-filter-label, .refresh-eyebrow")).toHaveLength(0);
-  expect(workHtml(".case-grid article")).toHaveLength(3);
+  expect(workHtml("#international-projects, .case-studies-international, .project-scroll-shortcut")).toHaveLength(0);
+  expect(workHtml("main").text()).not.toMatch(/Digital experiences\s*built worldwide/i);
   const hero = await request.get("/tech-solutions/webstell/work/optimized/v1/field-at-dusk-1080.avif", { headers, maxRedirects: 0 });
   expect(hero.status()).toBe(200);
   expect(hero.headers()["content-type"]).toContain("image/avif");

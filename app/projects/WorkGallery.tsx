@@ -3,11 +3,10 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowDown, ArrowUp, Search } from 'lucide-react';
+import { ArrowDown, Search } from 'lucide-react';
 import recentWorkProjects from './work-projects.json';
 import { projectWhatsAppUrl } from '@/lib/project-whatsapp';
 import home from '@/app/validation.module.css';
-import InternationalProjectsSection from './InternationalProjectsSection';
 import { WorkGalleryImage } from './WorkGalleryImage';
 import { workHeroImages } from './work-image-assets';
 
@@ -116,13 +115,10 @@ export default function ProjectsPage() {
     window.history.replaceState(null, '', url);
   }
   const [filterOpen, setFilterOpen] = useState(false);
-  const [showScrollShortcut, setShowScrollShortcut] = useState(false);
-  const [atInternationalEnd, setAtInternationalEnd] = useState(false);
+  const [cloudsActive, setCloudsActive] = useState(false);
   const filterMenu = useRef<HTMLDivElement>(null);
   const filterTrigger = useRef<HTMLButtonElement>(null);
   const allProjectsRef = useRef<HTMLDivElement>(null);
-  const internationalProjectsRef = useRef<HTMLDivElement>(null);
-  const internationalEndRef = useRef<HTMLDivElement>(null);
   const activeFilter = projectFilters.find((item) => item.value === filter && filter !== 'all');
   const filterMatches = activeFilter?.matches;
   const visibleProjects = recentWorkProjects.filter(
@@ -155,33 +151,19 @@ export default function ProjectsPage() {
   }, [filterOpen]);
 
   useEffect(() => {
-    const updateScrollShortcut = () => {
-      const allProjectsTop =
-        allProjectsRef.current?.getBoundingClientRect().top;
-      const internationalEndTop =
-        internationalEndRef.current?.getBoundingClientRect().top;
-      if (allProjectsTop === undefined || internationalEndTop === undefined)
-        return;
-
-      setShowScrollShortcut(allProjectsTop <= window.innerHeight * 0.72);
-      setAtInternationalEnd(internationalEndTop <= window.innerHeight * 0.78);
+    const updateClouds = () => {
+      const galleryTop = allProjectsRef.current?.getBoundingClientRect().top;
+      setCloudsActive(galleryTop !== undefined && galleryTop <= window.innerHeight * 0.72);
     };
 
-    updateScrollShortcut();
-    window.addEventListener('scroll', updateScrollShortcut, { passive: true });
-    window.addEventListener('resize', updateScrollShortcut);
+    updateClouds();
+    window.addEventListener('scroll', updateClouds, { passive: true });
+    window.addEventListener('resize', updateClouds);
     return () => {
-      window.removeEventListener('scroll', updateScrollShortcut);
-      window.removeEventListener('resize', updateScrollShortcut);
+      window.removeEventListener('scroll', updateClouds);
+      window.removeEventListener('resize', updateClouds);
     };
   }, []);
-
-  const navigateProjects = () => {
-    const destination = atInternationalEnd
-      ? allProjectsRef.current
-      : internationalProjectsRef.current;
-    destination?.scrollIntoView({ block: 'start' });
-  };
 
   return (
     <main id="main" className={`${home.page} tech-work`}>
@@ -215,13 +197,13 @@ export default function ProjectsPage() {
             id="all-projects"
             className="project-discovery"
             ref={allProjectsRef}
-            data-clouds-active={showScrollShortcut}
+            data-clouds-active={cloudsActive}
           >
             <div className="project-clouds" aria-hidden="true" />
             <h2 id="all-projects-title">All projects.</h2>
             <p className="project-provenance">
               See how Playground approaches everything from checkout and booking to CRM, inventory and logistics.
-              This gallery shows design concepts. Contributions to live projects are credited below.
+              This gallery shows design concepts.
             </p>
             <div className="project-toolbar">
               <div className="project-search">
@@ -340,38 +322,6 @@ export default function ProjectsPage() {
             ))}
           </div>
         </section>
-
-        <div
-          id="international-projects"
-          className="international-projects-anchor"
-          ref={internationalProjectsRef}
-        >
-          <InternationalProjectsSection />
-        </div>
-        <div ref={internationalEndRef} aria-hidden="true" />
-      {showScrollShortcut && (
-        <button
-          type="button"
-          className={`project-scroll-shortcut${atInternationalEnd ? ' is-up' : ''}`}
-          onClick={navigateProjects}
-          aria-label={
-            atInternationalEnd
-              ? 'Back to the beginning of all projects'
-              : 'Jump to international projects'
-          }
-          data-label={
-            atInternationalEnd
-              ? 'Back to all projects'
-              : 'International projects'
-          }
-        >
-          {atInternationalEnd ? (
-            <ArrowUp aria-hidden="true" />
-          ) : (
-            <ArrowDown aria-hidden="true" />
-          )}
-        </button>
-      )}
     </main>
   );
 }
