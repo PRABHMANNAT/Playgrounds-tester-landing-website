@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useSelectedLayoutSegments } from "next/navigation";
 import { Mark } from "@/components/ui/Primitives";
 
 const groups = [
@@ -21,6 +24,19 @@ const groups = [
 ];
 
 export function SiteFooter() {
+  const path = "/" + useSelectedLayoutSegments().join("/");
+  if (path === "/tech-home" || (process.env.NODE_ENV === "development" && path === "/tech-solutions")) {
+    const home = path === "/tech-home" ? "/" : "/tech-solutions";
+    const techGroups = [
+      { title: "Explore", links: [["Home", home], ["Services", `${home}#services`], ["Work", `${home}#website-showcase`]] },
+      { title: "Company", links: [["Why Playground", `${home}#delivery`], ["Insights", "/market-research"], ["Our team", "/about"], ["FAQs", `${home}#questions`], ["Contact", `${home}#project`]] },
+      { title: "Policies", links: [["Privacy Policy", "/privacy"], ["Terms & Conditions", "/terms"], ["Cookies", "/cookies"], ["Refunds", "/contact?topic=refund"], ["Accessibility", "/contact?topic=accessibility"], ["Cookie settings", "/cookies"]] },
+    ];
+    return <footer className="pg-footer"><div className="pg-wrap"><div className="pg-footgrid pg-tech-footgrid">
+      <div><Link className="pg-lockup" href={home}><Mark />playground</Link><p>Websites, software and AI for your business.</p></div>
+      {techGroups.map(group => <div key={group.title}><h2>{group.title}</h2>{group.links.map(([label, href]) => <Link key={label} href={href} prefetch={false}>{label}</Link>)}</div>)}
+    </div><div className="pg-footbase"><span>© {new Date().getFullYear()} Playground</span></div></div></footer>;
+  }
   return (
     <footer className="pg-footer">
       <div className="pg-wrap">

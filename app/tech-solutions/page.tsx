@@ -123,9 +123,9 @@ export default function TechSolutions() {
         </div>
       </section>
 
-      <SolutionFinder />
+      <div id="delivery"><SolutionFinder /></div>
 
-      <section className={styles.faq} aria-labelledby="questions-title">
+      <section className={styles.faq} id="questions" aria-labelledby="questions-title">
         <div className={styles.faqHeading}>
           <p className={styles.eyebrow}>COMMON QUESTIONS</p>
           <h2 id="questions-title">Before we start.</h2>
