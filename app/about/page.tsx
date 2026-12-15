@@ -134,8 +134,8 @@ export default function Page() {
     <section aria-labelledby="testers-title" className={styles.world}>
       <div className={styles.worldCopy}>
         <span className={styles.kicker}>Our global network</span>
-        <h2 id="testers-title">Test new products from anywhere.</h2>
-        <p>Join <strong>engineers and testers around the world</strong> who help founders spot problems before launch.</p>
+        <h2 id="testers-title">Engineers from around the globe.</h2>
+        <p>Join our network of engineers and testers and help founders spot problems before launch.</p>
         <p>Try a product and tell the team where you got stuck. No research experience needed.</p>
         <Link className={styles.actionLink + " " + styles.testerLink} href="/become-a-tester">
           Become a tester <ArrowUpRight size={18} aria-hidden />

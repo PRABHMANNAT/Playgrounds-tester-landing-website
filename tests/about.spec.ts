@@ -16,7 +16,7 @@ for (const width of [320, 390, 768, 1440]) {
       "Inside Playground",
       "Would anyone switch?",
       "Meet the founders.",
-      "Test new products from anywhere.",
+      "Engineers from around the globe.",
       "What are you working on?",
     ]);
     await main.getByRole("link", { name: "Our story" }).click();
