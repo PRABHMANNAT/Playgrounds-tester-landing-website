@@ -13,6 +13,7 @@ test("the tech hostname serves Work and links to it from the homepage", async ({
   const workHtml = load(await work.text());
   expect(workHtml("nav[aria-label='Tech navigation'] [aria-current='page']").text()).toBe("Work");
   expect(workHtml(".project-grid article")).toHaveLength(46);
+  expect(workHtml(".project-category, .project-filter-label, .refresh-eyebrow")).toHaveLength(0);
   expect(workHtml(".case-grid article")).toHaveLength(3);
   expect((await request.get("/tech-solutions/webstell/work/field-at-dusk.webp", { headers, maxRedirects: 0 })).status()).toBe(200);
 });
@@ -24,19 +25,21 @@ test("Work filters and searches concepts and restores a shared result on phones"
   await page.getByRole("button", { name: "Filter projects", exact: true }).click();
   await page.getByRole("button", { name: /Travel & tourism/ }).click();
   await expect(page).toHaveURL(/industry=travel/);
-  await page.getByRole("searchbox", { name: "Find a direction" }).fill("The Stay");
+  await page.getByRole("searchbox", { name: "Search projects" }).fill("The Stay");
   const cards = page.locator(".project-grid article");
   await expect(cards).toHaveCount(1);
-  await expect(cards.first().getByRole("heading")).toHaveText("The Stay");
+  await expect(cards.first().getByRole("heading")).toHaveText("The Stay · Booking and guest operations");
   const hero = cards.first().getByRole("img");
   await hero.scrollIntoViewIfNeeded();
   await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 
   await page.reload();
   await expect(cards).toHaveCount(1);
-  await page.getByRole("searchbox", { name: "Find a direction" }).fill("unmatched-sequence");
+  await page.getByRole("searchbox", { name: "Search projects" }).fill("unmatched-sequence");
   await expect(page.getByRole("heading", { name: "No matching directions yet." })).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(cards).toHaveCount(46);
+  await page.getByRole("searchbox", { name: "Search projects" }).fill("CRM");
+  await expect(cards.getByRole("heading", { name: "Above · Property enquiries CRM" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

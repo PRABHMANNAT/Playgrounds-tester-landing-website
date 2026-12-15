@@ -49,37 +49,7 @@
   scroll-margin-top: 92px;
 }
 
-.tech-work .projects-list-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  align-items: end;
-  margin-bottom: clamp(48px, 7vw, 96px);
-}
-
-.tech-work .projects-list-heading h2 {
-  margin: 12px 0 0;
-  font-size: clamp(46px, 6vw, 94px);
-  font-weight: 500;
-  line-height: .9;
-  letter-spacing: -.07em;
-}
-
-.tech-work .project-filter {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  width: min(100%, 330px);
-  margin: 0 0 6px;
-}
-
-.tech-work .project-filter-label {
-  color: #5c625d;
-  font-family: var(--mono, monospace);
-  font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
+.tech-work .project-filter { position: relative; }
 
 .tech-work .project-filter-trigger {
   display: flex;
@@ -225,15 +195,6 @@
   color: #111514;
 }
 
-.tech-work .project-filter-menu-label {
-  padding: 5px 8px 8px;
-  color: #a9b2ac;
-  font-family: var(--mono, monospace);
-  font-size: 10px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
 .tech-work .project-filter-option strong,
 .tech-work .project-filter-option small {
   display: block;
@@ -376,14 +337,6 @@
 
   .tech-work .projects-hero h1 {
     margin-bottom: 34px;
-  }
-
-  .tech-work .projects-list-heading {
-    display: block;
-  }
-
-  .tech-work .project-filter {
-    margin-top: 26px;
   }
 
   .tech-work .project-filter-menu {

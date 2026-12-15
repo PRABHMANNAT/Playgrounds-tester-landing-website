@@ -1,324 +1,324 @@
 [
   {
     "id": "nomia",
-    "title": "Nomia",
+    "title": "Nomia · Travel itinerary planner",
     "category": "Travel & Lifestyle",
-    "description": "A WEBSTELL travel-planning concept that turns one prompt into the beginning of a tailored journey.",
+    "description": "Turn a trip brief into a day-by-day itinerary. Compare routes, track reservations and share a single plan with the group.",
     "asset": "project-nomia.webp"
   },
   {
     "id": "the-stay",
-    "title": "The Stay",
+    "title": "The Stay · Booking and guest operations",
     "category": "Travel & Stays",
-    "description": "A WEBSTELL stay concept that brings atmosphere, practical details and a clear booking path into one calm journey.",
+    "description": "Connect availability, reservations and pre-arrival messages so guests and staff work from the same booking details.",
     "asset": "project-the-stay.webp"
   },
   {
     "id": "the-course",
-    "title": "The Course",
+    "title": "The Course · Tee-time management",
     "category": "Leisure & Hospitality",
-    "description": "A WEBSTELL course concept that makes a complete landscape easy to understand, explore and plan around.",
+    "description": "Pair an interactive course map with tee-time reservations, group bookings and a schedule the clubhouse can manage.",
     "asset": "project-the-course.webp"
   },
   {
     "id": "ferea",
-    "title": "Ferea",
+    "title": "Ferea · Café ordering and POS",
     "category": "Food & Drink",
-    "description": "A WEBSTELL coffee concept where rich flavour, distinct character and quick ordering meet in one memorable storefront.",
+    "description": "Bring counter sales and online pickup into one order queue, with shared menus and up-to-date item availability.",
     "asset": "project-ferea.webp"
   },
   {
     "id": "vantage",
-    "title": "Vantage",
+    "title": "Vantage · Tennis club management",
     "category": "Health & Fitness",
-    "description": "A WEBSTELL performance concept that helps ambitious players find the right next step with energy and clarity.",
+    "description": "Coordinate court reservations, coaching sessions and membership access from one schedule.",
     "asset": "project-vantage.webp"
   },
   {
     "id": "gen-z",
-    "title": "GEN-Z Dash",
+    "title": "GEN-Z Dash · Fashion inventory and drops",
     "category": "Fashion & Accessories",
-    "description": "A WEBSTELL fashion concept where product, identity and attitude arrive with equal impact.",
+    "description": "Organise product drops by size and colour, track available stock and coordinate launch timing across sales channels.",
     "asset": "project-gen-z.webp"
   },
   {
     "id": "wedding",
-    "title": "W&R",
+    "title": "W&R · Guest and event planning",
     "category": "Weddings & Events",
-    "description": "A WEBSTELL wedding concept designed to carry the feeling of a celebration from first glance to RSVP.",
+    "description": "Collect RSVPs and dietary requirements, manage invitations and use one guest list to plan seating and event updates.",
     "asset": "project-wedding.webp"
   },
   {
     "id": "fintechx",
-    "title": "FintechX",
+    "title": "FintechX · Finance operations dashboard",
     "category": "Finance & Technology",
-    "description": "A WEBSTELL finance concept that gives sophisticated tools an approachable, confidence-building digital home.",
+    "description": "Give finance teams a shared view of balances, transactions and exceptions that need review before reconciliation.",
     "asset": "project-fintechx.webp"
   },
   {
     "id": "noctra",
-    "title": "Noctra",
+    "title": "Noctra · Venue ticketing",
     "category": "Culture & Hospitality",
-    "description": "A WEBSTELL observatory concept that turns an after-dark visit into a sense of wonder and discovery.",
+    "description": "Publish sessions, manage timed admission and give staff a clear view of capacity and guest check-ins.",
     "asset": "project-noctra.webp"
   },
   {
     "id": "above",
-    "title": "Above",
+    "title": "Above · Property enquiries CRM",
     "category": "Property & Real Estate",
-    "description": "A WEBSTELL property concept designed to make a residence feel as considered online as it is in person.",
+    "description": "Bring listing enquiries, viewing appointments and buyer follow-ups into one pipeline for the sales team.",
     "asset": "project-above.webp"
   },
   {
     "id": "aeronis",
-    "title": "Aeronis",
+    "title": "Aeronis · Energy project tracking",
     "category": "Clean Energy",
-    "description": "A WEBSTELL clean-energy concept that gives innovation, performance and long-term impact a focused stage.",
+    "description": "Track clean-energy projects from intake to commissioning, with milestones, documents and clear owners for each handoff.",
     "asset": "project-aeronis.webp"
   },
   {
     "id": "safario",
-    "title": "Safario",
+    "title": "Safario · Tour operations",
     "category": "Travel & Lifestyle",
-    "description": "A WEBSTELL travel concept shaped to turn vivid safari inspiration into confident, considered itinerary enquiries.",
+    "description": "Compare routes and lodge availability, assemble quotes and keep guide schedules and guest details in one itinerary.",
     "asset": "project-safario.webp"
   },
   {
     "id": "bakery-co",
-    "title": "Bakery Co.",
+    "title": "Bakery Co. · Bakery POS and production",
     "category": "Food & Drink",
-    "description": "A WEBSTELL bakery concept that pairs the warmth of a neighbourhood counter with a clear path to the daily menu.",
+    "description": "Use preorders and counter sales to plan each bake, mark sold-out items and keep pickup orders organised.",
     "asset": "project-bakery-co.webp"
   },
   {
     "id": "twofive",
-    "title": "Twofive",
+    "title": "Twofive · Café shift and stock planning",
     "category": "Food & Drink",
-    "description": "A WEBSTELL coffee concept built around a crisp visual identity, opening hours and an unhurried morning ritual.",
+    "description": "Give café teams a shared plan for shift coverage, deliveries and supplies that need reordering.",
     "asset": "project-twofive.webp"
   },
   {
     "id": "common-grounds",
-    "title": "Common Grounds",
+    "title": "Common Grounds · Coffee loyalty and subscriptions",
     "category": "Food & Drink",
-    "description": "A WEBSTELL coffee concept that gives a simple cup, a strong message and local details equal presence.",
+    "description": "Connect café rewards, recurring bean orders and pickup preferences into a profile staff can use at the counter.",
     "asset": "project-common-grounds.webp"
   },
   {
     "id": "harbor-favorites",
-    "title": "Harbor Favorites",
+    "title": "Harbor Favorites · Menu and availability management",
     "category": "Food & Drink",
-    "description": "A WEBSTELL menu concept that makes popular drinks feel instantly browseable across desktop and mobile.",
+    "description": "Manage recipes, modifiers, allergens and sold-out items from one menu that updates across ordering channels.",
     "asset": "project-harbor-favorites.webp"
   },
   {
     "id": "deux",
-    "title": "Deux",
+    "title": "Deux · Pastry preorder fulfilment",
     "category": "Food & Drink",
-    "description": "A WEBSTELL bakery concept with expressive type, generous product photography and a playful shopfront energy.",
+    "description": "Schedule pickup slots, reserve stock for seasonal boxes and turn orders into a daily preparation list.",
     "asset": "project-deux.webp"
   },
   {
     "id": "latte-haven",
-    "title": "Latte Haven",
+    "title": "Latte Haven · Café ordering and pickup",
     "category": "Food & Drink",
-    "description": "A WEBSTELL café concept that turns a good coffee, a welcoming room and the menu into one calm invitation.",
+    "description": "Let customers customise drinks and choose a pickup time while baristas work through an organised queue.",
     "asset": "project-latte-haven.webp"
   },
   {
     "id": "latte-haven-journal",
-    "title": "Latte Haven Journal",
+    "title": "Latte Haven Journal · Editorial publishing",
     "category": "Food & Drink",
-    "description": "A WEBSTELL editorial concept that lets a café extend its story through thoughtful origin notes and image-led articles.",
+    "description": "Plan origin stories and brewing guides, then take drafts through review and scheduled publishing.",
     "asset": "project-latte-haven-journal.webp"
   },
   {
     "id": "mewar",
-    "title": "Mewar",
+    "title": "Mewar · Reservations and dining CRM",
     "category": "Culture & Hospitality",
-    "description": "A WEBSTELL fine-dining concept that brings heritage, craft and the dining experience together in a rich visual world.",
+    "description": "Track table availability, special occasions and guest preferences so the front-of-house team can prepare for each service.",
     "asset": "project-mewar.webp"
   },
   {
     "id": "velox",
-    "title": "Velox",
+    "title": "Velox · Port logistics control centre",
     "category": "Logistics & Technology",
-    "description": "A WEBSTELL port-technology concept that makes complex automation feel visible, immediate and ready to act on.",
+    "description": "Track cargo movements, assign work at the yard and flag delays so dispatchers can act before handoffs slip.",
     "asset": "project-velox.webp"
   },
   {
     "id": "altruist-mission",
-    "title": "Altruist Mission",
+    "title": "Altruist Mission · Impact reporting",
     "category": "Nonprofit & Community",
-    "description": "A WEBSTELL impact-report concept that uses vivid stories and clear goals to make progress feel tangible.",
+    "description": "Collect programme milestones and evidence in one place, then turn them into readable reports for supporters and partners.",
     "asset": "project-altruist-mission.webp"
   },
   {
     "id": "altruist-impact",
-    "title": "Altruist",
+    "title": "Altruist · Donations and supporter CRM",
     "category": "Nonprofit & Community",
-    "description": "A WEBSTELL giving concept designed to turn a shared purpose into a direct, human donation journey.",
+    "description": "Connect recurring gifts, receipts and donor preferences so the team can manage follow-ups from one record.",
     "asset": "project-altruist-impact.webp"
   },
   {
     "id": "matter",
-    "title": "Matter",
+    "title": "Matter · Creative production workspace",
     "category": "Creative Agency",
-    "description": "A WEBSTELL studio concept that layers motion, playful objects and a direct point of view into a memorable introduction.",
+    "description": "Give studios and clients one place for briefs, asset versions, review notes and approvals.",
     "asset": "project-matter.webp"
   },
   {
     "id": "agriculture-consulting",
-    "title": "Agriculture Consulting",
+    "title": "Agriculture Consulting · Field advisory portal",
     "category": "Agriculture & Sustainability",
-    "description": "A WEBSTELL consultancy concept that gives practical farm guidance a confident, modern presentation.",
+    "description": "Turn field observations into grower recommendations, with visit records and follow-up actions kept together.",
     "asset": "project-agriculture-consulting.webp"
   },
   {
     "id": "farmio",
-    "title": "Farmio",
+    "title": "Farmio · Farm operations dashboard",
     "category": "Agriculture & Technology",
-    "description": "A WEBSTELL agriculture concept that connects smart farming tools with a clear, growth-focused story.",
+    "description": "Organise field records, crop observations and farm tasks so teams can see what needs attention across multiple plots.",
     "asset": "project-farmio.webp"
   },
   {
     "id": "alpine-planner",
-    "title": "Alpine Planner",
+    "title": "Alpine Planner · Route and trip coordination",
     "category": "Travel & Lifestyle",
-    "description": "A WEBSTELL trip-planning concept that maps a changing route, useful details and the feeling of the outdoors.",
+    "description": "Plan routes with maps, trip notes and checkpoints, then share updates when conditions or schedules change.",
     "asset": "project-alpine-planner.webp"
   },
   {
     "id": "nomia-plans",
-    "title": "Nomia Plans",
+    "title": "Nomia Plans · Collaborative itineraries",
     "category": "Travel & Lifestyle",
-    "description": "A WEBSTELL travel-planning concept that makes every itinerary easy to shape, adjust and carry with you.",
+    "description": "Make a shared trip plan easy to revise, with bookings, maps and daily schedules reachable from a phone.",
     "asset": "project-nomia-plans.webp"
   },
   {
     "id": "nexura",
-    "title": "Nexura",
+    "title": "Nexura · AI workflow operations",
     "category": "Technology & AI",
-    "description": "A WEBSTELL AI-operations concept that makes an ambitious product story feel approachable from the first screen.",
+    "description": "Route incoming work, review AI-assisted output and make approval steps visible before changes reach customers.",
     "asset": "project-nexura.webp"
   },
   {
     "id": "montana",
-    "title": "Montana",
+    "title": "Montana · Client delivery dashboard",
     "category": "Creative Agency",
-    "description": "A WEBSTELL agency concept that gives bold strategy, editorial design and client proof an unmistakable stage.",
+    "description": "Connect briefs, milestone reviews and deliverable approvals so clients and agency teams can see what is due next.",
     "asset": "project-montana.webp"
   },
   {
     "id": "rumaya",
-    "title": "Rumaya",
+    "title": "Rumaya · Retreat booking management",
     "category": "Travel & Stays",
-    "description": "A WEBSTELL retreat concept that turns rooms, stories and quiet hospitality into a considered booking journey.",
+    "description": "Combine accommodation availability, guest preferences and scheduled activities in one retreat booking flow.",
     "asset": "project-rumaya.webp"
   },
   {
     "id": "elian-valen",
-    "title": "Elian Valen",
+    "title": "Elian Valen · Collection launch planning",
     "category": "Fashion & Accessories",
-    "description": "A WEBSTELL fashion concept where a new collection reads with the focus and confidence of an editorial campaign.",
+    "description": "Organise a collection by style, size and launch window, and give buyers and staff one place to review product details.",
     "asset": "project-elian-valen.webp"
   },
   {
     "id": "fathom",
-    "title": "Fathom",
+    "title": "Fathom · Campaign reporting workspace",
     "category": "Creative Agency",
-    "description": "A WEBSTELL marketing-agency concept that balances an artful visual world with confident, strategic positioning.",
+    "description": "Keep campaign plans, deliverables and results together, with a review flow for reporting back to clients.",
     "asset": "project-fathom.webp"
   },
   {
     "id": "vinea-journal",
-    "title": "Vinea Journal",
+    "title": "Vinea Journal · Winery publishing and catalogue",
     "category": "Food, Drink & Culture",
-    "description": "A WEBSTELL winery-journal concept that gives seasonal stories, place and product a soft, hand-crafted rhythm.",
+    "description": "Connect vineyard stories, seasonal releases and tasting notes to the catalogue from one publishing workspace.",
     "asset": "project-vinea-journal.webp"
   },
   {
     "id": "kriste",
-    "title": "Kristé",
+    "title": "Kristé · Skincare recommendations and catalogue",
     "category": "Beauty & Wellness",
-    "description": "A WEBSTELL skincare concept that helps customers understand their routine and explore a curated product range.",
+    "description": "Match skincare concerns to routines and products, then carry customer choices through to the catalogue.",
     "asset": "project-kriste.webp"
   },
   {
     "id": "echelon",
-    "title": "Echelon",
+    "title": "Echelon · Agency resource planning",
     "category": "Creative Agency",
-    "description": "A WEBSTELL digital-agency concept with a high-energy visual system built to make ambition impossible to miss.",
+    "description": "Make team availability, project schedules and review deadlines visible before accepting new client work.",
     "asset": "project-echelon.webp"
   },
   {
     "id": "ora",
-    "title": "Ora",
+    "title": "Ora · Accessories catalogue and stock",
     "category": "Fashion & Accessories",
-    "description": "A WEBSTELL accessories concept that treats a sculptural product as the centrepiece of a polished shopping story.",
+    "description": "Manage materials, product variants and inventory so shoppers and fulfilment staff see the same availability.",
     "asset": "project-ora.webp"
   },
   {
     "id": "flow",
-    "title": "Flow",
+    "title": "Flow · Studio classes and memberships",
     "category": "Health & Fitness",
-    "description": "A WEBSTELL wellbeing concept that makes finding balance, a class and a next step feel more personal.",
+    "description": "Publish schedules, manage class packs and move members off waitlists when a space becomes available.",
     "asset": "project-flow.webp"
   },
   {
     "id": "velour",
-    "title": "Velour",
+    "title": "Velour · Fashion merchandising system",
     "category": "Fashion & Accessories",
-    "description": "A WEBSTELL fashion concept that brings motion, product details and contemporary styling into one clean collection view.",
+    "description": "Plan seasonal collections, manage product imagery and variants, and coordinate when each range goes on sale.",
     "asset": "project-velour.webp"
   },
   {
     "id": "zenova",
-    "title": "Zenova",
+    "title": "Zenova · Care navigation and scheduling",
     "category": "Health & Wellness",
-    "description": "A WEBSTELL health concept that turns a personal care journey into an approachable, mobile-first experience.",
+    "description": "Guide users to the right next step and give staff a shared view of appointment requests and follow-up tasks.",
     "asset": "project-zenova.webp"
   },
   {
     "id": "velora",
-    "title": "Velora",
+    "title": "Velora · Lighting specification and quoting",
     "category": "Home & Interiors",
-    "description": "A WEBSTELL lighting concept that gives a statement piece the scale, atmosphere and detail of an object worth living with.",
+    "description": "Help designers choose finishes and configurations and turn a product specification into a quote request.",
     "asset": "project-velora.webp"
   },
   {
     "id": "averon",
-    "title": "Averon",
+    "title": "Averon · Merchant payments operations",
     "category": "Fintech & Technology",
-    "description": "A WEBSTELL payments concept that turns technical infrastructure into a sharp, direct B2B proposition.",
+    "description": "Bring merchant onboarding, payment status and settlement exceptions into a workspace built around review and follow-up.",
     "asset": "project-averon.webp"
   },
   {
     "id": "revolut-racing",
-    "title": "Revolut Racing",
+    "title": "Revolut Racing · Motorsport content operations",
     "category": "Automotive & Technology",
-    "description": "A WEBSTELL motorsport concept that uses pace, precision and a dramatic visual system to create instant impact.",
+    "description": "Plan race-week publishing, manage sponsor assets and keep approvals aligned across event and editorial teams.",
     "asset": "project-revolut-racing.webp"
   },
   {
     "id": "abnormal",
-    "title": "Abnormal",
+    "title": "Abnormal · Direct-to-consumer fulfilment",
     "category": "Fashion & Accessories",
-    "description": "A WEBSTELL fashion concept that lets a bold collection and its attitude lead the entire storefront.",
+    "description": "Coordinate collection launches, stock by size, order fulfilment and returns from one retail workflow.",
     "asset": "project-abnormal.webp"
   },
   {
     "id": "perf",
-    "title": "Perf.",
+    "title": "Perf. · Fragrance discovery and sampling",
     "category": "Beauty & Fragrance",
-    "description": "A WEBSTELL fragrance concept that gives a considered catalogue the visual restraint and sensory depth it deserves.",
+    "description": "Help customers compare scent notes, assemble sample sets and keep their selections together through ordering.",
     "asset": "project-perf.webp"
   },
   {
     "id": "chalet",
-    "title": "Chalet",
+    "title": "Chalet · Property booking and handovers",
     "category": "Travel & Stays",
-    "description": "A WEBSTELL mountain-stay concept that combines a cinematic alpine setting with an effortless route to book.",
+    "description": "Link availability, reservations and arrival details with the handover schedule for local property staff.",
     "asset": "project-chalet.webp"
   }
 ]

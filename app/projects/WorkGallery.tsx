@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, Search } from 'lucide-react';
 import recentWorkProjects from './work-projects.json';
 import { projectWhatsAppUrl } from '@/lib/project-whatsapp';
 import home from '@/app/validation.module.css';
@@ -86,7 +86,7 @@ const projectFilters: ProjectFilter[] = [
 
 const projectLink = (projectTitle: string) =>
   projectWhatsAppUrl(
-    `Hi Playground, I was exploring the ${projectTitle} website direction and I’m interested in a website like this for my business. Could you tell me more about how we can make it happen?`,
+    `Hi Playground, I was exploring ${projectTitle} and would like to discuss a similar project for my business.`,
   );
 
 export default function ProjectsPage() {
@@ -203,88 +203,89 @@ export default function ProjectsPage() {
           className="projects-list wrap"
           aria-labelledby="all-projects-title"
         >
-          <div id="all-projects" className="projects-list-heading" ref={allProjectsRef}>
-            <div>
-              <span className="refresh-eyebrow" aria-live="polite">
-                {String(visibleProjects.length).padStart(2, '0')} PROJECTS
-              </span>
-              <h2 id="all-projects-title">All projects.</h2>
-            </div>
-            <div
-              className={`project-filter${filterOpen ? ' is-open' : ''}`}
-              ref={filterMenu}
-            >
-              <span className="project-filter-label">Browse by industry</span>
-              <button
-                ref={filterTrigger}
-                type="button"
-                className="project-filter-trigger"
-                onClick={() => setFilterOpen((isOpen) => !isOpen)}
-                aria-expanded={filterOpen}
-                aria-controls="project-filter-menu"
+          <div
+            id="all-projects"
+            className="project-discovery"
+            ref={allProjectsRef}
+            data-clouds-active={showScrollShortcut}
+          >
+            <div className="project-clouds" aria-hidden="true" />
+            <h2 id="all-projects-title">All projects.</h2>
+            <p className="project-provenance">
+              See how Playground approaches everything from checkout and booking to CRM, inventory and logistics.
+              This gallery shows design concepts. Contributions to live projects are credited below.
+            </p>
+            <div className="project-toolbar">
+              <div className="project-search">
+                <Search size={21} aria-hidden="true" />
+                <input
+                  type="search"
+                  aria-label="Search projects"
+                  value={search}
+                  onChange={(event) => updateFilters(filter, event.target.value)}
+                  placeholder="Search projects"
+                />
+              </div>
+              <div
+                className={`project-filter${filterOpen ? ' is-open' : ''}`}
+                ref={filterMenu}
               >
-                <span>{activeFilter?.label ?? 'Filter projects'}</span>
-                <span className="project-filter-chevron" aria-hidden="true">
-                  <svg viewBox="0 0 16 16">
-                    <path d="m4 6 4 4 4-4" />
-                  </svg>
-                </span>
-              </button>
-              {filterOpen && (
-                <div
-                  className="project-filter-menu"
-                  id="project-filter-menu"
-                  aria-label="Project industries"
+                <button
+                  ref={filterTrigger}
+                  type="button"
+                  className="project-filter-trigger"
+                  onClick={() => setFilterOpen((isOpen) => !isOpen)}
+                  aria-expanded={filterOpen}
+                  aria-controls="project-filter-menu"
                 >
-                  <span className="project-filter-menu-label">
-                    Choose an industry
+                  <span>{activeFilter?.label ?? 'Filter projects'}</span>
+                  <span className="project-filter-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 16 16">
+                      <path d="m4 6 4 4 4-4" />
+                    </svg>
                   </span>
-                  {projectFilters.map((item) => (
-                    <button
-                      type="button"
-                      key={item.value}
-                      aria-pressed={filter === item.value}
-                      className={`project-filter-option${filter === item.value ? ' is-selected' : ''}`}
-                      onClick={() => {
-                        updateFilters(item.value, search);
-                        setFilterOpen(false);
-                        requestAnimationFrame(() =>
-                          filterTrigger.current?.focus(),
-                        );
-                      }}
-                    >
-                      <span>
-                        <strong>{item.label}</strong>
-                        <small>{item.description}</small>
-                      </span>
-                      <span className="project-filter-check" aria-hidden="true">
-                        {filter === item.value ? '✓' : ''}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                </button>
+                {filterOpen && (
+                  <div
+                    className="project-filter-menu"
+                    id="project-filter-menu"
+                    aria-label="Project industries"
+                  >
+                    {projectFilters.map((item) => (
+                      <button
+                        type="button"
+                        key={item.value}
+                        aria-pressed={filter === item.value}
+                        className={`project-filter-option${filter === item.value ? ' is-selected' : ''}`}
+                        onClick={() => {
+                          updateFilters(item.value, search);
+                          setFilterOpen(false);
+                          requestAnimationFrame(() =>
+                            filterTrigger.current?.focus(),
+                          );
+                        }}
+                      >
+                        <span>
+                          <strong>{item.label}</strong>
+                          <small>{item.description}</small>
+                        </span>
+                        <span className="project-filter-check" aria-hidden="true">
+                          {filter === item.value ? '✓' : ''}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {(search || filter !== 'all') && (
+                <button className="project-clear" type="button" onClick={() => updateFilters('all', '')}>
+                  Clear filters
+                </button>
               )}
             </div>
-          </div>
-          <p className="project-provenance">
-            The collection below contains Webstell Studio design concepts.
-            Contributions to live international projects are credited separately below.
-          </p>
-          <div className="project-search">
-            <label>
-              Find a direction
-              <input
-                type="search"
-                value={search}
-                onChange={(event) => updateFilters(filter, event.target.value)}
-                placeholder="Search by name, industry or style"
-              />
-            </label>
-            {(search || filter !== 'all') && (
-              <button type="button" onClick={() => updateFilters('all', '')}>
-                Clear filters
-              </button>
-            )}
+            <span className="project-results-status" role="status">
+              {visibleProjects.length} matching {visibleProjects.length === 1 ? 'project' : 'projects'}
+            </span>
           </div>
           {visibleProjects.length === 0 && (
             <div className="project-empty">
@@ -301,12 +302,12 @@ export default function ProjectsPage() {
                   href={projectLink(project.title)}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Ask Playground about a website like ${project.title}`}
+                  aria-label={`Ask Playground about ${project.title}`}
                 >
                   <div className="project-image">
                     <Image
                       src={`/tech-solutions/webstell/${project.asset}`}
-                      alt={`${project.title} website design direction`}
+                      alt={`${project.title} design preview`}
                       fill
                       sizes="(max-width: 700px) 100vw, 50vw"
                       loading="lazy"
@@ -329,9 +330,6 @@ export default function ProjectsPage() {
                     </Link>
                   </h3>
                 </div>
-                <p className="project-category">
-                  {project.category} · <span>Studio concept</span>
-                </p>
                 <p className="project-description">{project.description}</p>
               </article>
             ))}
