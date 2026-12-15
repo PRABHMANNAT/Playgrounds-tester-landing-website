@@ -11,13 +11,34 @@ test('the tech hostname serves Software Solutions directly at its root', async (
   expect(html).toContain('id="project-title"');
   const techSite = load(html);
   const techHeader = techSite('header.pg-header');
-  expect(techHeader.find('nav, .pg-signin, .pg-navjoin, .pg-menu')).toHaveLength(0);
+  expect(techHeader.find('.pg-signin, .pg-navjoin')).toHaveLength(0);
+  expect(techHeader.find('.pg-toplinks a').map((_, link) => techSite(link).text()).get()).toEqual([
+    'Work', 'Services', 'About', 'Contact',
+  ]);
   expect(techHeader.find('.pg-navbar > a').attr('href')).toBe('/');
   expect(techHeader.find('.pg-navbar > button').attr('aria-label')).toBe('Discuss your project');
   expect(techSite('main h1').text()).toBe('Custom software for complex operations');
   expect(techSite('#billing h2').text()).toBe('Supplier invoicing and billing');
   expect(techSite('main').text()).not.toMatch(/\bstartups?\b/i);
-  expect(techSite('footer .pg-footgrid > div').length).toBe(5);
+  expect(techSite('footer h2').map((_, heading) => techSite(heading).text()).get()).toEqual([
+    'Explore', 'Company', 'Policies',
+  ]);
+
+  const policyLinks = techSite('footer h2').filter((_, heading) => techSite(heading).text() === 'Policies').siblings('a');
+  expect(policyLinks.map((_, link) => techSite(link).text()).get()).toEqual([
+    'Privacy Policy', 'Terms & Conditions', 'Cookies', 'Refunds', 'Accessibility', 'Cookie settings',
+  ]);
+  const policyUrls = new Set<string>();
+  for (const link of policyLinks.toArray()) {
+    const href = techSite(link).attr('href')!;
+    policyUrls.add(href);
+    const response = await request.get(href, { headers, maxRedirects: 0 });
+    expect(response.status(), href).toBe(200);
+    const policyPage = load(await response.text());
+    expect(policyPage('main h1').text()).toBe(techSite(link).text());
+    expect(policyPage('main nav[aria-label="Policies"] [aria-current="page"]').attr('href')).toBe(href);
+  }
+  expect(policyUrls.size).toBe(6);
 
   const previousUrl = await request.get('/tech-solutions?source=legacy', { headers, maxRedirects: 0 });
   expect(previousUrl.status()).toBe(307);

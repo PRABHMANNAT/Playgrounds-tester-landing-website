@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Mark } from "@/components/ui/Primitives";
 import { ProjectConversation } from "@/components/editorial/ProjectConversation";
+import { techPolicyBase } from "@/lib/tech-policies";
 
 const pages = [
   ["/tech-solutions", "Software Solutions"],
@@ -24,17 +25,24 @@ function HomeLink({ onClick }: { onClick?: () => void }) {
 
 export function SiteHeader() {
   const path = "/" + useSelectedLayoutSegments().join("/");
+  const isPolicy = path.startsWith(techPolicyBase + "/");
 
-  if (path === "/tech-home" || (process.env.NODE_ENV === "development" && path === "/tech-solutions")) {
-    return <TechHeader home={path === "/tech-home" ? "/" : "/tech-solutions"} />;
+  if (isPolicy || path === "/tech-home" || (process.env.NODE_ENV === "development" && path === "/tech-solutions")) {
+    return <TechHeader home={path === "/tech-home" ? "/" : "/tech-solutions"} showHome={isPolicy} />;
   }
 
   return <MarketingHeader path={path} />;
 }
 
-function TechHeader({ home }: { home: string }) {
+function TechHeader({ home, showHome }: { home: string; showHome: boolean }) {
   const [open, setOpen] = useState(false);
-  const links = [["Work", `${home}#website-showcase`], ["Services", `${home}#services`], ["About", "/about"], ["Contact", `${home}#project`]];
+  const links = [
+    ...(showHome ? [["Home", home]] : []),
+    ["Work", `${home}#website-showcase`],
+    ["Services", `${home}#services`],
+    ["About", "/about"],
+    ["Contact", `${home}#project`],
+  ];
   return (
     <header className="pg-header" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
       <div className="pg-navbar">
@@ -42,7 +50,7 @@ function TechHeader({ home }: { home: string }) {
         <nav className="pg-toplinks" aria-label="Tech navigation">
           {links.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
         </nav>
-        <ProjectConversation compact messageHref="#project" />
+        <ProjectConversation compact messageHref={showHome ? `${home}#project` : "#project"} />
         <button className="pg-menu" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="pg-tech-mobile" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
       <nav id="pg-tech-mobile" className="pg-mobile" aria-label="Mobile tech navigation" hidden={!open}>
