@@ -8,7 +8,6 @@ import recentWorkProjects from './work-projects.json';
 import { projectWhatsAppUrl } from '@/lib/project-whatsapp';
 import home from '@/app/validation.module.css';
 import InternationalProjectsSection from './InternationalProjectsSection';
-import WorkHeroVideo from './WorkHeroVideo';
 
 type ProjectFilter = {
   value: string;
@@ -185,10 +184,17 @@ export default function ProjectsPage() {
   return (
     <main id="main" className={`${home.page} tech-work`}>
         <section className="projects-hero">
-          <WorkHeroVideo />
+          <Image
+            className="work-hero-image"
+            src="/tech-solutions/webstell/work/field-at-dusk.webp"
+            sizes="(max-width: 700px) 900px, (max-width: 1836px) calc(100vw - 36px), 1800px"
+            alt=""
+            fill
+            preload
+          />
           <div className="projects-hero-inner wrap">
-            <h1>Designs impossible to ignore.</h1>
-            <p>Explore design concepts for storefronts, websites and digital products.</p>
+            <h1>Clear design for complex systems.</h1>
+            <p>We build POS, CRM and custom software for complex operations, with role-based access and data protection built in from the start.</p>
             <a className="work-hero-link" href="#all-projects">Explore our work <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         </section>

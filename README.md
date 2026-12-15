@@ -42,7 +42,7 @@ Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. To test
 
 The Software Solutions portfolio previews, capability artwork and reels are from the [Webstell Studio source repository](https://github.com/PRABHMANNAT/webstell). Project images are presented as studio concepts. The project dialog follows Webstell’s three-option flow and uses Playground’s contact inbox and the supplied Australian WhatsApp number.
 
-The tech site's `/projects` Work page adapts the [Webstell Projects page](https://github.com/PRABHMANNAT/webstell/tree/4089c8886a61f2926addadebd74eb4ebcee5fa2b/app/projects). It uses the existing optimized concept images, the original Work hero video and poster, and separately credited international project contributions.
+The tech site's `/projects` Work page adapts the [Webstell Projects page](https://github.com/PRABHMANNAT/webstell/tree/4089c8886a61f2926addadebd74eb4ebcee5fa2b/app/projects). It uses the existing optimized concept images and separately credited international project contributions. The Work hero uses a wide, text-free adaptation of the owner-supplied sunset reference.
 
 ## Homepage presentation
 

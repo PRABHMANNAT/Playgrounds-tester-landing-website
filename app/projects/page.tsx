@@ -6,7 +6,7 @@ import "./work.css";
 
 export const metadata = pageMetadata(
   "Work",
-  "Explore 46 Webstell Studio design concepts and credited international project contributions.",
+  "Explore our design portfolio and see how Playground approaches POS, CRM and custom software for complex operations.",
   "https://tech.tryplayground.net/projects",
 );
 

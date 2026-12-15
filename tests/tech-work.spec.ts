@@ -14,7 +14,7 @@ test("the tech hostname serves Work and links to it from the homepage", async ({
   expect(workHtml("nav[aria-label='Tech navigation'] [aria-current='page']").text()).toBe("Work");
   expect(workHtml(".project-grid article")).toHaveLength(46);
   expect(workHtml(".case-grid article")).toHaveLength(3);
-  expect((await request.get("/tech-solutions/webstell/work/projects-hero.webp", { headers, maxRedirects: 0 })).status()).toBe(200);
+  expect((await request.get("/tech-solutions/webstell/work/field-at-dusk.webp", { headers, maxRedirects: 0 })).status()).toBe(200);
 });
 
 test("Work filters and searches concepts and restores a shared result on phones", async ({ page }) => {
