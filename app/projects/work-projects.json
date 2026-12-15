@@ -1,0 +1,324 @@
+[
+  {
+    "id": "nomia",
+    "title": "Nomia · Travel itinerary planner",
+    "category": "Travel & Lifestyle",
+    "description": "Turn a trip brief into a day-by-day itinerary. Compare routes, track reservations and share a single plan with the group.",
+    "asset": "project-nomia.webp"
+  },
+  {
+    "id": "the-stay",
+    "title": "The Stay · Booking and guest operations",
+    "category": "Travel & Stays",
+    "description": "Connect availability, reservations and pre-arrival messages so guests and staff work from the same booking details.",
+    "asset": "project-the-stay.webp"
+  },
+  {
+    "id": "the-course",
+    "title": "The Course · Tee-time management",
+    "category": "Leisure & Hospitality",
+    "description": "Pair an interactive course map with tee-time reservations, group bookings and a schedule the clubhouse can manage.",
+    "asset": "project-the-course.webp"
+  },
+  {
+    "id": "ferea",
+    "title": "Ferea · Café ordering and POS",
+    "category": "Food & Drink",
+    "description": "Bring counter sales and online pickup into one order queue, with shared menus and up-to-date item availability.",
+    "asset": "project-ferea.webp"
+  },
+  {
+    "id": "vantage",
+    "title": "Vantage · Tennis club management",
+    "category": "Health & Fitness",
+    "description": "Coordinate court reservations, coaching sessions and membership access from one schedule.",
+    "asset": "project-vantage.webp"
+  },
+  {
+    "id": "gen-z",
+    "title": "GEN-Z Dash · Fashion inventory and drops",
+    "category": "Fashion & Accessories",
+    "description": "Organise product drops by size and colour, track available stock and coordinate launch timing across sales channels.",
+    "asset": "project-gen-z.webp"
+  },
+  {
+    "id": "wedding",
+    "title": "W&R · Guest and event planning",
+    "category": "Weddings & Events",
+    "description": "Collect RSVPs and dietary requirements, manage invitations and use one guest list to plan seating and event updates.",
+    "asset": "project-wedding.webp"
+  },
+  {
+    "id": "fintechx",
+    "title": "FintechX · Finance operations dashboard",
+    "category": "Finance & Technology",
+    "description": "Give finance teams a shared view of balances, transactions and exceptions that need review before reconciliation.",
+    "asset": "project-fintechx.webp"
+  },
+  {
+    "id": "noctra",
+    "title": "Noctra · Venue ticketing",
+    "category": "Culture & Hospitality",
+    "description": "Publish sessions, manage timed admission and give staff a clear view of capacity and guest check-ins.",
+    "asset": "project-noctra.webp"
+  },
+  {
+    "id": "above",
+    "title": "Above · Property enquiries CRM",
+    "category": "Property & Real Estate",
+    "description": "Bring listing enquiries, viewing appointments and buyer follow-ups into one pipeline for the sales team.",
+    "asset": "project-above.webp"
+  },
+  {
+    "id": "aeronis",
+    "title": "Aeronis · Energy project tracking",
+    "category": "Clean Energy",
+    "description": "Track clean-energy projects from intake to commissioning, with milestones, documents and clear owners for each handoff.",
+    "asset": "project-aeronis.webp"
+  },
+  {
+    "id": "safario",
+    "title": "Safario · Tour operations",
+    "category": "Travel & Lifestyle",
+    "description": "Compare routes and lodge availability, assemble quotes and keep guide schedules and guest details in one itinerary.",
+    "asset": "project-safario.webp"
+  },
+  {
+    "id": "bakery-co",
+    "title": "Bakery Co. · Bakery POS and production",
+    "category": "Food & Drink",
+    "description": "Use preorders and counter sales to plan each bake, mark sold-out items and keep pickup orders organised.",
+    "asset": "project-bakery-co.webp"
+  },
+  {
+    "id": "twofive",
+    "title": "Twofive · Café shift and stock planning",
+    "category": "Food & Drink",
+    "description": "Give café teams a shared plan for shift coverage, deliveries and supplies that need reordering.",
+    "asset": "project-twofive.webp"
+  },
+  {
+    "id": "common-grounds",
+    "title": "Common Grounds · Coffee loyalty and subscriptions",
+    "category": "Food & Drink",
+    "description": "Connect café rewards, recurring bean orders and pickup preferences into a profile staff can use at the counter.",
+    "asset": "project-common-grounds.webp"
+  },
+  {
+    "id": "harbor-favorites",
+    "title": "Harbor Favorites · Menu and availability management",
+    "category": "Food & Drink",
+    "description": "Manage recipes, modifiers, allergens and sold-out items from one menu that updates across ordering channels.",
+    "asset": "project-harbor-favorites.webp"
+  },
+  {
+    "id": "deux",
+    "title": "Deux · Pastry preorder fulfilment",
+    "category": "Food & Drink",
+    "description": "Schedule pickup slots, reserve stock for seasonal boxes and turn orders into a daily preparation list.",
+    "asset": "project-deux.webp"
+  },
+  {
+    "id": "latte-haven",
+    "title": "Latte Haven · Café ordering and pickup",
+    "category": "Food & Drink",
+    "description": "Let customers customise drinks and choose a pickup time while baristas work through an organised queue.",
+    "asset": "project-latte-haven.webp"
+  },
+  {
+    "id": "latte-haven-journal",
+    "title": "Latte Haven Journal · Editorial publishing",
+    "category": "Food & Drink",
+    "description": "Plan origin stories and brewing guides, then take drafts through review and scheduled publishing.",
+    "asset": "project-latte-haven-journal.webp"
+  },
+  {
+    "id": "mewar",
+    "title": "Mewar · Reservations and dining CRM",
+    "category": "Culture & Hospitality",
+    "description": "Track table availability, special occasions and guest preferences so the front-of-house team can prepare for each service.",
+    "asset": "project-mewar.webp"
+  },
+  {
+    "id": "velox",
+    "title": "Velox · Port logistics control centre",
+    "category": "Logistics & Technology",
+    "description": "Track cargo movements, assign work at the yard and flag delays so dispatchers can act before handoffs slip.",
+    "asset": "project-velox.webp"
+  },
+  {
+    "id": "altruist-mission",
+    "title": "Altruist Mission · Impact reporting",
+    "category": "Nonprofit & Community",
+    "description": "Collect programme milestones and evidence in one place, then turn them into readable reports for supporters and partners.",
+    "asset": "project-altruist-mission.webp"
+  },
+  {
+    "id": "altruist-impact",
+    "title": "Altruist · Donations and supporter CRM",
+    "category": "Nonprofit & Community",
+    "description": "Connect recurring gifts, receipts and donor preferences so the team can manage follow-ups from one record.",
+    "asset": "project-altruist-impact.webp"
+  },
+  {
+    "id": "matter",
+    "title": "Matter · Creative production workspace",
+    "category": "Creative Agency",
+    "description": "Give studios and clients one place for briefs, asset versions, review notes and approvals.",
+    "asset": "project-matter.webp"
+  },
+  {
+    "id": "agriculture-consulting",
+    "title": "Agriculture Consulting · Field advisory portal",
+    "category": "Agriculture & Sustainability",
+    "description": "Turn field observations into grower recommendations, with visit records and follow-up actions kept together.",
+    "asset": "project-agriculture-consulting.webp"
+  },
+  {
+    "id": "farmio",
+    "title": "Farmio · Farm operations dashboard",
+    "category": "Agriculture & Technology",
+    "description": "Organise field records, crop observations and farm tasks so teams can see what needs attention across multiple plots.",
+    "asset": "project-farmio.webp"
+  },
+  {
+    "id": "alpine-planner",
+    "title": "Alpine Planner · Route and trip coordination",
+    "category": "Travel & Lifestyle",
+    "description": "Plan routes with maps, trip notes and checkpoints, then share updates when conditions or schedules change.",
+    "asset": "project-alpine-planner.webp"
+  },
+  {
+    "id": "nomia-plans",
+    "title": "Nomia Plans · Collaborative itineraries",
+    "category": "Travel & Lifestyle",
+    "description": "Make a shared trip plan easy to revise, with bookings, maps and daily schedules reachable from a phone.",
+    "asset": "project-nomia-plans.webp"
+  },
+  {
+    "id": "nexura",
+    "title": "Nexura · AI workflow operations",
+    "category": "Technology & AI",
+    "description": "Route incoming work, review AI-assisted output and make approval steps visible before changes reach customers.",
+    "asset": "project-nexura.webp"
+  },
+  {
+    "id": "montana",
+    "title": "Montana · Client delivery dashboard",
+    "category": "Creative Agency",
+    "description": "Connect briefs, milestone reviews and deliverable approvals so clients and agency teams can see what is due next.",
+    "asset": "project-montana.webp"
+  },
+  {
+    "id": "rumaya",
+    "title": "Rumaya · Retreat booking management",
+    "category": "Travel & Stays",
+    "description": "Combine accommodation availability, guest preferences and scheduled activities in one retreat booking flow.",
+    "asset": "project-rumaya.webp"
+  },
+  {
+    "id": "elian-valen",
+    "title": "Elian Valen · Collection launch planning",
+    "category": "Fashion & Accessories",
+    "description": "Organise a collection by style, size and launch window, and give buyers and staff one place to review product details.",
+    "asset": "project-elian-valen.webp"
+  },
+  {
+    "id": "fathom",
+    "title": "Fathom · Campaign reporting workspace",
+    "category": "Creative Agency",
+    "description": "Keep campaign plans, deliverables and results together, with a review flow for reporting back to clients.",
+    "asset": "project-fathom.webp"
+  },
+  {
+    "id": "vinea-journal",
+    "title": "Vinea Journal · Winery publishing and catalogue",
+    "category": "Food, Drink & Culture",
+    "description": "Connect vineyard stories, seasonal releases and tasting notes to the catalogue from one publishing workspace.",
+    "asset": "project-vinea-journal.webp"
+  },
+  {
+    "id": "kriste",
+    "title": "Kristé · Skincare recommendations and catalogue",
+    "category": "Beauty & Wellness",
+    "description": "Match skincare concerns to routines and products, then carry customer choices through to the catalogue.",
+    "asset": "project-kriste.webp"
+  },
+  {
+    "id": "echelon",
+    "title": "Echelon · Agency resource planning",
+    "category": "Creative Agency",
+    "description": "Make team availability, project schedules and review deadlines visible before accepting new client work.",
+    "asset": "project-echelon.webp"
+  },
+  {
+    "id": "ora",
+    "title": "Ora · Accessories catalogue and stock",
+    "category": "Fashion & Accessories",
+    "description": "Manage materials, product variants and inventory so shoppers and fulfilment staff see the same availability.",
+    "asset": "project-ora.webp"
+  },
+  {
+    "id": "flow",
+    "title": "Flow · Studio classes and memberships",
+    "category": "Health & Fitness",
+    "description": "Publish schedules, manage class packs and move members off waitlists when a space becomes available.",
+    "asset": "project-flow.webp"
+  },
+  {
+    "id": "velour",
+    "title": "Velour · Fashion merchandising system",
+    "category": "Fashion & Accessories",
+    "description": "Plan seasonal collections, manage product imagery and variants, and coordinate when each range goes on sale.",
+    "asset": "project-velour.webp"
+  },
+  {
+    "id": "zenova",
+    "title": "Zenova · Care navigation and scheduling",
+    "category": "Health & Wellness",
+    "description": "Guide users to the right next step and give staff a shared view of appointment requests and follow-up tasks.",
+    "asset": "project-zenova.webp"
+  },
+  {
+    "id": "velora",
+    "title": "Velora · Lighting specification and quoting",
+    "category": "Home & Interiors",
+    "description": "Help designers choose finishes and configurations and turn a product specification into a quote request.",
+    "asset": "project-velora.webp"
+  },
+  {
+    "id": "averon",
+    "title": "Averon · Merchant payments operations",
+    "category": "Fintech & Technology",
+    "description": "Bring merchant onboarding, payment status and settlement exceptions into a workspace built around review and follow-up.",
+    "asset": "project-averon.webp"
+  },
+  {
+    "id": "revolut-racing",
+    "title": "Revolut Racing · Motorsport content operations",
+    "category": "Automotive & Technology",
+    "description": "Plan race-week publishing, manage sponsor assets and keep approvals aligned across event and editorial teams.",
+    "asset": "project-revolut-racing.webp"
+  },
+  {
+    "id": "abnormal",
+    "title": "Abnormal · Direct-to-consumer fulfilment",
+    "category": "Fashion & Accessories",
+    "description": "Coordinate collection launches, stock by size, order fulfilment and returns from one retail workflow.",
+    "asset": "project-abnormal.webp"
+  },
+  {
+    "id": "perf",
+    "title": "Perf. · Fragrance discovery and sampling",
+    "category": "Beauty & Fragrance",
+    "description": "Help customers compare scent notes, assemble sample sets and keep their selections together through ordering.",
+    "asset": "project-perf.webp"
+  },
+  {
+    "id": "chalet",
+    "title": "Chalet · Property booking and handovers",
+    "category": "Travel & Stays",
+    "description": "Link availability, reservations and arrival details with the handover schedule for local property staff.",
+    "asset": "project-chalet.webp"
+  }
+]

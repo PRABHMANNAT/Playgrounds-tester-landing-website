@@ -6,6 +6,8 @@ A Next.js marketing website and private founder workspace for product and market
 
 Use Node.js 22, install dependencies with `npm ci`, and run `npm run dev`. Open the URL printed by Next.js. A local workspace uses embedded PostgreSQL in the ignored `.workspace-data/` directory. Use a dedicated `WORKSPACE_DATA_DIR` for an isolated test instance. Each local database supports a single running application process.
 
+Set `PLAYGROUND_TECH_PREVIEW=1` when starting a local preview of the tech site to use its navigation and footer on `/about`. On the hosted sites the domain selects the layout.
+
 ## Connect the founder product locally
 
 Use `http://localhost:5188` for this site and `http://localhost:5189` for the founder app. In this site's `.env.local`, set `FOUNDER_PRODUCT_ORIGIN=http://localhost:5189` and `LOCAL_FOUNDER_ACCOUNTS=true`. In the founder app's `.env.local`, set `PLAYGROUND_LOCAL_LANDING_ORIGIN=http://localhost:5188` in a development environment without Supabase. Run `npm run dev -- --port 5188` here and start the founder app on 5189. Use the hostname `localhost` consistently so both ports receive the local session cookie.
@@ -41,6 +43,10 @@ Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. To test
 `lib/analytics.ts` dispatches provider-neutral browser events, including demo completion, signup and first saved question. The default build sends no interaction data to a third-party analytics provider.
 
 The Software Solutions portfolio previews, capability artwork and reels are from the [Webstell Studio source repository](https://github.com/PRABHMANNAT/webstell). Project images are presented as studio concepts. The project dialog follows Webstell’s three-option flow and uses Playground’s contact inbox and the supplied Australian WhatsApp number.
+
+The tech site's `/projects` Work page adapts the [Webstell Projects page](https://github.com/PRABHMANNAT/webstell/tree/4089c8886a61f2926addadebd74eb4ebcee5fa2b/app/projects). It uses the existing optimized concept images and separately credited international project contributions. The Work hero uses a wide, text-free adaptation of the owner-supplied sunset reference.
+
+Work uses prebuilt responsive images. Run `node scripts/optimize-work-images.mjs` from this app after changing gallery artwork. Bump the versioned image directory and its references when replacing artwork that has already shipped.
 
 ## Homepage presentation
 

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const techHost = [{ type: "host", value: "tech\\.tryplayground\\.net" }] as const;
+const localTechPreview = process.env.NODE_ENV === "development" && process.env.PLAYGROUND_TECH_PREVIEW === "1";
 
 const config: NextConfig = {
   outputFileTracingExcludes: {
@@ -14,7 +15,13 @@ const config: NextConfig = {
   devIndicators: false,
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", has: [...techHost], destination: "/tech-home" }],
+      beforeFiles: [
+        { source: "/", has: [...techHost], destination: "/tech-home" },
+        { source: "/about", has: [...techHost], destination: "/tech-about" },
+        ...(localTechPreview
+          ? [{ source: "/about", has: [{ type: "host" as const, value: "localhost|127\\.0\\.0\\.1" }], destination: "/tech-about" }]
+          : []),
+      ],
     };
   },
   async redirects() {
@@ -22,9 +29,10 @@ const config: NextConfig = {
       { source: "/tech-solutions", has: [...techHost], destination: "/", permanent: false },
       { source: "/tech-home", has: [...techHost], destination: "/", permanent: false },
       { source: "/tech-home", destination: "/tech-solutions", permanent: false },
+      { source: "/tech-about", destination: "/about", permanent: false },
       {
-        // Serve the Software Solutions page, its public assets and its enquiry endpoint.
-        source: "/:path((?!(?:tech-solutions|_next|brand|fonts|research)(?:/|$)|(?:api/contact|opengraph-image|favicon\\.ico)$).+)",
+        // Keep tech pages, their assets and the enquiry endpoint on the tech host.
+        source: "/:path((?!(?:tech-solutions|about|founders|_next|brand|fonts|research)(?:/|$)|(?:projects|api/contact|opengraph-image|favicon\\.ico)$).+)",
         has: [...techHost],
         destination: "https://tryplayground.net/:path",
         permanent: false,
@@ -37,6 +45,10 @@ const config: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/tech-solutions/webstell/work/optimized/v1/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         source: "/(.*)",
         headers: [

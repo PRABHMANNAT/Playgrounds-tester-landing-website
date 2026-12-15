@@ -1,0 +1,374 @@
+/* Webstell Work page styles scoped to the Playground Work page. */
+.tech-work .projects-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(76px, 12vw, 160px) 0 clamp(64px, 9vw, 124px);
+  background: #101413;
+  color: #f6f7f5;
+}
+
+.tech-work .projects-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 16, 14, .78) 0%, rgba(8, 16, 14, .48) 48%, rgba(8, 16, 14, .68) 100%);
+  pointer-events: none;
+}
+
+.tech-work .projects-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr);
+  column-gap: clamp(36px, 8vw, 130px);
+  align-items: end;
+}
+
+.tech-work .projects-hero h1 {
+  margin: 0;
+  font-size: clamp(54px, 8vw, 132px);
+  font-weight: 500;
+  line-height: .88;
+  letter-spacing: -.075em;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, .22);
+}
+
+.tech-work .projects-hero p {
+  margin: 0;
+  color: #f4f7f5;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.42;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .32);
+}
+
+.tech-work .projects-list {
+  padding-top: clamp(70px, 10vw, 150px);
+  padding-bottom: clamp(80px, 12vw, 180px);
+  scroll-margin-top: 92px;
+}
+
+.tech-work .project-filter { position: relative; }
+
+.tech-work .project-filter-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 60px;
+  border: 1px solid #2f3934;
+  border-radius: 17px;
+  background: #111514;
+  box-shadow: 0 10px 24px rgba(10, 15, 12, .12);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  padding: 0 17px 0 20px;
+  text-align: left;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.tech-work .project-filter-trigger:hover,
+.tech-work .project-filter.is-open .project-filter-trigger {
+  border-color: #526259;
+  background: #171d1a;
+  box-shadow: 0 15px 30px rgba(10, 15, 12, .18);
+}
+
+.tech-work .project-filter-trigger:hover {
+  transform: translateY(-1px);
+}
+
+.tech-work .project-filter-trigger:focus-visible {
+  outline: 3px solid rgba(200, 243, 93, .5);
+  outline-offset: 3px;
+}
+
+.tech-work .project-filter-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: #fff;
+  transition: transform .25s ease;
+}
+
+.tech-work .project-filter-chevron svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.tech-work .project-filter.is-open .project-filter-chevron {
+  transform: rotate(180deg);
+}
+
+.tech-work .project-filter-menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 12px);
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(560px, calc(100vh - 120px));
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding: 10px;
+  border: 1px solid #303b35;
+  border-radius: 17px;
+  background: rgba(13, 16, 15, .98);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(18px);
+  transform-origin: top right;
+  animation: project-filter-in .2s ease both;
+}
+
+.tech-work .project-filter-menu::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes project-filter-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tech-work .project-filter-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  min-height: 58px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  padding: 10px 11px;
+  text-align: left;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.tech-work .project-filter-option:first-child {
+  min-height: 58px;
+}
+
+.tech-work .project-filter-option:hover,
+.tech-work .project-filter-option:focus-visible,
+.tech-work .project-filter-option.is-selected {
+  border-color: #344139;
+  background: #1a211d;
+}
+
+.tech-work .project-filter-option:hover {
+  transform: translateY(-1px);
+}
+
+.tech-work .project-filter-option:focus-visible {
+  outline: 2px solid #c8f35d;
+  outline-offset: 2px;
+}
+
+.tech-work .project-filter-option.is-selected {
+  border-color: #c8f35d;
+  background: #c8f35d;
+  color: #111514;
+}
+
+.tech-work .project-filter-option.is-selected strong,
+.tech-work .project-filter-option.is-selected small,
+.tech-work .project-filter-option.is-selected .project-filter-check {
+  color: #111514;
+}
+
+.tech-work .project-filter-option strong,
+.tech-work .project-filter-option small {
+  display: block;
+}
+
+.tech-work .project-filter-option strong {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.tech-work .project-filter-option small {
+  margin-top: 4px;
+  color: #a9b2ac;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.tech-work .project-filter-check {
+  color: #c8f35d;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.tech-work .projects-list .project-grid {
+  gap: clamp(48px, 7vw, 100px) 30px;
+}
+
+.tech-work .projects-list .project-title-row .project-title-link {
+  display: inline;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-decoration: none;
+  transition: color .18s ease, text-decoration-color .18s ease;
+}
+
+.tech-work .projects-list .project-title-row .project-title-link:hover {
+  color: #33463b;
+  text-decoration: underline;
+  text-decoration-color: #b9e85e;
+  text-decoration-thickness: .09em;
+  text-underline-offset: .12em;
+}
+
+.tech-work .projects-list .project-title-row .project-title-link:focus-visible {
+  outline: 3px solid rgba(185, 232, 94, .8);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.tech-work .international-projects-anchor {
+  scroll-margin-top: 92px;
+}
+
+.tech-work .project-scroll-shortcut {
+  position: fixed;
+  z-index: 20;
+  right: clamp(16px, 2.4vw, 34px);
+  bottom: clamp(18px, 3vw, 34px);
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 50%;
+  background: #111514;
+  box-shadow: 0 14px 32px rgba(4, 10, 7, .28);
+  color: #fff;
+  cursor: pointer;
+  animation: project-scroll-shortcut-in .3s cubic-bezier(.2, .8, .2, 1) both;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+
+.tech-work .project-scroll-shortcut svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.8;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+
+.tech-work .project-scroll-shortcut::after {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 12px);
+  width: max-content;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #111514;
+  box-shadow: 0 8px 22px rgba(4, 10, 7, .2);
+  color: #fff;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  letter-spacing: .04em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(5px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.tech-work .project-scroll-shortcut:hover,
+.tech-work .project-scroll-shortcut:focus-visible {
+  border-color: #c8f35d;
+  background: #26352b;
+  box-shadow: 0 18px 38px rgba(4, 10, 7, .36);
+  transform: translateY(-3px);
+}
+
+.tech-work .project-scroll-shortcut:hover svg {
+  transform: translateY(3px);
+}
+
+.tech-work .project-scroll-shortcut.is-up:hover svg {
+  transform: translateY(-3px);
+}
+
+.tech-work .project-scroll-shortcut:hover::after,
+.tech-work .project-scroll-shortcut:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tech-work .project-scroll-shortcut:focus-visible {
+  outline: 3px solid rgba(200, 243, 93, .65);
+  outline-offset: 3px;
+}
+
+@keyframes project-scroll-shortcut-in {
+  from { opacity: 0; transform: translateY(10px) scale(.88); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 700px) {
+  .tech-work .projects-hero-inner {
+    display: block;
+  }
+
+  .tech-work .projects-hero h1 {
+    margin-bottom: 34px;
+  }
+
+  .tech-work .project-filter-menu {
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (max-width: 460px) {
+  .tech-work .project-filter-menu {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-work .project-filter-option:first-child {
+    grid-column: auto;
+  }
+
+  .tech-work .project-scroll-shortcut {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tech-work .project-scroll-shortcut::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-work .project-scroll-shortcut,
+  .tech-work .project-scroll-shortcut svg,
+  .tech-work .project-scroll-shortcut::after {
+    animation: none;
+    transition: none;
+  }
+}
