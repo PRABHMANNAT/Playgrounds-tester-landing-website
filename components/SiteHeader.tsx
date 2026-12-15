@@ -44,16 +44,13 @@ function TechHeader({ home, showHome, isWork }: { home: string; showHome: boolea
     ["About", "/about"],
     ["Contact", `${home}#project`],
   ];
-  const brand = <Link href={home} className="pg-lockup" aria-label="Playground home"><Mark />playground</Link>;
-  const navigation = (
-    <nav className="pg-toplinks" aria-label="Tech navigation">
-      {links.map(([label, href]) => <Link key={label} href={href} aria-current={isWork && label === "Work" ? "page" : undefined}>{label}</Link>)}
-    </nav>
-  );
   return (
-    <header className="pg-header" data-tech-work={isWork || undefined} onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
+    <header className="pg-header" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
       <div className="pg-navbar">
-        {isWork ? <div className="pg-work-nav">{brand}{navigation}</div> : <>{brand}{navigation}</>}
+        <Link href={home} className="pg-lockup" aria-label="Playground home"><Mark />playground</Link>
+        <nav className="pg-toplinks" aria-label="Tech navigation">
+          {links.map(([label, href]) => <Link key={label} href={href} aria-current={isWork && label === "Work" ? "page" : undefined}>{label}</Link>)}
+        </nav>
         <ProjectConversation compact messageHref={showHome ? `${home}#project` : "#project"} />
         <button className="pg-menu" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="pg-tech-mobile" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>

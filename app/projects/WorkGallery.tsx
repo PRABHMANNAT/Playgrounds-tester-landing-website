@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import recentWorkProjects from './work-projects.json';
 import { projectWhatsAppUrl } from '@/lib/project-whatsapp';
+import home from '@/app/validation.module.css';
 import InternationalProjectsSection from './InternationalProjectsSection';
 import WorkHeroVideo from './WorkHeroVideo';
 
@@ -182,21 +183,13 @@ export default function ProjectsPage() {
   };
 
   return (
-    <main id="main" className="tech-work">
+    <main id="main" className={`${home.page} tech-work`}>
         <section className="projects-hero">
           <WorkHeroVideo />
           <div className="projects-hero-inner wrap">
-            <h1>
-              Designs
-              <br />
-              impossible
-              <br />
-              to ignore.
-            </h1>
-            <p>
-              Explore bold website directions—from distinctive storefronts to
-              smarter digital products—built to turn attention into action.
-            </p>
+            <h1>Designs impossible to ignore.</h1>
+            <p>Explore design concepts for storefronts, websites and digital products.</p>
+            <a className="work-hero-link" href="#all-projects">Explore our work <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         </section>
 
