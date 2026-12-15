@@ -276,18 +276,20 @@
   border-bottom: 1px solid #dee5df;
 }
 .byline h3 { margin: 0; font-size: clamp(1.4rem, 2.23vw, 1.85rem); }
-.byline span {
-  padding: 5px 8px;
-  border-radius: 6px;
-  background: #fbefd1;
-  color: #60470f;
-  font-size: .73rem;
-  font-weight: 800;
-  letter-spacing: .06em;
-  line-height: 1.25;
+.byline > span {
+  flex: 0 0 auto;
+  min-width: 3.2rem;
+  padding: .36rem .55rem .34rem .65rem;
+  border: 1px solid #c7cec3;
+  border-radius: 3px;
+  background: #f8f8f3;
+  color: #304338;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.2;
+  text-align: center;
 }
-.people article:nth-child(2) .byline span { background: #e0f2e9; color: #20553e; }
-.people article:nth-child(3) .byline span { background: #e3effb; color: #214d7b; }
 .people p { margin: 6px 7px 0; font-size: clamp(.875rem, 1.25vw, .98rem); color: var(--text); line-height: 1.5; }
 .people strong { color: var(--forest); font-size: 1.08em; font-weight: 750; }
 .people strong:has(span) { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 9px; font-size: 1em; }
