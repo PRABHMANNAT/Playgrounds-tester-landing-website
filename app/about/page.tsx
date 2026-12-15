@@ -90,9 +90,9 @@ export default function Page() {
     <section id="story" aria-labelledby="story-title" className={styles.story}>
       <div className={styles.editorialRow}>
         <div className={styles.prose}>
-          <span className={styles.kicker}>Our story</span>
-          <h2 id="story-title">Would anyone switch?</h2>
-          <p>As founders, we kept coming back to that question. We built Playground so we could ask the people already using something else.</p>
+          <h2 id="story-title">Why we built Playground</h2>
+          <p>We built Playground to make it easier for founders to talk to the people who might use their products. Finding the right people takes time, especially when you’re still working out what to build.</p>
+          <p>Start with one thing you need to learn. Ask people how they solve the problem today, then show them an early version and see whether it makes the job easier.</p>
           <p>Today, our network includes engineers from <strong>UTS</strong> and <a href="https://www.topuniversities.com/university-rankings-articles/world-university-rankings/top-universities-australia">Australia’s top five universities</a>.</p>
           <ul className={styles.universities} aria-label="Australian universities represented in our network">
             {universities.map(name => <li key={name}>{name}</li>)}
@@ -103,12 +103,14 @@ export default function Page() {
         </div>
       </div>
 
+      <p className={styles.storyNote}>When you ask for feedback, be specific about who you want to hear from. If you’re building a tool for software teams, talk to engineers who do that work and ask them to walk you through how they did it last time.</p>
+
       <div className={styles.editorialRow + " " + styles.vision}>
         <div className={styles.prose}>
           <span className={styles.kicker}>How we test</span>
-          <h2>Start with <em>a sketch.</em></h2>
-          <p>Building a booking app? Show someone the first screen and ask them to change an appointment.</p>
-          <p>Watch where they tap. You’ll see what needs fixing before you write any code.</p>
+          <h2>Test an early version</h2>
+          <p>If you’re building a booking app, show someone a mock-up and ask them to move an appointment to Friday. Let them try without pointing out which button to press.</p>
+          <p>Notice where they hesitate and what they expect to happen next. If several people miss the “Reschedule” button, move it closer to the appointment details and run the same task again.</p>
         </div>
         <div className={styles.eyesArtwork}>
           <Image src="/about/marble-eyes.webp" alt="Fragment of a marble sculpture showing two eyes and a nose" fill sizes="(max-width: 760px) 75vw, 37vw" />

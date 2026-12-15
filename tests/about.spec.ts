@@ -14,7 +14,7 @@ for (const width of [320, 390, 768, 1440]) {
       sections.map(section => document.getElementById(section.getAttribute("aria-labelledby") ?? "")?.textContent));
     expect(sectionNames).toEqual([
       "Inside Playground",
-      "Would anyone switch?",
+      "Why we built Playground",
       "Meet the founders.",
       "Engineers from around the globe.",
       "What are you working on?",
