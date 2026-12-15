@@ -9,24 +9,27 @@ for (const width of [320, 390, 768, 1440]) {
     await page.goto("/about");
     const main = page.getByRole("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText("We’re Playground.");
-    await expect(main.getByRole("listitem")).toHaveCount(4);
+    await expect(main.getByRole("list", { name: "Inside Playground" }).getByRole("listitem")).toHaveCount(4);
     const sectionNames = await main.locator(":scope > section").evaluateAll(sections =>
       sections.map(section => document.getElementById(section.getAttribute("aria-labelledby") ?? "")?.textContent));
     expect(sectionNames).toEqual([
       "Inside Playground",
-      "It started with a question.",
+      "Would anyone switch?",
       "Meet the founders.",
-      "Shape what startups build next.",
+      "Test new products from anywhere.",
       "What are you working on?",
     ]);
     await main.getByRole("link", { name: "Our story" }).click();
     await expect(page.locator("#story-title")).toBeInViewport();
-    await expect(page.locator("#story")).toContainText("an expert in their field or find pilot customers");
+    await expect(main.getByRole("list", { name: /Australian universities/ }).getByRole("listitem")).toHaveCount(6);
+    await expect(page.locator("#story img")).toHaveCount(2);
     await expect(main.locator("article a p strong")).toHaveText([
-      "Try your idea with real people.",
-      "what to ship and what it costs",
+      "Find potential customers.",
+      "what to build and what it costs",
     ]);
     await expect(page.locator("#founders article")).toHaveCount(3);
+    await expect(page.locator("#founders").getByRole("link", { name: /Swasth AI.*IEEE/ }))
+      .toHaveAttribute("href", "https://doi.org/10.1109/ACROSET66531.2025.11280738");
     for (const img of await main.locator("img").all()) {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate((el: HTMLImageElement) => el.decode());
@@ -63,6 +66,25 @@ for (const width of [320, 390, 768, 1440]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("Keyboard users can follow the university and research links down to the globe", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/about");
+  const main = page.getByRole("main");
+  await main.getByRole("link", { name: "Our story" }).focus();
+  for (const target of [
+    main.getByRole("link", { name: /top five universities/ }),
+    main.getByRole("link", { name: /Swasth AI.*IEEE/ }),
+    main.getByRole("link", { name: "Become a tester" }),
+    main.getByRole("button", { name: /globe rotation/ }),
+  ]) {
+    await page.keyboard.press("Tab");
+    await expect(target).toBeFocused();
+    // The rotated canvas button can lose a fraction of a pixel to rounding.
+    await expect(target).toBeInViewport({ ratio: 0.999 });
+  }
+});
 
 test("About cards tilt with a mouse and stay flat with reduced motion", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 860 });

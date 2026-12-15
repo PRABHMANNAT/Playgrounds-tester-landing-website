@@ -11,28 +11,41 @@ import styles from "./about.module.css";
 
 export const metadata = pageMetadata(
   "About Playground",
-  "Meet the founders behind Playground and learn how to connect with industry experts, pilot customers and testers.",
+  "Meet Playground’s founders and the global network of engineers and testers who help startups try out new ideas.",
   "/about",
 );
 
 const founders = [
-  ["Prabhmannat Singh", "CTO", "Technology", "prabhmannat.jpeg"],
-  ["Veer Virk", "CMO", "Marketing", "veer.jpg"],
-  ["Adhiraj Dogra", "CEO", "Company strategy", "adhiraj.png"],
+  {
+    name: "Prabhmannat Singh", role: "CTO", photo: "prabhmannat.jpeg",
+    experience: <><span>FDE at KWTC UK</span>{" "}<span>Ex-Deloitte intern</span></>,
+    detail: <><a href="https://doi.org/10.1109/ACROSET66531.2025.11280738"
+      aria-label="Read the Swasth AI healthcare research paper published by IEEE">
+      Swasth AI <ArrowUpRight size={15} aria-hidden />
+    </a> in partnership with Microsoft</>,
+  },
+  {
+    name: "Veer Virk", role: "CMO", photo: "veer.jpg",
+    experience: "AI engineer at IBM",
+    detail: "Previously at EY",
+  },
+  {
+    name: "Adhiraj Dogra", role: "CEO", photo: "adhiraj.png",
+    experience: "Machine learning researcher",
+    detail: "NSW Health",
+  },
 ];
 
 const tools = [
-  ["compass", "green", "Atlas", "Keep track of what you’ve learned and what to test next."],
-  ["audience", "blue", "Sherlock", "Find a pilot customer, tester or expert to talk to."],
-  ["interview", "gold", "Meet", "Pick a time and talk face to face in Playground Meet."],
-  ["market", "rose", "Socrates", "Our market research agent compares competitors."],
+  ["compass", "green", "Atlas", "Save what you learn from customers."],
+  ["audience", "blue", "Sherlock", "Find testers and industry experts."],
+  ["interview", "gold", "Meet", "Book and run video calls."],
+  ["market", "rose", "Socrates", "Compare competing products."],
 ] as const;
 
-const moments = [
-  ["pitch", "Two presenters sharing an idea on stage"],
-  ["listening", "A conversation between attendees at the event"],
-  ["together", "Three people taking a mirror selfie between sessions"],
-  ["community", "Founders and guests gathered for a group photo at Start-up Tank"],
+const universities = [
+  "University of Sydney", "University of Technology Sydney", "UNSW Sydney",
+  "University of Melbourne", "Australian National University", "Monash University",
 ];
 
 const paths = [
@@ -40,7 +53,7 @@ const paths = [
     image: "/about/research-garden.webp",
     label: "Product research",
     title: "Find out what to build.",
-    body: <><strong>Try your idea with real people.</strong> See where they get stuck and what they’d come back for.</>,
+    body: <><strong>Find potential customers.</strong> Watch them try your idea and see where they get stuck.</>,
     action: "Explore Playground",
     href: "/product",
   },
@@ -48,7 +61,7 @@ const paths = [
     image: "/about/studio-computer.webp",
     label: "Software Solutions",
     title: "Build it with us.",
-    body: <>Bring us your brief and target date. We’ll agree on <strong>what to ship and what it costs</strong>, then decide how we’ll test it together.</>,
+    body: <>Tell us what you need and when. We’ll agree on <strong>what to build and what it costs</strong> before we start.</>,
     action: "Plan a build",
     href: "/tech-solutions",
   },
@@ -59,7 +72,7 @@ export default function Page() {
     <header className={styles.hero}>
       <Image src="/about/hillside-wide.webp" alt="" fill preload sizes="(max-width: 680px) 950px, 100vw" />
       <h1>We’re <em>Playground.</em></h1>
-      <p>Three founders helping you test your idea with the people it’s for.</p>
+      <p>We help founders test ideas with the people who’ll use them.</p>
       <a href="#story" className={styles.down}>Our story <ArrowDown size={17} aria-hidden /></a>
     </header>
 
@@ -78,10 +91,12 @@ export default function Page() {
       <div className={styles.editorialRow}>
         <div className={styles.prose}>
           <span className={styles.kicker}>Our story</span>
-          <h2 id="story-title">It started with a question.</h2>
-          <p>Playground is for anyone who wants to talk to an expert in their field or find pilot customers to try a new product.</p>
-          <p>As founders, we kept asking ourselves, “Would anyone switch to what we’re building?” Our pitch deck couldn’t tell us. We needed to watch people solve the problem in their own way and ask what they’d change.</p>
-          <p>We built Playground to make those conversations easier. You can ask a specialist to challenge an assumption or sit down with a pilot customer and see how your prototype fits into their day.</p>
+          <h2 id="story-title">Would anyone switch?</h2>
+          <p>As founders, we kept coming back to that question. We built Playground so we could ask the people already using something else.</p>
+          <p>Today, our network includes engineers from <strong>UTS</strong> and <a href="https://www.topuniversities.com/university-rankings-articles/world-university-rankings/top-universities-australia">Australia’s top five universities</a>.</p>
+          <ul className={styles.universities} aria-label="Australian universities represented in our network">
+            {universities.map(name => <li key={name}>{name}</li>)}
+          </ul>
         </div>
         <div className={styles.operaArtwork}>
           <Image src="/about/sydney-opera.webp" alt="Watercolour illustration of the Sydney Opera House" fill sizes="(max-width: 760px) 88vw, 48vw" />
@@ -90,43 +105,38 @@ export default function Page() {
 
       <div className={styles.editorialRow + " " + styles.vision}>
         <div className={styles.prose}>
-          <span className={styles.kicker}>Our vision</span>
-          <h2>Test more ideas <em>while they’re still sketches.</em></h2>
-          <p>A founder should be able to put a rough prototype in front of someone who might use it and leave the conversation knowing what to try next. We want that to be easy even for teams without a dedicated researcher.</p>
-          <p>We want customer evidence to shape what startups ship, what they charge for, and what they decide to cut.</p>
+          <span className={styles.kicker}>How we test</span>
+          <h2>Start with <em>a sketch.</em></h2>
+          <p>Building a booking app? Show someone the first screen and ask them to change an appointment.</p>
+          <p>Watch where they tap. You’ll see what needs fixing before you write any code.</p>
         </div>
         <div className={styles.eyesArtwork}>
           <Image src="/about/marble-eyes.webp" alt="Fragment of a marble sculpture showing two eyes and a nose" fill sizes="(max-width: 760px) 75vw, 37vw" />
         </div>
       </div>
-
-      <div className={styles.gallery}>
-        {moments.map(([photo, alt], i) => <div key={photo}>
-          <Image src={"/about/" + photo + ".webp"} alt={alt} fill sizes={i % 2 ? "(max-width: 600px) 100vw, (max-width: 1200px) 62vw, 720px" : "(max-width: 600px) 48vw, 37vw"} />
-        </div>)}
-      </div>
     </section>
 
     <section className={styles.team} id="founders" aria-labelledby="team-title">
-      <span className={styles.kicker}>Behind Playground</span>
+      <span className={styles.kicker}>Engineering, AI and healthcare</span>
       <h2 id="team-title">Meet the founders.</h2>
       <div className={styles.people}>
-        {founders.map(([name, role, focus, photo]) => <article key={name}>
+        {founders.map(({ name, role, photo, experience, detail }) => <article key={name}>
           <div className={styles.portrait}>
             <Image src={"/founders/" + photo} alt={name} fill sizes="(max-width: 680px) 90vw, 365px" />
           </div>
-          <h3>{name}</h3>
-          <p><strong>{role}</strong>{focus}</p>
+          <div className={styles.byline}><h3>{name}</h3><span>{role}</span></div>
+          <p><strong>{experience}</strong></p>
+          <p>{detail}</p>
         </article>)}
       </div>
     </section>
 
     <section aria-labelledby="testers-title" className={styles.world}>
       <div className={styles.worldCopy}>
-        <span className={styles.kicker}>Testers around the world</span>
-        <h2 id="testers-title">Shape what startups build next.</h2>
-        <p>Say a founder is building a budgeting app. Open it on your phone and try setting a spending limit. Did you find it right away? What did you expect to happen when you tapped save?</p>
-        <p>You don’t need research experience. Just tell the founder what you tried and where you got stuck.</p>
+        <span className={styles.kicker}>Our global network</span>
+        <h2 id="testers-title">Test new products from anywhere.</h2>
+        <p>Join <strong>engineers and testers around the world</strong> who help founders spot problems before launch.</p>
+        <p>Try a product and tell the team where you got stuck. No research experience needed.</p>
         <Link className={styles.actionLink + " " + styles.testerLink} href="/become-a-tester">
           Become a tester <ArrowUpRight size={18} aria-hidden />
         </Link>

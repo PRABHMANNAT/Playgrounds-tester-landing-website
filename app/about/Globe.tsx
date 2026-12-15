@@ -127,5 +127,10 @@ export function Globe() {
         <path d="m375 334 4 11 12 4-12 5-4 13-4-13-12-5 12-4Z" fill="#fff8db" />
       </g>
     </svg>
+    <div className={styles.faces} aria-hidden="true">
+      {[1, 3, 5, 8].map(id => (
+        <Image key={id} src={`/research/avatars/vibrent_${id}.webp`} alt="" width={88} height={88} unoptimized />
+      ))}
+    </div>
   </div>;
 }
