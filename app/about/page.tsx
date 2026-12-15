@@ -139,6 +139,8 @@ export default function Page() {
       </div>
     </section>
 
+    <hr className={styles.sectionDivider} />
+
     <section aria-labelledby="testers-title" className={styles.world}>
       <div className={styles.worldCopy}>
         <span className={styles.kicker}>Our global network</span>
