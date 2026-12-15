@@ -51,3 +51,31 @@ test("Work filters and searches concepts and restores a shared result on phones"
   await expect(cards.getByRole("heading", { name: "Above · Property enquiries CRM" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test("the same About URL uses the navigation and footer of its host", async ({ request }) => {
+  const techHeaders = { Host: "tech.tryplayground.net" };
+  const work = await request.get("/projects", { headers: techHeaders, maxRedirects: 0 });
+  expect(work.status()).toBe(200);
+  const workHtml = load(await work.text());
+  const aboutHref = workHtml("nav[aria-label='Tech navigation'] a")
+    .filter((_, link) => workHtml(link).text() === "About").attr("href");
+  expect(aboutHref).toBe("/about");
+
+  const techAbout = await request.get("/about", { headers: techHeaders, maxRedirects: 0 });
+  const mainAbout = await request.get("/about", { headers: { Host: "tryplayground.net" }, maxRedirects: 0 });
+  expect(techAbout.status()).toBe(200);
+  expect(mainAbout.status()).toBe(200);
+
+  const tech = load(await techAbout.text());
+  const main = load(await mainAbout.text());
+  expect(tech("main h1").text()).toBe(main("main h1").text());
+  expect(tech("nav[aria-label='Tech navigation'] [aria-current='page']").attr("href")).toBe("/about");
+  expect(tech("footer .pg-tech-footgrid h2").map((_, heading) => tech(heading).text()).get())
+    .toEqual(["Explore", "Company", "Policies"]);
+  expect(main("nav[aria-label='Main navigation'] [aria-current='page']").attr("href")).toBe("/about");
+  expect(main("footer .pg-tech-footgrid")).toHaveLength(0);
+
+  for (const asset of ["/about/hillside-wide.webp", "/founders/prabhmannat.jpeg"]) {
+    expect((await request.get(asset, { headers: techHeaders, maxRedirects: 0 })).status()).toBe(200);
+  }
+});
