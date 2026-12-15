@@ -34,7 +34,7 @@ export function SiteHeader() {
 
 function TechHeader({ home }: { home: string }) {
   const [open, setOpen] = useState(false);
-  const links = [["Home", home], ["Work", `${home}#website-showcase`], ["Services", `${home}#services`], ["About", "/about"], ["Contact", `${home}#project`]];
+  const links = [["Work", `${home}#website-showcase`], ["Services", `${home}#services`], ["About", "/about"], ["Contact", `${home}#project`]];
   return (
     <header className="pg-header" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
       <div className="pg-navbar">
