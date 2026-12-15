@@ -103,7 +103,13 @@ export default function Page() {
         </div>
       </div>
 
-      <p className={styles.storyNote}>When you ask for feedback, be specific about who you want to hear from. If you’re building a tool for software teams, talk to engineers who do that work and ask them to walk you through how they did it last time.</p>
+      <p className={styles.storyNote}>
+        When you ask for feedback, look for people who already do the work your product is meant to help with.
+        If you’re building a tool for code reviews, ask an engineer to walk you through their last review.
+        Find out what they checked first, where they had to wait, and whether they needed another app to find something.
+        Bring an early version to the next conversation and ask someone to do the same task.
+        You’ll see which steps your tool makes easier and where people still need their usual tools.
+      </p>
 
       <div className={styles.editorialRow + " " + styles.vision}>
         <div className={styles.prose}>

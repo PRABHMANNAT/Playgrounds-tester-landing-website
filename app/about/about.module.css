@@ -76,7 +76,6 @@
   align-items: center;
 }
 .storyNote {
-  max-width: 68ch;
   margin: clamp(24px, 4vw, 54px) 0 clamp(48px, 7vw, 96px);
   color: var(--text);
   font-size: clamp(1rem, 1.31vw, 1.16rem);
