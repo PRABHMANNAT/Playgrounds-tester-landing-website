@@ -22,19 +22,39 @@ const pages = [
 ];
 
 type Section = { title: string; content: ReactNode };
+type PolicyVariant = {
+  artwork: string;
+  heroImage?: string;
+  eyebrow: string;
+  action: string;
+  contactTitle: string;
+  contactCopy: string;
+  contactHref: string;
+  navigation: { href: string; name: string; icon: typeof BookOpen }[];
+};
 
-export function PolicyLayout({ page, title, intro, note, sections }: {
-  page: string; title: string; intro: string; note: string; sections: Section[];
+export function PolicyLayout({ page, title, intro, note, sections, variant }: {
+  page: string; title: string; intro: string; note?: string; sections: Section[]; variant?: PolicyVariant;
 }) {
-  const policy = pages.find(item => item.href === page);
+  const current = pages.find(item => item.href === page);
+  const policy = variant ?? current;
   const styles = policy ? illustratedStyles : legacyStyles;
   const SectionHeading = policy ? "h3" : "h2";
-  const Icon = policy?.icon ?? BookOpen;
-  const contact = page === "/privacy" || page === "/cookies" ? "/contact?topic=privacy" : "/contact";
+  const Icon = current?.icon ?? BookOpen;
+  const contact = variant?.contactHref ?? (page === "/privacy" || page === "/cookies" ? "/contact?topic=privacy" : "/contact");
   const contents = <ol>{sections.map((section,index) => <li key={section.title}><a href={`#section-${index+1}`}><span>{String(index+1).padStart(2,"0")}</span>{section.title}</a></li>)}</ol>;
   return <main id="main" className={`${home.page} ${styles.page} ${policy ? documentSerif.variable : ""}`} data-page={page}>
     <header className={styles.hero}>
-      {policy && <div className={styles.heroArt} aria-hidden="true"><Image src={`/policies/${policy.artwork}-hero.webp`} alt="" fill sizes="(max-width: 650px) 650px, 100vw" preload /></div>}
+      {policy && <div className={styles.heroArt} aria-hidden="true">
+        <Image
+          className={variant?.heroImage ? styles.wideArtwork : undefined}
+          src={variant?.heroImage ?? `/policies/${policy.artwork}-hero.webp`}
+          alt=""
+          fill
+          sizes="(max-width: 650px) 650px, 100vw"
+          preload
+        />
+      </div>}
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>{policy?.eyebrow ?? "The way we work"}</p>
         <h1>{title}</h1>
@@ -47,8 +67,8 @@ export function PolicyLayout({ page, title, intro, note, sections }: {
         <span className={styles.seal}><ShieldCheck size={25} strokeWidth={1.5} /></span>
       </div>}
     </header>
-    <nav className={styles.pageNav} aria-label="Policies">
-      {pages.map(({href,name,icon: NavIcon}) => <Link key={href} href={href} aria-current={href === page ? "page" : undefined}><NavIcon size={18} aria-hidden="true" />{name}</Link>)}
+    <nav className={variant ? `${styles.pageNav} ${styles.morePolicies}` : styles.pageNav} aria-label="Policies">
+      {(variant?.navigation ?? pages).map(({href,name,icon: NavIcon}) => <Link key={href} href={href} aria-current={href === page ? "page" : undefined}><NavIcon size={18} aria-hidden="true" />{name}</Link>)}
     </nav>
     <div className={styles.reading} id="page-content">
       {!policy && <aside className={styles.sidebar}>
@@ -71,7 +91,7 @@ export function PolicyLayout({ page, title, intro, note, sections }: {
         Contact Playground <ArrowUpRight size={17} strokeWidth={1.6} aria-hidden="true" />
       </Link>
       <div className={styles.contactArt} aria-hidden="true">
-        <Image src={`/policies/${policy.artwork}-support.webp`} alt="" width={640} height={640} unoptimized />
+        <Image src={`/policies/${policy.artwork}-support.webp`} alt="" width={640} height={640} unoptimized={!variant} />
       </div>
     </section> : <section className={styles.contact} aria-labelledby="policy-contact-title"><div><p className={styles.eyebrow}>A conversation starts here</p><h2 id="policy-contact-title">Something on your mind?</h2><p>Ask a question, share a concern or tell us what could be clearer.</p></div><Link href={contact}>Talk to Playground <ArrowUpRight size={18} aria-hidden="true" /></Link></section>}
   </main>;

@@ -187,6 +187,7 @@
 }
 :global(body):has(.page) :global(.pg-footer) :global(.pg-wrap) { width: 100%; max-width: 1320px; }
 :global(body):has(.page) :global(.pg-footgrid) { grid-template-columns: 1.25fr repeat(4, 1fr); gap: 45px; padding-bottom: 70px; }
+:global(body):has(.page) :global(.pg-tech-footgrid) { grid-template-columns: 1.25fr repeat(3, 1fr); }
 :global(body):has(.page) :global(.pg-footgrid) h2 { text-transform: uppercase; font-family: var(--font-sans); font-size: .82rem; font-weight: 700; letter-spacing: .02em; color: #f0f1f4; border-bottom: 1px solid #ffffff26; padding-bottom: 17px; margin-bottom: 15px; }
 :global(body):has(.page) :global(.pg-footgrid) > div > a:not(:global(.pg-lockup)) { color: #bec1c8; font-size: .9rem; line-height: 1.5; min-height: 40px; display: flex; align-items: center; margin: 0; }
 :global(body):has(.page) :global(.pg-footgrid) p { color: #a5abb5; font-size: .87rem; line-height: 1.7; margin-top: 20px; }
@@ -217,6 +218,7 @@
   .feature h3 { font-size: 1.9rem; }.featureCopy p { font-size: .84rem; }
   .studyCopy { padding: 32px; }.studyImage { min-height: 640px; }
   :global(body):has(.page) :global(.pg-footgrid) { grid-template-columns: repeat(4, 1fr); }
+  :global(body):has(.page) :global(.pg-tech-footgrid) { grid-template-columns: repeat(3, 1fr); }
   :global(body):has(.page) :global(.pg-footgrid) > div:first-child { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
   :global(body):has(.page) :global(.pg-footgrid) > div:first-child p { margin: 0; }
 }
@@ -253,6 +255,7 @@
   .close { padding: 55px 24px 80px; }.close > p { font-size: 1rem; }
   :global(body):has(.page) :global(.pg-footer) { margin: 0 10px 10px; padding: 35px 24px 20px; border-radius: 22px; }
   :global(body):has(.page) :global(.pg-footgrid) { grid-template-columns: repeat(2, 1fr); gap: 32px 25px; padding-bottom: 35px; }
+  :global(body):has(.page) :global(.pg-tech-footgrid) { grid-template-columns: repeat(2, 1fr); }
   :global(body):has(.page) :global(.pg-footgrid) > div:first-child { display: block; }
   :global(body):has(.page) :global(.pg-footgrid) > div:first-child p { margin-top: 18px; }
   :global(body):has(.page) :global(.pg-footgrid) > div > a:not(:global(.pg-lockup)) { font-size: .85rem; min-height: 44px; }

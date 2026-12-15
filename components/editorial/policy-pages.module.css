@@ -120,6 +120,7 @@
   .heroCopy { width: 100%; }
   .heroArt { top: auto; bottom: 0; height: 200px; }
   .heroArt img { object-position: right bottom; }
+  .heroArt img.wideArtwork { object-position: center; }
   .hero::after { background: linear-gradient(#edf4ee 0%,#edf4ee 60%,#edf4ee00 82%); }
   .page .hero h1 { font-size: clamp(39px,10vw,52px); }
   .intro { font-size: 14px; line-height: 1.7; max-width: 38ch; margin: 15px 0 19px; }
@@ -151,6 +152,41 @@
   .contactArt { grid-column: 2; grid-row: 1; }
   .contactDescription { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.45; }
   .contactLink { grid-column: 1 / -1; justify-self: start; }
+}
+.pageNav.morePolicies {
+  width: min(820px, calc(100% - 40px));
+  grid-template-columns: repeat(6, minmax(0, max-content));
+  justify-content: space-between;
+  gap: 4px;
+  margin: 22px auto 34px;
+  padding: 4px;
+  border: 1px solid #dce4dc;
+  border-radius: 28px;
+  background: #fbfcf9;
+  box-shadow: 0 2px 4px #263f2810, 0 12px 26px -16px #28453652;
+}
+.page .morePolicies a {
+  flex-direction: row;
+  gap: 6px;
+  min-height: 44px;
+  padding: 5px clamp(8px, 1.2vw, 16px);
+  border-radius: 24px;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+}
+.morePolicies svg { flex: none; width: 15px; height: 15px; }
+.page .morePolicies a:not([aria-current]):hover { background: #eaf1e8; }
+.page .morePolicies a:focus-visible { outline: 2px solid #315d43; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .pageNav.morePolicies {
+    width: min(480px, calc(100% - 32px));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 18px auto 28px;
+    border-radius: 20px;
+  }
+  .page .morePolicies a { padding-inline: 4px; border-radius: 15px; font-size: 12px; }
+  .morePolicies svg { display: none; }
 }
 @media(prefers-reduced-motion:reduce) { .page *, .page *::before, .page *::after { transition: none; animation: none; scroll-behavior: auto; } }
 @media print { .hero { padding: 20px; background: #fff; border: 0; } .heroArt,.hero::after,.pageNav,.contact,.backTop,.jump,.documentHeader { display: none; } .heroCopy { width: 100%; } .reading { display: block; width: 100%; padding: 0; } .document { border: 0; box-shadow: none; } .documentFrame { width: 100%; } .documentFrame::before,.documentFrame::after { display: none; } .document > section { break-inside: avoid; } }
