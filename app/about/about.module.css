@@ -92,14 +92,14 @@
 }
 .prose p:first-of-type { font-weight: 650; color: var(--forest); }
 .prose p + p, .worldCopy p + p { margin-top: 1em; }
-.prose a, .people a {
+.people a {
   color: #245594;
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: #24559470;
 }
-.prose a:hover, .people a:hover { text-decoration-color: currentColor; }
+.people a:hover { text-decoration-color: currentColor; }
 .universities {
   list-style: none;
   padding: 0;

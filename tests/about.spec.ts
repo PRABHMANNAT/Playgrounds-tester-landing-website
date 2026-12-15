@@ -67,14 +67,15 @@ for (const width of [320, 390, 768, 1440]) {
   });
 }
 
-test("Keyboard users can follow the university and research links down to the globe", async ({ page }) => {
+test("Keyboard users can follow the research link down to the globe", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/about");
   const main = page.getByRole("main");
+  await expect(main.getByText("Australia’s top five universities", { exact: true })).toBeVisible();
+  await expect(main.getByRole("link", { name: /top five universities/ })).toHaveCount(0);
   await main.getByRole("link", { name: "Our story" }).focus();
   for (const target of [
-    main.getByRole("link", { name: /top five universities/ }),
     main.getByRole("link", { name: /Swasth AI.*IEEE/ }),
     main.getByRole("link", { name: "Become a tester" }),
     main.getByRole("button", { name: /globe rotation/ }),

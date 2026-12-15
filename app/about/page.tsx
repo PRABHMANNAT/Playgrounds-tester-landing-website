@@ -93,7 +93,7 @@ export default function Page() {
           <h2 id="story-title">Why we built Playground</h2>
           <p>We built Playground to make it easier for founders to talk to the people who might use their products. Finding the right people takes time, especially when you’re still working out what to build.</p>
           <p>Start with one thing you need to learn. Ask people how they solve the problem today, then show them an early version and see whether it makes the job easier.</p>
-          <p>Today, our network includes engineers from <strong>UTS</strong> and <a href="https://www.topuniversities.com/university-rankings-articles/world-university-rankings/top-universities-australia">Australia’s top five universities</a>.</p>
+          <p>Today, our network includes engineers from <strong>UTS</strong> and <strong>Australia’s top five universities</strong>.</p>
           <ul className={styles.universities} aria-label="Australian universities represented in our network">
             {universities.map(name => <li key={name}>{name}</li>)}
           </ul>
