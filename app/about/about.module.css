@@ -280,10 +280,10 @@
   flex: 0 0 auto;
   min-width: 3.2rem;
   padding: .36rem .55rem .34rem .65rem;
-  border: 1px solid #c7cec3;
+  border: 1px solid #101114;
   border-radius: 3px;
-  background: #f8f8f3;
-  color: #304338;
+  background: #101114;
+  color: #fff;
   font-size: .7rem;
   font-weight: 700;
   letter-spacing: .14em;
