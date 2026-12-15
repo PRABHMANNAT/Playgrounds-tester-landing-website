@@ -18,7 +18,7 @@ export const metadata = pageMetadata(
 const founders = [
   {
     name: "Prabhmannat Singh", role: "CTO", photo: "prabhmannat.jpeg",
-    experience: <><span>FDE at KWTC UK</span>{" "}<span>Ex-Deloitte intern</span></>,
+    experience: <><span>FDE at KWTC UK</span>{" "}<span>Ex-Deloitte</span></>,
     detail: <><a href="https://doi.org/10.1109/ACROSET66531.2025.11280738"
       aria-label="Read the Swasth AI healthcare research paper published by IEEE">
       Swasth AI <ArrowUpRight size={15} aria-hidden />
@@ -31,8 +31,8 @@ const founders = [
   },
   {
     name: "Adhiraj Dogra", role: "CEO", photo: "adhiraj.png",
-    experience: "Machine learning researcher",
-    detail: "NSW Health",
+    experience: "Machine learning engineer at NSW Health",
+    detail: "Researcher at the University of Sydney",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function Page() {
         <p>Join our network of engineers and testers and help founders spot problems before launch.</p>
         <p>Try a product and tell the team where you got stuck. No research experience needed.</p>
         <Link className={styles.actionLink + " " + styles.testerLink} href="/become-a-tester">
-          Become a tester <ArrowUpRight size={18} aria-hidden />
+          Apply as an engineer <ArrowUpRight size={18} aria-hidden />
         </Link>
       </div>
       <Globe />

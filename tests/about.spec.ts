@@ -77,7 +77,7 @@ test("Keyboard users can follow the research link down to the globe", async ({ p
   await main.getByRole("link", { name: "Our story" }).focus();
   for (const target of [
     main.getByRole("link", { name: /Swasth AI.*IEEE/ }),
-    main.getByRole("link", { name: "Become a tester" }),
+    main.getByRole("link", { name: "Apply as an engineer" }),
     main.getByRole("button", { name: /globe rotation/ }),
   ]) {
     await page.keyboard.press("Tab");
