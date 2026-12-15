@@ -26,35 +26,39 @@ function HomeLink({ onClick }: { onClick?: () => void }) {
 export function SiteHeader() {
   const path = "/" + useSelectedLayoutSegments().join("/");
   const isPolicy = path.startsWith(techPolicyBase + "/");
+  const isWork = path === "/projects";
 
-  if (isPolicy || path === "/tech-home" || (process.env.NODE_ENV === "development" && path === "/tech-solutions")) {
-    return <TechHeader home={path === "/tech-home" ? "/" : "/tech-solutions"} showHome={isPolicy} />;
+  if (isWork || isPolicy || path === "/tech-home" || (process.env.NODE_ENV === "development" && path === "/tech-solutions")) {
+    return <TechHeader home={path === "/tech-home" ? "/" : "/tech-solutions"} showHome={isPolicy || isWork} isWork={isWork} />;
   }
 
   return <MarketingHeader path={path} />;
 }
 
-function TechHeader({ home, showHome }: { home: string; showHome: boolean }) {
+function TechHeader({ home, showHome, isWork }: { home: string; showHome: boolean; isWork: boolean }) {
   const [open, setOpen] = useState(false);
   const links = [
     ...(showHome ? [["Home", home]] : []),
-    ["Work", `${home}#website-showcase`],
+    ["Work", "/projects"],
     ["Services", `${home}#services`],
     ["About", "/about"],
     ["Contact", `${home}#project`],
   ];
+  const brand = <Link href={home} className="pg-lockup" aria-label="Playground home"><Mark />playground</Link>;
+  const navigation = (
+    <nav className="pg-toplinks" aria-label="Tech navigation">
+      {links.map(([label, href]) => <Link key={label} href={href} aria-current={isWork && label === "Work" ? "page" : undefined}>{label}</Link>)}
+    </nav>
+  );
   return (
-    <header className="pg-header" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
+    <header className="pg-header" data-tech-work={isWork || undefined} onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
       <div className="pg-navbar">
-        <Link href={home} className="pg-lockup" aria-label="Playground home"><Mark />playground</Link>
-        <nav className="pg-toplinks" aria-label="Tech navigation">
-          {links.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
-        </nav>
+        {isWork ? <div className="pg-work-nav">{brand}{navigation}</div> : <>{brand}{navigation}</>}
         <ProjectConversation compact messageHref={showHome ? `${home}#project` : "#project"} />
         <button className="pg-menu" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="pg-tech-mobile" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
       <nav id="pg-tech-mobile" className="pg-mobile" aria-label="Mobile tech navigation" hidden={!open}>
-        {links.map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}<ArrowUpRight className="pg-mobile-arrow" size={16} aria-hidden="true" /></Link>)}
+        {links.map(([label, href]) => <Link key={label} href={href} aria-current={isWork && label === "Work" ? "page" : undefined} onClick={() => setOpen(false)}>{label}<ArrowUpRight className="pg-mobile-arrow" size={16} aria-hidden="true" /></Link>)}
       </nav>
     </header>
   );

@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, PhoneCall, X } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
+import { projectWhatsAppUrl } from "@/lib/project-whatsapp";
 import styles from "./ProjectConversation.module.css";
 
-const whatsapp = "https://wa.me/61402355064?text=";
+const enquiryUrl = projectWhatsAppUrl("Hi Playground, I’d like to discuss a project.");
 
 export function ProjectWhatsApp({ className }: { className?: string }) {
   return (
-    <a className={className} href={whatsapp + encodeURIComponent("Hi Playground, I’d like to discuss a project.")} target="_blank" rel="noreferrer">
+    <a className={className} href={enquiryUrl} target="_blank" rel="noreferrer">
       Message us on WhatsApp <ArrowUpRight aria-hidden="true" size={16} />
     </a>
   );
@@ -69,7 +70,7 @@ export function ProjectConversation({ messageHref, eyes = false, compact = false
           <h2 id={title}>Let’s talk.</h2>
           <p id={description}>Choose how you’d like to reach us.</p>
           <div className={styles.options}>
-            <a className={styles.whatsapp} href={whatsapp + encodeURIComponent("Hi Playground, I’d like to discuss a project.")} target="_blank" rel="noreferrer">
+            <a className={styles.whatsapp} href={enquiryUrl} target="_blank" rel="noreferrer">
               <span className={styles.optionIcon}><Image src="/tech-solutions/webstell/whatsapp-icon.png" width={30} height={30} alt="" /></span>
               <span><strong>Chat with us on WhatsApp</strong><small>Send a quick message to the team.</small></span>
               <ArrowUpRight aria-hidden="true" size={19} />

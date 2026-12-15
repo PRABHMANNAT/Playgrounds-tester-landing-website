@@ -26,10 +26,10 @@ const groups = [
 
 export function SiteFooter() {
   const path = "/" + useSelectedLayoutSegments().join("/");
-  if (path === "/tech-home" || path.startsWith(techPolicyBase + "/") || (process.env.NODE_ENV === "development" && path === "/tech-solutions")) {
+  if (path === "/tech-home" || path === "/projects" || path.startsWith(techPolicyBase + "/") || (process.env.NODE_ENV === "development" && path === "/tech-solutions")) {
     const home = path === "/tech-home" ? "/" : "/tech-solutions";
     const techGroups = [
-      { title: "Explore", links: [["Home", home], ["Services", `${home}#services`], ["Work", `${home}#website-showcase`]] },
+      { title: "Explore", links: [["Home", home], ["Services", `${home}#services`], ["Work", "/projects"]] },
       { title: "Company", links: [["Why Playground", `${home}#delivery`], ["Insights", "/market-research"], ["Our team", "/about"], ["FAQs", `${home}#questions`], ["Contact", `${home}#project`]] },
       { title: "Policies", links: techPolicyLinks.map(({ slug, label }) => [label, `${techPolicyBase}/${slug}`]) },
     ];

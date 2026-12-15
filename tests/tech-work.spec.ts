@@ -1,0 +1,42 @@
+import { expect, test } from "@playwright/test";
+import { load } from "cheerio";
+
+test("the tech hostname serves Work and links to it from the homepage", async ({ request }) => {
+  const headers = { Host: "tech.tryplayground.net" };
+  const home = await request.get("/", { headers, maxRedirects: 0 });
+  expect(home.status()).toBe(200);
+  const homeHtml = load(await home.text());
+  expect(homeHtml("nav[aria-label='Tech navigation'] a").filter((_, link) => homeHtml(link).text() === "Work").attr("href")).toBe("/projects");
+
+  const work = await request.get("/projects", { headers, maxRedirects: 0 });
+  expect(work.status()).toBe(200);
+  const workHtml = load(await work.text());
+  expect(workHtml("nav[aria-label='Tech navigation'] [aria-current='page']").text()).toBe("Work");
+  expect(workHtml(".project-grid article")).toHaveLength(46);
+  expect(workHtml(".case-grid article")).toHaveLength(3);
+  expect((await request.get("/tech-solutions/webstell/work/projects-hero.webp", { headers, maxRedirects: 0 })).status()).toBe(200);
+});
+
+test("Work filters and searches concepts and restores a shared result on phones", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects");
+  await expect(page.getByRole("heading", { name: "All projects." })).toBeVisible();
+  await page.getByRole("button", { name: "Filter projects", exact: true }).click();
+  await page.getByRole("button", { name: /Travel & tourism/ }).click();
+  await expect(page).toHaveURL(/industry=travel/);
+  await page.getByRole("searchbox", { name: "Find a direction" }).fill("The Stay");
+  const cards = page.locator(".project-grid article");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first().getByRole("heading")).toHaveText("The Stay");
+  const hero = cards.first().getByRole("img");
+  await hero.scrollIntoViewIfNeeded();
+  await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+
+  await page.reload();
+  await expect(cards).toHaveCount(1);
+  await page.getByRole("searchbox", { name: "Find a direction" }).fill("unmatched-sequence");
+  await expect(page.getByRole("heading", { name: "No matching directions yet." })).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(cards).toHaveCount(46);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

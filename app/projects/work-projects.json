@@ -1,0 +1,324 @@
+[
+  {
+    "id": "nomia",
+    "title": "Nomia",
+    "category": "Travel & Lifestyle",
+    "description": "A WEBSTELL travel-planning concept that turns one prompt into the beginning of a tailored journey.",
+    "asset": "project-nomia.webp"
+  },
+  {
+    "id": "the-stay",
+    "title": "The Stay",
+    "category": "Travel & Stays",
+    "description": "A WEBSTELL stay concept that brings atmosphere, practical details and a clear booking path into one calm journey.",
+    "asset": "project-the-stay.webp"
+  },
+  {
+    "id": "the-course",
+    "title": "The Course",
+    "category": "Leisure & Hospitality",
+    "description": "A WEBSTELL course concept that makes a complete landscape easy to understand, explore and plan around.",
+    "asset": "project-the-course.webp"
+  },
+  {
+    "id": "ferea",
+    "title": "Ferea",
+    "category": "Food & Drink",
+    "description": "A WEBSTELL coffee concept where rich flavour, distinct character and quick ordering meet in one memorable storefront.",
+    "asset": "project-ferea.webp"
+  },
+  {
+    "id": "vantage",
+    "title": "Vantage",
+    "category": "Health & Fitness",
+    "description": "A WEBSTELL performance concept that helps ambitious players find the right next step with energy and clarity.",
+    "asset": "project-vantage.webp"
+  },
+  {
+    "id": "gen-z",
+    "title": "GEN-Z Dash",
+    "category": "Fashion & Accessories",
+    "description": "A WEBSTELL fashion concept where product, identity and attitude arrive with equal impact.",
+    "asset": "project-gen-z.webp"
+  },
+  {
+    "id": "wedding",
+    "title": "W&R",
+    "category": "Weddings & Events",
+    "description": "A WEBSTELL wedding concept designed to carry the feeling of a celebration from first glance to RSVP.",
+    "asset": "project-wedding.webp"
+  },
+  {
+    "id": "fintechx",
+    "title": "FintechX",
+    "category": "Finance & Technology",
+    "description": "A WEBSTELL finance concept that gives sophisticated tools an approachable, confidence-building digital home.",
+    "asset": "project-fintechx.webp"
+  },
+  {
+    "id": "noctra",
+    "title": "Noctra",
+    "category": "Culture & Hospitality",
+    "description": "A WEBSTELL observatory concept that turns an after-dark visit into a sense of wonder and discovery.",
+    "asset": "project-noctra.webp"
+  },
+  {
+    "id": "above",
+    "title": "Above",
+    "category": "Property & Real Estate",
+    "description": "A WEBSTELL property concept designed to make a residence feel as considered online as it is in person.",
+    "asset": "project-above.webp"
+  },
+  {
+    "id": "aeronis",
+    "title": "Aeronis",
+    "category": "Clean Energy",
+    "description": "A WEBSTELL clean-energy concept that gives innovation, performance and long-term impact a focused stage.",
+    "asset": "project-aeronis.webp"
+  },
+  {
+    "id": "safario",
+    "title": "Safario",
+    "category": "Travel & Lifestyle",
+    "description": "A WEBSTELL travel concept shaped to turn vivid safari inspiration into confident, considered itinerary enquiries.",
+    "asset": "project-safario.webp"
+  },
+  {
+    "id": "bakery-co",
+    "title": "Bakery Co.",
+    "category": "Food & Drink",
+    "description": "A WEBSTELL bakery concept that pairs the warmth of a neighbourhood counter with a clear path to the daily menu.",
+    "asset": "project-bakery-co.webp"
+  },
+  {
+    "id": "twofive",
+    "title": "Twofive",
+    "category": "Food & Drink",
+    "description": "A WEBSTELL coffee concept built around a crisp visual identity, opening hours and an unhurried morning ritual.",
+    "asset": "project-twofive.webp"
+  },
+  {
+    "id": "common-grounds",
+    "title": "Common Grounds",
+    "category": "Food & Drink",
+    "description": "A WEBSTELL coffee concept that gives a simple cup, a strong message and local details equal presence.",
+    "asset": "project-common-grounds.webp"
+  },
+  {
+    "id": "harbor-favorites",
+    "title": "Harbor Favorites",
+    "category": "Food & Drink",
+    "description": "A WEBSTELL menu concept that makes popular drinks feel instantly browseable across desktop and mobile.",
+    "asset": "project-harbor-favorites.webp"
+  },
+  {
+    "id": "deux",
+    "title": "Deux",
+    "category": "Food & Drink",
+    "description": "A WEBSTELL bakery concept with expressive type, generous product photography and a playful shopfront energy.",
+    "asset": "project-deux.webp"
+  },
+  {
+    "id": "latte-haven",
+    "title": "Latte Haven",
+    "category": "Food & Drink",
+    "description": "A WEBSTELL café concept that turns a good coffee, a welcoming room and the menu into one calm invitation.",
+    "asset": "project-latte-haven.webp"
+  },
+  {
+    "id": "latte-haven-journal",
+    "title": "Latte Haven Journal",
+    "category": "Food & Drink",
+    "description": "A WEBSTELL editorial concept that lets a café extend its story through thoughtful origin notes and image-led articles.",
+    "asset": "project-latte-haven-journal.webp"
+  },
+  {
+    "id": "mewar",
+    "title": "Mewar",
+    "category": "Culture & Hospitality",
+    "description": "A WEBSTELL fine-dining concept that brings heritage, craft and the dining experience together in a rich visual world.",
+    "asset": "project-mewar.webp"
+  },
+  {
+    "id": "velox",
+    "title": "Velox",
+    "category": "Logistics & Technology",
+    "description": "A WEBSTELL port-technology concept that makes complex automation feel visible, immediate and ready to act on.",
+    "asset": "project-velox.webp"
+  },
+  {
+    "id": "altruist-mission",
+    "title": "Altruist Mission",
+    "category": "Nonprofit & Community",
+    "description": "A WEBSTELL impact-report concept that uses vivid stories and clear goals to make progress feel tangible.",
+    "asset": "project-altruist-mission.webp"
+  },
+  {
+    "id": "altruist-impact",
+    "title": "Altruist",
+    "category": "Nonprofit & Community",
+    "description": "A WEBSTELL giving concept designed to turn a shared purpose into a direct, human donation journey.",
+    "asset": "project-altruist-impact.webp"
+  },
+  {
+    "id": "matter",
+    "title": "Matter",
+    "category": "Creative Agency",
+    "description": "A WEBSTELL studio concept that layers motion, playful objects and a direct point of view into a memorable introduction.",
+    "asset": "project-matter.webp"
+  },
+  {
+    "id": "agriculture-consulting",
+    "title": "Agriculture Consulting",
+    "category": "Agriculture & Sustainability",
+    "description": "A WEBSTELL consultancy concept that gives practical farm guidance a confident, modern presentation.",
+    "asset": "project-agriculture-consulting.webp"
+  },
+  {
+    "id": "farmio",
+    "title": "Farmio",
+    "category": "Agriculture & Technology",
+    "description": "A WEBSTELL agriculture concept that connects smart farming tools with a clear, growth-focused story.",
+    "asset": "project-farmio.webp"
+  },
+  {
+    "id": "alpine-planner",
+    "title": "Alpine Planner",
+    "category": "Travel & Lifestyle",
+    "description": "A WEBSTELL trip-planning concept that maps a changing route, useful details and the feeling of the outdoors.",
+    "asset": "project-alpine-planner.webp"
+  },
+  {
+    "id": "nomia-plans",
+    "title": "Nomia Plans",
+    "category": "Travel & Lifestyle",
+    "description": "A WEBSTELL travel-planning concept that makes every itinerary easy to shape, adjust and carry with you.",
+    "asset": "project-nomia-plans.webp"
+  },
+  {
+    "id": "nexura",
+    "title": "Nexura",
+    "category": "Technology & AI",
+    "description": "A WEBSTELL AI-operations concept that makes an ambitious product story feel approachable from the first screen.",
+    "asset": "project-nexura.webp"
+  },
+  {
+    "id": "montana",
+    "title": "Montana",
+    "category": "Creative Agency",
+    "description": "A WEBSTELL agency concept that gives bold strategy, editorial design and client proof an unmistakable stage.",
+    "asset": "project-montana.webp"
+  },
+  {
+    "id": "rumaya",
+    "title": "Rumaya",
+    "category": "Travel & Stays",
+    "description": "A WEBSTELL retreat concept that turns rooms, stories and quiet hospitality into a considered booking journey.",
+    "asset": "project-rumaya.webp"
+  },
+  {
+    "id": "elian-valen",
+    "title": "Elian Valen",
+    "category": "Fashion & Accessories",
+    "description": "A WEBSTELL fashion concept where a new collection reads with the focus and confidence of an editorial campaign.",
+    "asset": "project-elian-valen.webp"
+  },
+  {
+    "id": "fathom",
+    "title": "Fathom",
+    "category": "Creative Agency",
+    "description": "A WEBSTELL marketing-agency concept that balances an artful visual world with confident, strategic positioning.",
+    "asset": "project-fathom.webp"
+  },
+  {
+    "id": "vinea-journal",
+    "title": "Vinea Journal",
+    "category": "Food, Drink & Culture",
+    "description": "A WEBSTELL winery-journal concept that gives seasonal stories, place and product a soft, hand-crafted rhythm.",
+    "asset": "project-vinea-journal.webp"
+  },
+  {
+    "id": "kriste",
+    "title": "Kristé",
+    "category": "Beauty & Wellness",
+    "description": "A WEBSTELL skincare concept that helps customers understand their routine and explore a curated product range.",
+    "asset": "project-kriste.webp"
+  },
+  {
+    "id": "echelon",
+    "title": "Echelon",
+    "category": "Creative Agency",
+    "description": "A WEBSTELL digital-agency concept with a high-energy visual system built to make ambition impossible to miss.",
+    "asset": "project-echelon.webp"
+  },
+  {
+    "id": "ora",
+    "title": "Ora",
+    "category": "Fashion & Accessories",
+    "description": "A WEBSTELL accessories concept that treats a sculptural product as the centrepiece of a polished shopping story.",
+    "asset": "project-ora.webp"
+  },
+  {
+    "id": "flow",
+    "title": "Flow",
+    "category": "Health & Fitness",
+    "description": "A WEBSTELL wellbeing concept that makes finding balance, a class and a next step feel more personal.",
+    "asset": "project-flow.webp"
+  },
+  {
+    "id": "velour",
+    "title": "Velour",
+    "category": "Fashion & Accessories",
+    "description": "A WEBSTELL fashion concept that brings motion, product details and contemporary styling into one clean collection view.",
+    "asset": "project-velour.webp"
+  },
+  {
+    "id": "zenova",
+    "title": "Zenova",
+    "category": "Health & Wellness",
+    "description": "A WEBSTELL health concept that turns a personal care journey into an approachable, mobile-first experience.",
+    "asset": "project-zenova.webp"
+  },
+  {
+    "id": "velora",
+    "title": "Velora",
+    "category": "Home & Interiors",
+    "description": "A WEBSTELL lighting concept that gives a statement piece the scale, atmosphere and detail of an object worth living with.",
+    "asset": "project-velora.webp"
+  },
+  {
+    "id": "averon",
+    "title": "Averon",
+    "category": "Fintech & Technology",
+    "description": "A WEBSTELL payments concept that turns technical infrastructure into a sharp, direct B2B proposition.",
+    "asset": "project-averon.webp"
+  },
+  {
+    "id": "revolut-racing",
+    "title": "Revolut Racing",
+    "category": "Automotive & Technology",
+    "description": "A WEBSTELL motorsport concept that uses pace, precision and a dramatic visual system to create instant impact.",
+    "asset": "project-revolut-racing.webp"
+  },
+  {
+    "id": "abnormal",
+    "title": "Abnormal",
+    "category": "Fashion & Accessories",
+    "description": "A WEBSTELL fashion concept that lets a bold collection and its attitude lead the entire storefront.",
+    "asset": "project-abnormal.webp"
+  },
+  {
+    "id": "perf",
+    "title": "Perf.",
+    "category": "Beauty & Fragrance",
+    "description": "A WEBSTELL fragrance concept that gives a considered catalogue the visual restraint and sensory depth it deserves.",
+    "asset": "project-perf.webp"
+  },
+  {
+    "id": "chalet",
+    "title": "Chalet",
+    "category": "Travel & Stays",
+    "description": "A WEBSTELL mountain-stay concept that combines a cinematic alpine setting with an effortless route to book.",
+    "asset": "project-chalet.webp"
+  }
+]

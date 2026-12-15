@@ -23,8 +23,8 @@ const config: NextConfig = {
       { source: "/tech-home", has: [...techHost], destination: "/", permanent: false },
       { source: "/tech-home", destination: "/tech-solutions", permanent: false },
       {
-        // Serve the Software Solutions page, its public assets and its enquiry endpoint.
-        source: "/:path((?!(?:tech-solutions|_next|brand|fonts|research)(?:/|$)|(?:api/contact|opengraph-image|favicon\\.ico)$).+)",
+        // Serve the Software Solutions and Work pages, their assets, and the enquiry endpoint.
+        source: "/:path((?!(?:tech-solutions|_next|brand|fonts|research)(?:/|$)|(?:projects|api/contact|opengraph-image|favicon\\.ico)$).+)",
         has: [...techHost],
         destination: "https://tryplayground.net/:path",
         permanent: false,
