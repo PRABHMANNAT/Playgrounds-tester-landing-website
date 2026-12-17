@@ -31,8 +31,8 @@ export function SiteFooter() {
   if (techNavigation) {
     const { home } = techNavigation;
     const techGroups = [
-      { title: "Explore", links: [["Home", home], ["Services", `${home}#services`], ["Work", "/projects"]] },
-      { title: "Company", links: [["Why Playground", `${home}#delivery`], ["Insights", "/market-research"], ["Our team", "/about"], ["FAQs", `${home}#questions`], ["Contact", `${home}#project`]] },
+      { title: "Explore", links: [["Home", home], ["Services", "/services"], ["Work", "/projects"], ["Case studies", "/case-studies"]] },
+      { title: "Company", links: [["How we work", "/how-we-work"], ["Our team", "/about"], ["FAQs", "/faqs"], ["Contact", "/contact"], ["Book a call", "/schedule-project"]] },
       { title: "Policies", links: techPolicyLinks.map(({ slug, label }) => [label, `${techPolicyBase}/${slug}`]) },
     ];
     return <footer className="pg-footer"><div className="pg-wrap"><div className="pg-footgrid pg-tech-footgrid">

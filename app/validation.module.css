@@ -346,7 +346,15 @@
 :global(body):has(.page) :global(.pg-mobile) a { border: 0; }
 @media(max-width:400px) {
   :global(body):has(.page) :global(.pg-navjoin) { display: flex; padding: 11px 13px; }
-  :global(body):has(.page) :global(.pg-navbar) { padding-inline: 12px 8px; gap: 8px; flex-wrap: wrap; }
+  :global(body):has(.page) :global(.pg-navbar) { padding-inline: 12px 8px; gap: 8px; }
+  :global(body):has(.page) :global(.pg-navbar:not(.pg-techbar)) { flex-wrap: wrap; }
+}
+
+@media (max-width: 1000px) {
+  :global(body):has(.page) :global(.pg-navbar.pg-techbar) { gap: 8px; }
+}
+@media (max-width: 360px) {
+  :global(body):has(.page) :global(.pg-techbar .pg-lockup) { font-size: 1.18rem; }
 }
 
 @media (max-width: 1000px) {

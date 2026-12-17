@@ -6,7 +6,9 @@ A Next.js marketing website and private founder workspace for product and market
 
 Use Node.js 22, install dependencies with `npm ci`, and run `npm run dev`. Open the URL printed by Next.js. A local workspace uses embedded PostgreSQL in the ignored `.workspace-data/` directory. Use a dedicated `WORKSPACE_DATA_DIR` for an isolated test instance. Each local database supports a single running application process.
 
-Set `PLAYGROUND_TECH_PREVIEW=1` when starting a local preview of the tech site to use its navigation and footer on `/about`. On the hosted sites the domain selects the layout.
+Set `PLAYGROUND_TECH_PREVIEW=1` when starting a local preview of the tech site. Open `/tech-solutions` for the homepage. The preview uses the tech layout on `/about`, `/contact` and `/schedule-project`. On the hosted sites the domain selects the layout.
+
+The tech homepage previews the five services and links to `/services`, `/faqs` and `/contact`. Each `/services/[slug]` page covers the scope, a practical example, pre-launch checks and handover. Edit `app/tech-solutions/content.ts` to update the service directory, details and FAQs. The delivery process lives at `/how-we-work`. A recognised `service` on the contact URL starts an editable project message. The tech and marketing forms both use `/api/contact`.
 
 ## Connect the founder product locally
 
@@ -42,15 +44,17 @@ Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. To test
 
 `lib/analytics.ts` dispatches provider-neutral browser events, including demo completion, signup and first saved question. The default build sends no interaction data to a third-party analytics provider.
 
-The Software Solutions portfolio previews, capability artwork and reels are from the [Webstell Studio source repository](https://github.com/PRABHMANNAT/webstell). Project images are presented as studio concepts. The project dialog follows Webstell’s three-option flow and uses Playground’s contact inbox and the supplied Australian WhatsApp number.
+## Tech portfolio
 
-The tech site's `/projects` Work page adapts the [Webstell Projects page](https://github.com/PRABHMANNAT/webstell/tree/4089c8886a61f2926addadebd74eb4ebcee5fa2b/app/projects). It uses the existing optimized concept images. The Work hero uses a wide, text-free adaptation of the owner-supplied sunset reference.
+`app/case-studies/studies.ts` feeds the Work gallery, Case Studies directory, homepage selection and service examples. Each entry has a slug, editorial copy and a five-part flow diagram. The diagram follows an input through a system to a decision and two outcomes. Use existing slugs when revising copy so shared links continue to work.
 
-Work uses prebuilt responsive images. Run `node scripts/optimize-work-images.mjs` from this app after changing gallery artwork. Bump the versioned image directory and its references when replacing artwork that has already shipped.
+The 44 illustrated studies use generated interface mockups and example delivery plans. Keep the reconstruction notices in place until project-specific details and assets have been reviewed. No private client data is required to render these pages. Store each pair of illustrations in `public/tech-solutions/studies` as `<slug>.webp` (1536 × 1024) and `<slug>-thumb.webp` (768 × 512). The browser chooses the appropriate size for the grid. Use `tests/tech-case-studies.spec.ts` to check the routes, images, and diagrams.
+
+The Work hero retains the wide adaptation of the supplied sunset reference. The earlier gallery, capability artwork and reels originated in the [Webstell Studio source repository](https://github.com/PRABHMANNAT/webstell). The legacy `scripts/optimize-work-images.mjs` script covers that artwork. The project dialog uses Playground’s contact inbox and the supplied Australian WhatsApp number.
 
 ## Homepage presentation
 
-The homepage uses an original paper-and-cloud composition, a light research board, four dimensional product icons, and a Sherlock recruitment demonstration. Marketing headings use a system serif; product interfaces retain the local Manrope font. Software Solutions leads with a supplier billing workflow and includes a capabilities grid, portfolio, service details, delivery approach and FAQ. Its enquiry form uses the confirmed-delivery contact endpoint.
+The homepage uses an original paper-and-cloud composition, a light research board, four dimensional product icons, and a Sherlock recruitment demonstration. The tech portfolio pairs Newsreader headings with Manrope body copy. Software Solutions leads with a supplier billing workflow and links to individual services, selected case studies, FAQs and contact. Its enquiry form uses the confirmed-delivery contact endpoint.
 
 - `app/SherlockDemo.tsx` adapts the product app's profile-scanning sequence. `app/SherlockPress.tsx` reuses its conveyor artwork in blue and peach. Profiles are illustrative; the homepage does not run searches or send invitations.
 - `app/useAutoplay.ts` suspends both loops offscreen, in hidden tabs, when paused, or under reduced motion. Sherlock displays completed example matches when reduced motion is requested.

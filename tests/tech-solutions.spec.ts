@@ -13,7 +13,7 @@ test('the tech hostname serves Software Solutions directly at its root', async (
   const techHeader = techSite('header.pg-header');
   expect(techHeader.find('.pg-signin, .pg-navjoin')).toHaveLength(0);
   expect(techHeader.find('.pg-toplinks a').map((_, link) => techSite(link).text()).get()).toEqual([
-    'Work', 'Services', 'About', 'Contact',
+    'Work', 'Case studies', 'Services', 'About', 'Contact',
   ]);
   expect(techHeader.find('.pg-navbar > a').attr('href')).toBe('/');
   expect(techHeader.find('.pg-navbar > button').attr('aria-label')).toBe('Discuss your project');
@@ -45,8 +45,8 @@ test('the tech hostname serves Software Solutions directly at its root', async (
   const target = new URL(previousUrl.headers().location, previousUrl.url());
   expect(target.pathname + target.search).toBe('/?source=legacy');
 
-  const otherPage = await request.get('/schedule-project', { headers, maxRedirects: 0 });
-  expect(otherPage.headers().location).toBe('https://tryplayground.net/schedule-project');
+  const otherPage = await request.get('/product', { headers, maxRedirects: 0 });
+  expect(otherPage.headers().location).toBe('https://tryplayground.net/product');
   const landingHomepage = await request.get('/', { maxRedirects: 0 });
   expect(landingHomepage.status()).toBe(200);
   const mainSite = load(await landingHomepage.text());
@@ -69,20 +69,30 @@ test('tech solutions helps visitors choose a starting point and reach the enquir
   await expect(page.locator('#website-showcase + figure')).toContainText('Gagan');
   await expect(page.locator('[aria-labelledby="finder-title"] article p strong')).toHaveCount(3);
   await expect(page.locator('#project-title')).toHaveText('Talk through your project');
-  const retail = page.getByRole('article', { name: 'Retail POS & inventory management' });
-  await expect(retail).toContainText('Cin7');
-  await expect(retail.getByRole('listitem')).toHaveCount(4);
-  await expect(retail.getByRole('listitem').first()).toHaveText('Connect Cin7 or another inventory platform to your point of sale and online store.');
-  await expect(page.locator('#services article').last()).toHaveAttribute('id', 'retail-systems');
-  await expect(page.locator('#data-ai + #retail-systems img')).toHaveAttribute('src', /service-retail/);
-  await expect(page.locator('#services article li')).toHaveCount(16);
+  await expect(page.locator('#services a[href^="/services/"]')).toHaveCount(5);
+  await expect(page.locator('#services a[href="/services"]')).toHaveText('View all services');
+  await expect(page.locator('main form, #services article, #questions details')).toHaveCount(0);
+  await expect(page.locator('#questions a')).toHaveAttribute('href', '/faqs');
+  await expect(page.locator('#project a')).toHaveAttribute('href', '/contact');
   await expect(page.locator('main').getByRole('link', { name: 'Book a discovery call', exact: true })).toHaveAttribute('href', '/schedule-project');
   await page.getByRole('link', { name: 'Discuss your workflow' }).click();
-  await expect(page).toHaveURL(/#project$/);
+  await expect(page).toHaveURL(/\/contact\?topic=project$/);
   await expect(page.getByLabel('Your reply email')).toBeVisible();
+  await expect(page.getByLabel('What is your message about?')).toHaveValue('project');
+});
+
+test('the FAQ preview opens all nine questions and Back restores the homepage section', async ({ page }) => {
+  await page.goto('/tech-solutions');
+  await page.getByRole('link', { name: 'Explore billing software' }).click();
+  await expect(page).toHaveURL(/#billing$/);
+  await page.locator('#questions a').click();
+  await expect(page).toHaveURL(/\/faqs$/);
+  await expect(page.locator('main details')).toHaveCount(9);
   await page.getByText('Do I need a technical brief?', { exact: true }).click();
   await expect(page.locator('details[open]')).toContainText('A description of the workflow is enough');
-  await expect(page.locator('section[aria-labelledby="questions-title"] details')).toHaveCount(9);
+  await page.goBack();
+  await expect(page).toHaveURL(/#billing$/);
+  await expect(page.locator('#billing h2')).toHaveText('Supplier invoicing and billing');
 });
 
 for (const width of [1440, 768, 390, 320]) {
@@ -90,9 +100,9 @@ for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/tech-solutions');
     await expect(page.locator('main h1')).toHaveCount(1);
-    const retail = page.locator('#retail-systems');
-    const [card, grid] = await Promise.all([retail.boundingBox(), retail.locator('..').boundingBox()]);
-    expect(card?.width).toBeCloseTo(grid!.width, 0);
+    for (const selector of ['#retail-systems', '#questions', '#project']) {
+      await expect(page.locator(selector + ' a')).toBeVisible();
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
@@ -108,13 +118,15 @@ test('project enquiry sends the project topic and reports delivery errors and su
     attempts++;
     await route.fulfill({ status: attempts === 1 ? 503 : 200, contentType: 'application/json', body: JSON.stringify(attempts === 1 ? { error: 'Please try again.' } : { accepted: true }) });
   });
-  await expect(page.getByLabel('What is your message about?')).toHaveCount(0);
+  await page.locator('#project a').click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await page.getByLabel('What is your message about?').selectOption('project');
   await page.getByLabel('Your reply email').fill('visitor@example.com');
-  await page.getByLabel('Describe your project').fill('We need to match supplier invoices to purchase orders and route them for approval.');
+  await page.getByRole('textbox', { name: 'Message', exact: true }).fill('We need to match supplier invoices to purchase orders and route them for approval.');
   await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page.locator('#project [role=alert]')).toContainText('Please try again.');
+  await expect(page.locator('#contact-form [role=alert]')).toContainText('Please try again.');
   await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page.locator('#project [role=status]')).toContainText('delivered');
+  await expect(page.locator('#contact-form [role=status]')).toContainText('delivered');
 });
 
 for (const path of ['/tech-solutions', '/contact']) {
@@ -132,9 +144,9 @@ for (const path of ['/tech-solutions', '/contact']) {
 
     await trigger.click();
     await dialog.getByRole('link', { name: /Send us the details/ }).click();
-    await expect(page).toHaveURL(path === '/contact' ? /\?topic=project#contact-form$/ : /#project$/);
+    await expect(page).toHaveURL(/\/contact\?topic=project#contact-form$/);
     await expect(page.getByLabel('Your reply email')).toBeVisible();
-    if (path === '/contact') await expect(page.getByLabel('What is your message about?')).toHaveValue('project');
+    await expect(page.getByLabel('What is your message about?')).toHaveValue('project');
 
     await trigger.click();
     await dialog.getByRole('link', { name: /Book a discovery call/ }).click();
@@ -190,30 +202,19 @@ test('the saved service animation is not displayed on the page', async ({ page }
   await expect(page.getByRole('heading', { name: 'See what we can build.' })).toHaveCount(0);
 });
 
-test('the website marquee loops and supports manual browsing with reduced motion', async ({ page }) => {
+test('the homepage shows three static studies and a link to the full gallery', async ({ page }) => {
   await page.goto('/tech-solutions');
-  const portfolio = page.getByRole('region', { name: 'Portfolio examples' });
-  await expect(page.locator('#website-showcase > p')).toContainText('finance dashboards');
-  await expect(portfolio.getByRole('heading', { name: 'Noctra · Night-sky editorial' })).toHaveCount(1);
-  await expect(portfolio.getByRole('heading', { name: 'Latte Haven · Coffee tasting' })).toHaveCount(1);
-  await expect(portfolio.getByRole('heading', { name: /Above · Property showcase|Latte Haven Journal/ })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /Pause website animation/ })).toHaveCount(0);
-  await expect(page.locator('#services a')).toHaveCount(0);
-  const track = portfolio.locator(':scope > div');
-  await expect(track).toHaveCSS('animation-name', 'none');
-  await portfolio.evaluate(rail => rail.scrollLeft = 300);
-  await expect.poll(() => portfolio.evaluate(rail => rail.scrollLeft)).toBeGreaterThan(0);
+  const work = page.getByRole('region', { name: 'Selected work' });
+  await expect(work.locator('a[href^="/case-studies/"]')).toHaveCount(3);
+  await expect(work.getByRole('link', { name: 'View all work' })).toHaveAttribute('href', '/projects');
+  await expect(work.locator('picture')).toHaveCount(3);
+  await expect(work.locator('video, [aria-hidden="true"] img')).toHaveCount(0);
   const quote = page.locator('main blockquote');
   await expect(quote).toContainText('saved us over A$80,000');
   await quote.scrollIntoViewIfNeeded();
   await expect(quote.locator('[data-revealed] span').first()).toHaveCSS('animation-name', 'none');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.mouse.move(1, 1);
-  await portfolio.scrollIntoViewIfNeeded();
-  await expect(track).toHaveCSS('animation-play-state', 'running');
-  await expect.poll(() => track.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m41)).toBeLessThan(-1);
-  await portfolio.hover();
-  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await work.getByRole('link', { name: /Nightjar/ }).click();
+  await expect(page).toHaveURL(/case-studies\/nightjar$/);
 });
 
 test('capabilities use a chalkboard hover and respect reduced motion', async ({ page }) => {

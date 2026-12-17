@@ -1,9 +1,20 @@
 import { techPolicyBase } from "./tech-policies";
 
+const techPages = new Map([
+  ["/tech-about", "/about"],
+  ["/tech-contact", "/contact"],
+  ["/tech-schedule", "/contact"],
+  ["/projects", "/projects"],
+  ["/services", "/services"],
+  ["/case-studies", "/case-studies"],
+  ["/how-we-work", "/how-we-work"],
+  ["/faqs", "/faqs"],
+]);
+
 export function getTechNavigation(path: string) {
   const isTechHome = path === "/tech-home";
   const isHome = isTechHome || (process.env.NODE_ENV === "development" && path === "/tech-solutions");
-  const currentPage = path === "/tech-about" ? "/about" : path === "/projects" ? "/projects" : undefined;
+  const currentPage = techPages.get(path) ?? ["/services", "/case-studies"].find(base => path.startsWith(base + "/"));
   const isPolicy = path.startsWith(techPolicyBase + "/");
 
   if (!isHome && !currentPage && !isPolicy) return null;

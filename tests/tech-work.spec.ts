@@ -12,7 +12,8 @@ test("the tech hostname serves Work and links to it from the homepage", async ({
   expect(work.status()).toBe(200);
   const workHtml = load(await work.text());
   expect(workHtml("nav[aria-label='Tech navigation'] [aria-current='page']").text()).toBe("Work");
-  expect(workHtml(".project-grid article")).toHaveLength(46);
+  expect(workHtml("main article")).toHaveLength(44);
+  expect(new Set(workHtml("main article a").map((_, a) => workHtml(a).attr("href")).get()).size).toBe(44);
   expect(workHtml(".project-category, .project-filter-label, .refresh-eyebrow")).toHaveLength(0);
   expect(workHtml("#international-projects, .case-studies-international, .project-scroll-shortcut")).toHaveLength(0);
   expect(workHtml("main").text()).not.toMatch(/Digital experiences\s*built worldwide/i);
@@ -22,34 +23,35 @@ test("the tech hostname serves Work and links to it from the homepage", async ({
   expect(hero.headers()["cache-control"]).toContain("immutable");
 });
 
-test("Work filters and searches concepts and restores a shared result on phones", async ({ page }) => {
+test("Work filters and searches illustrated projects and restores a shared result on phones", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/projects");
-  await expect(page.getByRole("heading", { name: "All projects." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /All projects/ })).toBeVisible();
   const heroImage = page.locator(".work-hero-image");
   await expect(heroImage).toHaveAttribute("fetchpriority", "high");
   await expect.poll(() => heroImage.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/field-at-dusk-mobile-\d+\.avif$/);
-  await page.getByRole("button", { name: "Filter projects", exact: true }).click();
-  await page.getByRole("button", { name: /Travel & tourism/ }).click();
-  await expect(page).toHaveURL(/industry=travel/);
-  await page.getByRole("searchbox", { name: "Search projects" }).fill("The Stay");
-  const cards = page.locator(".project-grid article");
+  await page.getByRole("button", { name: /Show more projects/ }).click();
+  await expect(page.locator("main article:visible")).toHaveCount(16);
+  await page.getByRole("button", { name: "Commerce" }).click();
+  await expect(page).toHaveURL(/industry=commerce/);
+  await page.getByRole("searchbox", { name: "Search projects" }).fill("Abacus");
+  const cards = page.locator("main article:visible");
   await expect(cards).toHaveCount(1);
-  await expect(cards.first().getByRole("heading")).toHaveText("The Stay · Booking and guest operations");
-  const hero = cards.first().getByRole("img");
-  await expect(hero).toHaveAttribute("loading", "lazy");
-  await hero.scrollIntoViewIfNeeded();
-  await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  expect(await hero.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/work\/optimized\/v1\/project-the-stay-\d+\.avif$/);
+  await expect(cards.first().getByRole("heading")).toHaveText("Abacus");
+  const screen = cards.first().locator("img");
+  await expect(screen).toHaveAttribute("loading", "lazy");
+  await screen.scrollIntoViewIfNeeded();
+  await expect.poll(() => screen.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  expect(await screen.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/studies\/abacus(-thumb)?\.webp$/);
 
   await page.reload();
   await expect(cards).toHaveCount(1);
   await page.getByRole("searchbox", { name: "Search projects" }).fill("unmatched-sequence");
-  await expect(page.getByRole("heading", { name: "No matching directions yet." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "No matches for this search" })).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(cards).toHaveCount(46);
+  await expect(cards).toHaveCount(8);
   await page.getByRole("searchbox", { name: "Search projects" }).fill("CRM");
-  await expect(cards.getByRole("heading", { name: "Above · Property enquiries CRM" })).toBeVisible();
+  await expect(cards.getByRole("heading", { name: "Twenty" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 

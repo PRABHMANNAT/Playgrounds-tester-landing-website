@@ -663,3 +663,13 @@ body {
 .pg-footgrid > div { min-width: 0; }
 .pg-footgrid a { overflow-wrap: anywhere; }
 :where(a, button, summary, input, select, textarea, [tabindex]) { scroll-margin-top: 112px; }
+
+/* Keep the project action beside the menu when the links collapse. */
+.pg-navbar.pg-techbar { flex-wrap: nowrap; }
+.pg-techbar .pg-menu { flex: 0 0 44px; }
+@media (max-width: 1000px) {
+  .pg-techbar > [aria-haspopup="dialog"] { margin-inline-start: auto; flex: none; }
+}
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .pg-techbar .pg-toplinks a { padding-inline: 9px; }
+}

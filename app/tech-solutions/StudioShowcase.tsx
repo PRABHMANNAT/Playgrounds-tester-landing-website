@@ -1,31 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { resetTilt, tilt } from "@/components/pointerTilt";
 import { useAutoplay } from "../useAutoplay";
 import ServiceSketch, { type CapabilityMarkName } from "./ServiceSketch";
-import projects from "./webstell-projects.json";
 import styles from "./showcase.module.css";
 
 const media = "/tech-solutions/webstell/";
-const portfolioTiming = [6000] as const;
 const serviceTiming = [6500, 6500, 6500, 6500, 6500, 6500] as const;
-const capabilities: { label: string; mark: CapabilityMarkName; target: string }[] = [
-  { label: "Websites", mark: "website", target: "project" },
-  { label: "Online stores", mark: "store", target: "project" },
-  { label: "Enterprise software", mark: "software", target: "new-product" },
-  { label: "AI tools & chatbots", mark: "ai", target: "project" },
-  { label: "AI receptionists", mark: "voice", target: "data-ai" },
-  { label: "Automations", mark: "automation", target: "data-ai" },
-  { label: "Dashboards & portals", mark: "dashboard", target: "project" },
-  { label: "Integrations", mark: "integration", target: "project" },
-  { label: "Portfolios", mark: "portfolio", target: "website-showcase" },
-  { label: "SEO & growth", mark: "growth", target: "software-design" },
-  { label: "Mobile apps", mark: "mobile", target: "project" },
-  { label: "Branding & UI/UX", mark: "design", target: "project" },
-];
+type ServicePreview = { id: string; slug: string; label: string; mark: CapabilityMarkName };
 
 const previews = [
   { title: "Websites & E-commerce", target: "project", file: "service-website-design-reel" },
@@ -36,47 +22,20 @@ const previews = [
   { title: "Mobile Apps", target: "project", file: "service-mobile-apps" },
 ];
 
-export function CapabilityGrid() {
+export function CapabilityGrid({ items }: { items: ServicePreview[] }) {
   return (
-    <section className={styles.capabilities} aria-labelledby="capability-title">
+    <section id="services" className={styles.capabilities} aria-labelledby="capability-title">
       <header className={styles.capabilityHeading}>
         <h2 id="capability-title">What can we build for you?</h2>
       </header>
       <ul className={styles.capabilityGrid}>
-        {capabilities.map(({ label, mark, target }) => (
-          <li key={mark} onPointerMove={tilt} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
-            <a href={"#" + target}><ServiceSketch name={mark} /><span>{label}</span></a>
+        {items.map(({ id, slug, label, mark }) => (
+          <li key={slug} id={id} onPointerMove={tilt} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
+            <Link href={`/services/${slug}`}><ServiceSketch name={mark} /><span>{label}</span></Link>
           </li>
         ))}
+        <li><Link className={styles.allServices} href="/services"><ArrowRight size={30} aria-hidden="true" /><span>View all services</span></Link></li>
       </ul>
-    </section>
-  );
-}
-
-export function WebsiteShowcase() {
-  const { root, resting } = useAutoplay(portfolioTiming);
-  return (
-    <section id="website-showcase" className={styles.portfolio} aria-labelledby="websites-title">
-      <h2 id="websites-title">Software and website examples</h2>
-      <p>Explore portfolio concepts across finance dashboards, public websites and online stores.</p>
-      <div ref={root} className={styles.rails} data-resting={resting}>
-        <div className={styles.rail} role="region" aria-label="Portfolio examples" tabIndex={0}>
-          <div className={styles.projectTrack} style={{ animationDuration: `${projects.length * 10}s` }}>
-            {[false, true].map(duplicate => (
-              <div key={String(duplicate)} className={styles.projectGroup} aria-hidden={duplicate || undefined}>
-                {projects.map(({ id, title, description, asset }) => (
-                  <article key={id} className={styles.project}>
-                    <div className={styles.projectImage}>
-                      <Image src={media + asset} alt="" fill sizes="(max-width: 600px) 86vw, (max-width: 1350px) 40vw, 540px" />
-                    </div>
-                    <h3>{title}</h3><p>{description}</p>
-                  </article>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

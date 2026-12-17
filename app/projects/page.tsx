@@ -1,11 +1,9 @@
 import { pageMetadata } from "@/components/editorial/FieldGuide";
 import WorkGallery from "./WorkGallery";
-import "./webstell-projects.css";
-import "./work.css";
 
 export const metadata = pageMetadata(
-  "Work",
-  "Explore our design portfolio and see how Playground approaches POS, CRM and custom software for complex operations.",
+  "Our work",
+  "Browse Playground’s illustrated software portfolio. Search by company or explore projects in commerce, creative tools, field service and customer management.",
   "https://tech.tryplayground.net/projects",
 );
 

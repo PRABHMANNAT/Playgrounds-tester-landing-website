@@ -1,0 +1,140 @@
+.page {
+  --contact-ink: #152f29;
+  --contact-muted: #425750;
+  --contact-border: #a9b7ac;
+  --contact-paper: #fff;
+  color: #172725;
+  padding-bottom: clamp(42px, 6vw, 88px);
+}
+:global(html):has(main.page):has(:focus-visible) { scroll-behavior: auto; }
+.page :is(h1,h2) { line-height: 1.04; text-wrap: balance; }
+.page h1 { font-size: clamp(3.4rem, 6.7vw, 6.6rem); letter-spacing: -.06em; }
+.page h2 { font-size: clamp(1.9rem, 3vw, 2.85rem); }
+.page p { color: #344745; font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
+.page a { gap: 10px; }
+.page svg { flex: none; }
+.inline, .options a, .options > div { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; font-size: .95rem; }
+.inline:hover, .options a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.actions { margin-top: clamp(34px, 5vw, 64px); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 32px; }
+.banner, .detail, .contact {
+  width: min(1800px, calc(100% - 36px));
+  margin: 18px auto 0;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.banner {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  background: #ecf3ef;
+  padding: clamp(128px, 11vw, 176px) 24px clamp(120px, 15vw, 260px);
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #eff6f8 8%, #eff6f8f5 35%, #eff6f8df 59%, transparent 77%), var(--landscape) center bottom / cover;
+}
+.lake { --landscape: url("/tech-solutions/policy-art/mountain-rowboat.webp"); }
+.coast { --landscape: url("/tech-solutions/policy-art/coastal-boats.webp"); }
+.banner p, .detail p, .intro p, .faq header p {
+  margin: 20px auto 0;
+  max-width: 54ch;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.catalog, .steps, .example, .columns, .close, .faq { width: min(1160px, 90%); margin: clamp(36px, 5vw, 72px) auto 0; }
+.catalog .service {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  gap: clamp(36px, 6vw, 94px);
+  padding-block: clamp(40px, 5vw, 76px);
+  border-bottom: 1px solid #c5cec7;
+}
+.service:first-child { padding-top: 0; }
+.number { display: block; margin-bottom: 18px; font-size: .78rem; font-weight: 650; letter-spacing: .1em; color: #4d6859; }
+.page .service h2 { font-size: clamp(2.25rem, 3.8vw, 3.65rem); }
+.service p { margin-top: 16px; }
+.highlights { display: grid; gap: 6px; list-style: disc; padding-left: 18px; margin: 18px 0; font-size: .97rem; }
+.highlights li::marker { color: #4d765e; }
+.related span { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 12px; font-size: .86rem; color: #495d53; }
+.related strong { color: #18372a; display: flex; gap: 6px; align-items: center; }
+.related:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.detail img { width: 100%; height: auto; filter: drop-shadow(0 10px 12px #192e3720); }
+.detail, .contact {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 105px);
+  padding: clamp(112px, 10vw, 168px) max(6%, (100% - 1160px)/2) clamp(52px, 6vw, 94px);
+  background-image: url("/research/connection-grain.svg");
+}
+.detail img { max-width: 330px; justify-self: center; }
+.detail h1 { margin: 18px 0; font-size: clamp(2.8rem, 5.4vw, 5.3rem); }
+.detail p { margin: 0 0 28px; text-wrap: pretty; }
+.columns, .example { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 92px); }
+.columns h2 { margin-bottom: 22px; }
+.example { align-items: center; }
+.example p { margin: 20px 0 14px; }
+.steps { padding: 0; list-style: none; }
+.close { display: flex; align-items: center; justify-content: space-between; gap: 26px; padding: clamp(24px, 4vw, 56px); background: #e5eee6; border-radius: 24px; }
+.close p { max-width: 56ch; margin-top: 14px; }
+.close a { flex: none; }
+.steps li { display: grid; grid-template-columns: 48px 1fr 1.45fr; gap: clamp(20px, 4vw, 60px); padding: 36px 0; border-bottom: 1px solid #cad3ce; }
+.steps li:first-child { padding-top: 0; }
+.steps li > span { color: #4e685c; font: italic 1.75rem Georgia, serif; }
+.steps p + p { margin-top: 16px; }
+.steps strong { display: block; }
+.faq { display: grid; align-items: start; grid-template-columns: 1fr 1.4fr; gap: 6vw; margin-top: clamp(140px, 13vw, 196px); }
+.faq header p { max-width: 38ch; margin-inline: 0; text-wrap: pretty; }
+.faq img { display: block; width: min(240px, 65%); height: auto; margin: 28px auto 0; }
+.faq summary { padding-left: 0; padding-right: 50px; }
+.faq details p { padding-left: 0; }
+.contact {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  background: linear-gradient(#edf6fa 38%, #edf6faf0 51%, transparent 76%),
+    #edf6fa url("/tech-solutions/contact-landscape-1200.webp") center top 300px / cover no-repeat;
+  padding-bottom: clamp(105px, 11vw, 184px);
+  align-items: start;
+}
+.intro { padding-top: 24px; }
+.intro p { margin-inline: 0; text-wrap: pretty; }
+.options { display: grid; justify-items: start; gap: 2px; margin-top: 22px; }
+.options > * { overflow-wrap: anywhere; }
+.form { padding: clamp(24px, 3vw, 44px); border-radius: 24px; background: #fff; box-shadow: 0 20px 48px -24px #142e3699; min-width: 0; scroll-margin-top: 24px; }
+.form h2 { margin-bottom: 26px; }
+.form fieldset > div:first-child { grid-template-columns: minmax(0, 1fr); }
+.form form p { font-size: .86rem; }
+.form [role="alert"] { color: #8a251e; }
+.form textarea { min-height: 120px; }
+@media (max-width: 960px) {
+  .contact { gap: 24px; padding-inline: 4%; }
+  .faq { grid-template-columns: 1fr 1.6fr; gap: 4vw; }
+}
+@media (max-width: 760px) {
+  .banner, .detail, .contact { width: calc(100% - 20px); margin-top: 10px; border-radius: 22px; }
+  .banner { padding: 125px 16px 145px; }
+  .banner::before { background: linear-gradient(to top, transparent 75px, #eff6f8e6 155px, #eff6f8 85%), var(--landscape) center bottom / auto 65% no-repeat; }
+  .catalog .service, .columns, .example, .faq, .detail, .contact { grid-template-columns: minmax(0, 1fr); }
+  .catalog .service { gap: 18px; }
+  .detail { position: relative; padding: 122px 22px 40px; }
+  .detail img { position: absolute; top: 90px; right: 18px; width: 80px; }
+  .detail h1 { margin-top: 26px; }
+  .close { flex-direction: column; align-items: start; }
+  .steps li { grid-template-columns: 36px 1fr; gap: 16px 12px; padding-block: 28px; }
+  .steps li div { grid-column: 2; }
+  .faq { margin-top: 128px; gap: 32px; }
+  .faq img { display: none; }
+  .contact { padding: 115px 16px 40px; background: linear-gradient(to top, transparent 150px, #edf6fa 400px), #edf6fa url("/tech-solutions/contact-landscape-600.webp") center bottom / max(100%, 500px) auto no-repeat; }
+  .intro { padding: 0 6px; }
+  .form { padding: 24px 18px; border-radius: 18px; }
+  .form h2 { font-size: 1.85rem; }
+  .form input, .form textarea, .form select { max-width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .banner h1, .detail img, .intro h1, .faq h1 { animation: enter .48s ease-out; }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+}

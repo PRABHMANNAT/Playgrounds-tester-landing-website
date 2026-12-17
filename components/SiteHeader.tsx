@@ -39,18 +39,19 @@ function TechHeader({ home, showHome, currentPage }: { home: string; showHome: b
   const links = [
     ...(showHome ? [["Home", home]] : []),
     ["Work", "/projects"],
-    ["Services", `${home}#services`],
+    ["Case studies", "/case-studies"],
+    ["Services", "/services"],
     ["About", "/about"],
-    ["Contact", `${home}#project`],
+    ["Contact", "/contact"],
   ];
   return (
     <header className="pg-header" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
-      <div className="pg-navbar">
+      <div className="pg-navbar pg-techbar">
         <Link href={home} className="pg-lockup" aria-label="Playground home"><Mark />playground</Link>
         <nav className="pg-toplinks" aria-label="Tech navigation">
           {links.map(([label, href]) => <Link key={label} href={href} aria-current={href === currentPage ? "page" : undefined}>{label}</Link>)}
         </nav>
-        <ProjectConversation compact messageHref={showHome ? `${home}#project` : "#project"} />
+        <ProjectConversation compact messageHref="/contact?topic=project#contact-form" />
         <button className="pg-menu" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="pg-tech-mobile" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
       <nav id="pg-tech-mobile" className="pg-mobile" aria-label="Mobile tech navigation" hidden={!open}>
@@ -114,7 +115,7 @@ function MarketingHeader({ path }: { path: string }) {
           <Link href="/sign-in" prefetch={false} className="pg-signin">
             Sign in
           </Link>
-          {projectsPage ? <ProjectConversation compact messageHref={path === "/contact" ? "/contact?topic=project#contact-form" : "#project"} /> : <Link
+          {projectsPage ? <ProjectConversation compact messageHref="/contact?topic=project#contact-form" /> : <Link
             className="pg-navjoin"
             aria-label="Join workspace"
             prefetch={false}
