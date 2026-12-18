@@ -40,7 +40,7 @@
 }
 .action svg, .cardTitle svg, .next > svg { flex-shrink: 0; }
 .collection, .selection { margin-top: clamp(54px, 6.2vw, 96px); }
-.collection { scroll-margin-top: 20px; }
+.collection { scroll-margin-top: 118px; }
 .page .toolbar h2, .selection header h2 { font-size: clamp(2.25rem, 4vw, 3.65rem); }
 .toolbar sup { font: 550 .9rem var(--font-sans), sans-serif; color: var(--quiet); vertical-align: super; letter-spacing: 0; }
 .search { width: min(100%, 265px); display: flex; gap: 10px; align-items: center; min-height: 46px; border-radius: 28px; border: 1px solid #b8c6be; padding-inline: 18px; }
@@ -161,4 +161,31 @@
   .actions { gap: 12px; }
   .actions a { font-size: .86rem; gap: 6px; min-height: 44px; }
   .actions .action { padding: 12px 15px; }
+}
+
+.sectionTitle, .folders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(26px,4.3vw,66px); }
+.sectionTitle { border-top: 1px solid var(--line); padding-top: clamp(44px,6vw,84px); margin-bottom: 38px; }
+.page .sectionTitle h2 { font-size: clamp(2.8rem,4.6vw,4.5rem); }
+.sectionTitle p { font-size: clamp(1.08rem,1.6vw,1.42rem); }
+.toolbar .note { margin: 0; }
+.folders { margin: 36px 12px 0 0; }
+.folders article { filter: drop-shadow(10px 10px #d7d2c7); }
+.folders .card {
+  --cut: clamp(26px,3.4vw,48px);
+  height: 100%;
+  border: 1px solid #cec9bf;
+  border-radius: 16px;
+  background: linear-gradient(225deg,#cec9bf calc(var(--cut) * .707 + .6px),white 0);
+  padding: clamp(14px,2vw,30px);
+  clip-path: polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);
+}
+.folders .card:focus-visible { outline-offset: -5px; }
+.folders .screen { border-radius: 12px; clip-path: polygon(0 0,calc(100% - var(--cut) * .7) 0,100% calc(var(--cut) * .7),100% 100%,0 100%); }
+.folders .card h3 { font: 650 clamp(1.42rem,2.15vw,2rem)/1.16 var(--font-sans),sans-serif; letter-spacing: -.045em; }
+.folders .card p { max-width: 50ch; }
+@media (max-width: 680px) {
+  .sectionTitle, .folders { grid-template-columns: minmax(0,1fr); }
+  .sectionTitle { gap: 12px; margin-bottom: 24px; }
+  .folders { gap: 34px; margin-right: 6px; }
+  .folders article { filter: drop-shadow(6px 6px #d7d2c7); }
 }

@@ -12,7 +12,7 @@ function slugify(label: string) {
 }
 
 export default function StudyGrid({ items, gallery = false }: { items: Preview[]; gallery?: boolean }) {
-  const batch = gallery ? 8 : 9;
+  const batch = 8;
   const [limit, setLimit] = useState(batch);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
@@ -50,18 +50,23 @@ export default function StudyGrid({ items, gallery = false }: { items: Preview[]
   }
 
   const term = search.trim().toLowerCase();
-  // The lead study is already visible above the library. Keep it searchable.
-  const list = !gallery && !term && filter === "all" ? [...items.slice(1), items[0]] : items;
-  const visible = list.filter(({ name, category, title, summary, location }) =>
+  const visible = items.filter(({ name, category, title, summary, location }) =>
     (filter === "all" || slugify(category) === filter) &&
     [name, title, category, location, summary].join(" ").toLowerCase().includes(term));
-  const heading = gallery ? "All projects" : "All case studies";
+  const heading = gallery ? "All projects" : "Selected projects";
   const label = gallery ? "Search projects" : "Search case studies";
 
   return (
     <section id="all-projects" className={styles.collection} aria-labelledby="collection-title">
+      {!gallery && (
+        <div className={styles.sectionTitle}>
+          <h2 id="collection-title">{heading}</h2>
+          <p>Custom systems, mobile experiences and connected platforms. A closer look at the needs, decisions and software behind the work.</p>
+        </div>
+      )}
       <header className={styles.toolbar}>
-        <h2 id="collection-title">{heading} <sup aria-live="polite">{visible.length}</sup></h2>
+        {gallery ? <h2 id="collection-title">{heading} <sup aria-live="polite">{visible.length}</sup></h2> :
+          <span className={styles.note} aria-live="polite">{visible.length} illustrated {visible.length === 1 ? "case study" : "case studies"}</span>}
         <label className={styles.search}>
           <Search size={18} aria-hidden="true" />
           <span>Search</span>
@@ -75,18 +80,18 @@ export default function StudyGrid({ items, gallery = false }: { items: Preview[]
             onClick={() => update(slugify(category), search)}>{category}</button>
         ))}
       </div>
-      <p className={styles.note}>Screens and workflows are illustrated reconstructions.</p>
+      {gallery && <p className={styles.note}>Screens and workflows are illustrated reconstructions.</p>}
       {!visible.length && (
         <div className={styles.empty}>
           <h3>No matches for this search</h3>
           <button className={styles.action} onClick={() => update("all", "")}>Clear filters</button>
         </div>
       )}
-      <div className={gallery ? styles.gallery : styles.grid}>
+      <div className={gallery ? styles.gallery : styles.folders}>
         {visible.map((item, index) => (
           <article key={item.slug} className={index >= limit ? styles.later : undefined}>
             <Link className={styles.card} href={`/case-studies/${item.slug}`} prefetch={false}>
-              <Screen item={item} sizes={gallery ? "(max-width: 680px) 94vw, 600px" : "(max-width: 680px) 94vw, (max-width: 1000px) 46vw, 400px"} />
+              <Screen item={item} sizes="(max-width: 680px) 94vw, (max-width: 1280px) 44vw, 600px" />
               <div className={styles.meta}>{gallery ? item.category : item.name}<i />{gallery ? item.location : item.category}</div>
               <div className={styles.cardTitle}>
                 <h3>{gallery ? item.name : item.title}</h3>
