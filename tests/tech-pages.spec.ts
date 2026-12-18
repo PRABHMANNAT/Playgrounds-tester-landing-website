@@ -14,7 +14,8 @@ test("tech navigation, directory and all five services stay on the tech host", a
   expect(new Set(paths).size).toBe(5);
   expect(index('main a[href^="/case-studies/"]')).toHaveLength(5);
   expect(home('#services a[href^="/services/"]').map((_, el) => home(el).attr("href")).get()).toEqual(paths);
-  expect(home("main form, main details")).toHaveLength(0);
+  expect(home("#project form")).toHaveLength(1);
+  expect(home("#questions details")).toHaveLength(9);
   for (const path of ["/services", ...paths, "/how-we-work", "/faqs", "/contact", "/schedule-project"]) {
     const response = await request.get(path, tech);
     expect(response.status(), path).toBe(200);

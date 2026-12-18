@@ -1,20 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { services } from "./content";
+import { questions, services } from "./content";
 import { ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/components/editorial/FieldGuide";
-import quote from "../FounderQuote.module.css";
+import { ContactForm } from "@/components/editorial/ContactForm";
 import home from "../validation.module.css";
 import { BillingWorkflow } from "./BillingWorkflow";
-import { QuoteReveal } from "./QuoteReveal";
+import { SelectedWork } from "./SelectedWork";
 import { SolutionFinder } from "./SolutionFinder";
 import styles from "./studio.module.css";
 import { CapabilityGrid } from "./StudioShowcase";
-import { previews } from "../case-studies/studies";
-import { Screen } from "../case-studies/Screen";
 import folio from "../case-studies/studies.module.css";
-
-const selected = previews.filter(item => ["nightjar", "jobbit", "immersive-garden"].includes(item.slug));
 
 export const metadata = pageMetadata(
   "Enterprise Software Solutions",
@@ -40,54 +36,36 @@ export default function TechSolutions() {
 
       <BillingWorkflow />
       <CapabilityGrid items={services.map(({ id, slug, label, mark }) => ({ id, slug, label, mark }))} />
-      <section id="website-showcase" className={folio.selection} aria-labelledby="work-title">
-        <header>
-          <h2 id="work-title">Selected work</h2>
-          <Link className={folio.more} href="/projects">View all work <ArrowUpRight size={17} aria-hidden="true" /></Link>
-        </header>
-        <p className={folio.note}>Three illustrated case studies, from a trade callout to a digital exhibition.</p>
-        <div className={folio.grid}>
-          {selected.map(item => (
-            <Link key={item.slug} className={folio.card} href={`/case-studies/${item.slug}`}>
-              <Screen item={item} sizes="(max-width: 680px) 94vw, 410px" />
-              <div className={folio.meta}>{item.name}<i />{item.category}</div>
-              <div className={folio.cardTitle}><h3>{item.title}</h3><ArrowUpRight size={21} aria-hidden="true" /></div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <SelectedWork />
 
-      <figure className={`${quote.quote} ${styles.projectQuote}`}>
-        <blockquote><QuoteReveal text="“They shipped on time, stayed on for maintenance and saved us over A$80,000.”" /></blockquote>
+      <figure className={styles.commitment}>
         <figcaption>
-          <span className={quote.rule} aria-hidden="true" />
-          <div><strong>Gagan</strong><span>Marketing at FieldsAI</span></div>
-          <Image className={quote.avatar} src="/research/startup-graveyard/gagan.png" alt="" width={45} height={45} />
+          <Image src="/founders/adhiraj.png" alt="" width={72} height={72} />
+          <div><strong>Adhiraj Dogra</strong><span>CEO, Playground AI</span></div>
         </figcaption>
+        <p>Before we write code, we’ll sit down with the people who do the work. They’ll try the first version and help decide what changes before launch.</p>
       </figure>
 
       <div id="delivery"><SolutionFinder /></div>
 
-      <div className={styles.previews}>
+      <div className={styles.enquiries}>
         <section id="questions" aria-labelledby="questions-title">
-          <Link href="/faqs">
-            <div>
-              <h2 id="questions-title">Project FAQs</h2>
-              <p>Find out how we estimate costs, agree on code ownership and plan support after launch.</p>
-              <span>Read the FAQs <ArrowUpRight size={17} aria-hidden="true" /></span>
-            </div>
-            <Image src="/tech-solutions/faq-laptop-figure.webp" alt="" width={796} height={1100} sizes="150px" />
-          </Link>
+          <h2 id="questions-title">Project FAQs</h2>
+          <div className={styles.answers}>
+            {questions.map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+          <Link href="/faqs">Visit the FAQ page <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </section>
-        <section id="project" aria-labelledby="project-title">
-          <Link href="/contact">
-            <div>
-              <h2 id="project-title">Talk through your project</h2>
-              <p>Tell us what slows your team down. A short description is enough to start.</p>
-              <span>Contact us <ArrowUpRight size={17} aria-hidden="true" /></span>
-            </div>
-            <Image src="/tech-solutions/service-launch.webp" alt="" width={200} height={200} sizes="150px" />
-          </Link>
+        <section className={styles.project} id="project" aria-labelledby="project-title">
+          <h2 id="project-title">Talk through your project</h2>
+          <p>What takes longer than it should? Walk us through one example and we’ll get back to you by email.</p>
+          <ContactForm initialTopic="project" initialMessage="" projectStyle />
+          <Link href="/contact">Other enquiries <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </section>
       </div>
     </main>

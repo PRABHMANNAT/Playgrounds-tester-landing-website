@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import folio from "../case-studies/studies.module.css";
 import { useEffect, useRef, useState } from "react";
 import { resetTilt, tilt } from "@/components/pointerTilt";
 import { useAutoplay } from "../useAutoplay";
@@ -24,9 +25,10 @@ const previews = [
 
 export function CapabilityGrid({ items }: { items: ServicePreview[] }) {
   return (
-    <section id="services" className={styles.capabilities} aria-labelledby="capability-title">
+    <section id="services" className={folio.selection} aria-labelledby="capability-title">
       <header className={styles.capabilityHeading}>
         <h2 id="capability-title">What can we build for you?</h2>
+        <Link className={folio.more} href="/services">View all services <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </header>
       <ul className={styles.capabilityGrid}>
         {items.map(({ id, slug, label, mark }) => (
@@ -34,7 +36,6 @@ export function CapabilityGrid({ items }: { items: ServicePreview[] }) {
             <Link href={`/services/${slug}`}><ServiceSketch name={mark} /><span>{label}</span></Link>
           </li>
         ))}
-        <li><Link className={styles.allServices} href="/services"><ArrowRight size={30} aria-hidden="true" /><span>View all services</span></Link></li>
       </ul>
     </section>
   );

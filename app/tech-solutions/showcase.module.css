@@ -1,12 +1,7 @@
-.capabilities {
-  width: min(1240px, calc(100% - 48px));
-  margin: clamp(36px, 5vw, 64px) auto;
-}
-.capabilityHeading { text-align: center; margin-bottom: 28px; }
-.capabilities .capabilityHeading h2 { font-size: clamp(2rem, 4vw, 3.3rem); }
+.capabilityHeading { margin-bottom: 28px; }
 .capabilityGrid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 13px 12px;
   padding: 0;
   margin: 0;
@@ -32,8 +27,6 @@
   color: #253b32;
   text-decoration: none;
 }
-.capabilityGrid .allServices { background: #e5eee6; border-color: #d7e5d9; }
-.capabilityGrid .allServices svg { padding: 7px; }
 .capabilityGrid li[id] { scroll-margin-top: 115px; }
 .capabilityGrid a:focus-visible { outline: 2px solid #344b68; outline-offset: 4px; }
 .capabilityGrid a:focus-visible, .capabilityGrid li[data-tilting] a {
@@ -111,14 +104,13 @@
 .serviceCard footer a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; min-height: 44px; border-radius: 24px; background: #dceec9; color: #193026; font-size: .78rem; font-weight: 650; text-decoration: none; }
 .gallery > p { margin: 0; color: #485b51; font-size: .84rem; }
 @media (max-width: 820px) {
-  .capabilityGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .capabilityGrid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .capabilityGrid li { flex: 0 0 calc(33.33% - 9px); }
 }
 @media (max-width: 600px) {
-  .capabilities { width: calc(100% - 32px); }
   .capabilityGrid { gap: 12px; }
-  .capabilityHeading { margin-bottom: 38px; }
-  .capabilityGrid a { min-height: 108px; font-size: .77rem; gap: 14px; }
-  .capabilityGrid svg { width: 52px; height: 50px; }
+  .capabilityHeading { margin-bottom: 20px; }
+  .capabilityGrid a { min-height: 94px; font-size: .77rem; gap: 10px; padding-inline: 1px; }
   .gallery { width: calc(100% - 20px); border-radius: 24px; }
   .serviceCard { width: 85%; }
 }
@@ -126,6 +118,6 @@
   .serviceCard { animation: none !important; }
   .peek { transition: none; }
 }
-@media (max-width: 480px) {
-  .capabilityGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 374px) {
+  .capabilityGrid li { flex-basis: calc(50% - 6px); }
 }

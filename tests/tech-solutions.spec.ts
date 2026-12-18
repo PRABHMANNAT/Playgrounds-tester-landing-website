@@ -66,14 +66,15 @@ test('tech solutions helps visitors choose a starting point and reach the enquir
   await expect(page.getByRole('heading', { name: 'How we deliver complex projects' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Map the workflow' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'What can we build for you?' })).toBeVisible();
-  await expect(page.locator('#website-showcase + figure')).toContainText('Gagan');
+  await expect(page.locator('#website-showcase + figure')).toContainText('Adhiraj Dogra');
   await expect(page.locator('[aria-labelledby="finder-title"] article p strong')).toHaveCount(3);
   await expect(page.locator('#project-title')).toHaveText('Talk through your project');
   await expect(page.locator('#services a[href^="/services/"]')).toHaveCount(5);
   await expect(page.locator('#services a[href="/services"]')).toHaveText('View all services');
-  await expect(page.locator('main form, #services article, #questions details')).toHaveCount(0);
+  await expect(page.locator('#project form')).toHaveCount(1);
+  await expect(page.locator('#questions details')).toHaveCount(9);
   await expect(page.locator('#questions a')).toHaveAttribute('href', '/faqs');
-  await expect(page.locator('#project a')).toHaveAttribute('href', '/contact');
+  await expect(page.locator('#project > a')).toHaveAttribute('href', '/contact');
   await expect(page.locator('main').getByRole('link', { name: 'Book a discovery call', exact: true })).toHaveAttribute('href', '/schedule-project');
   await page.getByRole('link', { name: 'Discuss your workflow' }).click();
   await expect(page).toHaveURL(/\/contact\?topic=project$/);
@@ -81,10 +82,12 @@ test('tech solutions helps visitors choose a starting point and reach the enquir
   await expect(page.getByLabel('What is your message about?')).toHaveValue('project');
 });
 
-test('the FAQ preview opens all nine questions and Back restores the homepage section', async ({ page }) => {
+test('questions expand in place and the dedicated FAQ page remains available', async ({ page }) => {
   await page.goto('/tech-solutions');
   await page.getByRole('link', { name: 'Explore billing software' }).click();
   await expect(page).toHaveURL(/#billing$/);
+  await page.locator('#questions summary').first().click();
+  await expect(page.locator('#questions details[open]')).toContainText('A description of the workflow is enough');
   await page.locator('#questions a').click();
   await expect(page).toHaveURL(/\/faqs$/);
   await expect(page.locator('main details')).toHaveCount(9);
@@ -101,7 +104,7 @@ for (const width of [1440, 768, 390, 320]) {
     await page.goto('/tech-solutions');
     await expect(page.locator('main h1')).toHaveCount(1);
     for (const selector of ['#retail-systems', '#questions', '#project']) {
-      await expect(page.locator(selector + ' a')).toBeVisible();
+      await expect(page.locator(selector + ' > a')).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -118,15 +121,12 @@ test('project enquiry sends the project topic and reports delivery errors and su
     attempts++;
     await route.fulfill({ status: attempts === 1 ? 503 : 200, contentType: 'application/json', body: JSON.stringify(attempts === 1 ? { error: 'Please try again.' } : { accepted: true }) });
   });
-  await page.locator('#project a').click();
-  await expect(page).toHaveURL(/\/contact$/);
-  await page.getByLabel('What is your message about?').selectOption('project');
   await page.getByLabel('Your reply email').fill('visitor@example.com');
-  await page.getByRole('textbox', { name: 'Message', exact: true }).fill('We need to match supplier invoices to purchase orders and route them for approval.');
+  await page.getByRole('textbox', { name: 'Describe your project', exact: true }).fill('We need to match supplier invoices to purchase orders and route them for approval.');
   await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page.locator('#contact-form [role=alert]')).toContainText('Please try again.');
+  await expect(page.locator('#project [role=alert]')).toContainText('Please try again.');
   await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page.locator('#contact-form [role=status]')).toContainText('delivered');
+  await expect(page.locator('#project [role=status]')).toContainText('delivered');
 });
 
 for (const path of ['/tech-solutions', '/contact']) {
@@ -202,17 +202,17 @@ test('the saved service animation is not displayed on the page', async ({ page }
   await expect(page.getByRole('heading', { name: 'See what we can build.' })).toHaveCount(0);
 });
 
-test('the homepage shows three static studies and a link to the full gallery', async ({ page }) => {
+test('selected work switches between two sets of covers without autoplay in reduced motion', async ({ page }) => {
   await page.goto('/tech-solutions');
   const work = page.getByRole('region', { name: 'Selected work' });
-  await expect(work.locator('a[href^="/case-studies/"]')).toHaveCount(3);
+  await expect(work.getByRole('link')).toHaveCount(4);
   await expect(work.getByRole('link', { name: 'View all work' })).toHaveAttribute('href', '/projects');
-  await expect(work.locator('picture')).toHaveCount(3);
-  await expect(work.locator('video, [aria-hidden="true"] img')).toHaveCount(0);
-  const quote = page.locator('main blockquote');
-  await expect(quote).toContainText('saved us over A$80,000');
-  await quote.scrollIntoViewIfNeeded();
-  await expect(quote.locator('[data-revealed] span').first()).toHaveCSS('animation-name', 'none');
+  await expect(work.locator('img[src^="/tech-solutions/selected/"]')).toHaveCount(6);
+  await expect(work.getByRole('button', { name: /Pause selected work/ })).toHaveCount(0);
+  await work.getByRole('button', { name: /Show Wonder Makers/ }).click();
+  await expect(work.getByRole('link', { name: /Waka/ })).toHaveAttribute('href', '/case-studies/waka');
+  await expect(work.getByRole('link', { name: /Nightjar/ })).toHaveCount(0);
+  await work.getByRole('button', { name: /Show Jobbit/ }).click();
   await work.getByRole('link', { name: /Nightjar/ }).click();
   await expect(page).toHaveURL(/case-studies\/nightjar$/);
 });

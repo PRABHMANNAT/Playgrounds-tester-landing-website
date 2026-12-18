@@ -8,7 +8,7 @@ Use Node.js 22, install dependencies with `npm ci`, and run `npm run dev`. Open 
 
 Set `PLAYGROUND_TECH_PREVIEW=1` when starting a local preview of the tech site. Open `/tech-solutions` for the homepage. The preview uses the tech layout on `/about`, `/contact` and `/schedule-project`. On the hosted sites the domain selects the layout.
 
-The tech homepage previews the five services and links to `/services`, `/faqs` and `/contact`. Each `/services/[slug]` page covers the scope, a practical example, pre-launch checks and handover. Edit `app/tech-solutions/content.ts` to update the service directory, details and FAQs. The delivery process lives at `/how-we-work`. A recognised `service` on the contact URL starts an editable project message. The tech and marketing forms both use `/api/contact`.
+The tech homepage previews the five services, rotates selected project covers and includes project FAQs and an enquiry form. The full pages remain at `/services`, `/faqs` and `/contact`. Each `/services/[slug]` page covers the scope, a practical example, pre-launch checks and handover. Edit `app/tech-solutions/content.ts` to update the service directory, details and FAQs. The delivery process lives at `/how-we-work`. A recognised `service` on the contact URL starts an editable project message. The tech and marketing forms both use `/api/contact`.
 
 ## Connect the founder product locally
 
