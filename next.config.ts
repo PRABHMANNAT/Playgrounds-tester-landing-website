@@ -37,7 +37,7 @@ const config: NextConfig = {
       ...sharedTechRoutes.map(({ source, destination }) => ({ source: destination, destination: source, permanent: false })),
       {
         // Keep tech pages, their assets and the enquiry endpoint on the tech host.
-        source: "/:path((?!(?:tech-solutions|case-studies|services|schedule-project|about|founders|_next|brand|fonts|research)(?:/|$)|(?:projects|contact|how-we-work|faqs|api/contact|opengraph-image|favicon\\.ico)$).+)",
+        source: "/:path((?!(?:tech-solutions|case-studies|industries|solutions|services|schedule-project|about|founders|_next|brand|fonts|research)(?:/|$)|(?:projects|contact|playground-tech-and-ai|how-we-work|faqs|api/contact|opengraph-image|favicon\\.ico)$).+)",
         has: [...techHost],
         destination: "https://tryplayground.net/:path",
         permanent: false,
