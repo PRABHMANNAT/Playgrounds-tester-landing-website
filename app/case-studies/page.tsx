@@ -20,7 +20,7 @@ export default function CaseStudies() {
         <header className={styles.clockHero}>
           <div>
             <span className={styles.label}>Case studies</span>
-            <h1>Software for Every Market, at Every Scale.</h1>
+            <h1>Software for <span>Every Market,</span> <span>at Every Scale.</span></h1>
             <div className={styles.actions}>
               <Link className={styles.action} href="/contact">Start a project <ArrowUpRight size={17} aria-hidden="true" /></Link>
               <a href="#all-projects">Explore our work <ArrowDown size={17} aria-hidden="true" /></a>

@@ -150,17 +150,28 @@
 
 .clockHero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-top: clamp(116px,10vw,155px); }
 .clockHero .label { font-size: .85rem; letter-spacing: .09em; text-transform: uppercase; }
-.page .clockHero h1 { font-size: clamp(3rem,6.65vw,6.7rem); line-height: .99; letter-spacing: -.055em; margin: .4em 0; text-wrap: initial; }
+.page .clockHero h1 {
+  font: 650 clamp(2.9rem, 5.8vw, 5rem)/1.08 var(--font-sans), sans-serif;
+  letter-spacing: -.055em;
+  margin: .32em 0 .58em;
+  text-wrap: initial;
+}
+.clockHero h1 span { display: block; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px 26px; align-items: center; }
 .actions a { display: inline-flex; align-items: center; gap: 10px; font-size: .94rem; font-weight: 680; }
 .actions a:last-child:hover { text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 810px) {
   .clockHero { grid-template-columns: 1fr; gap: 20px; }
   .clockHero > div:last-child { width: min(100%,420px); justify-self: center; }
-  .page .clockHero h1 { font-size: clamp(2.85rem,10.7vw,5.3rem); max-width: 14ch; }
+  .page .clockHero h1 { font-size: clamp(2.36rem, 11.8vw, 4.8rem); }
   .actions { gap: 12px; }
   .actions a { font-size: .86rem; gap: 6px; min-height: 44px; }
   .actions .action { padding: 12px 15px; }
+}
+
+@media (max-width: 350px) {
+  .actions a { font-size: .8rem; }
+  .actions .action { padding-inline: 12px; }
 }
 
 .sectionTitle, .folders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(26px,4.3vw,66px); }
@@ -171,7 +182,7 @@
 .folders { margin: 36px 12px 0 0; }
 .folders article { filter: drop-shadow(10px 10px #d7d2c7); }
 .folders .card {
-  --cut: clamp(26px,3.4vw,48px);
+  --cut: clamp(16px,2.4vw,32px);
   height: 100%;
   border: 1px solid #cec9bf;
   border-radius: 16px;
@@ -180,7 +191,7 @@
   clip-path: polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);
 }
 .folders .card:focus-visible { outline-offset: -5px; }
-.folders .screen { border-radius: 12px; clip-path: polygon(0 0,calc(100% - var(--cut) * .7) 0,100% calc(var(--cut) * .7),100% 100%,0 100%); }
+.folders .screen { border-radius: 8px; outline: 1px solid #10271c14; outline-offset: -1px; }
 .folders .card h3 { font: 650 clamp(1.42rem,2.15vw,2rem)/1.16 var(--font-sans),sans-serif; letter-spacing: -.045em; }
 .folders .card p { max-width: 50ch; }
 @media (max-width: 680px) {
@@ -190,10 +201,32 @@
   .folders article { filter: drop-shadow(6px 6px #d7d2c7); }
 }
 
-.markets { display: flex; flex-wrap: wrap; gap: 0 clamp(16px,3vw,44px); margin-bottom: 22px; }
-.markets button { background: transparent; border: none; padding: 0; min-height: 44px; font: inherit; font-weight: 600; color: #5b675f; cursor: pointer; }
-.markets button:is(:hover,[aria-pressed=true]) { text-decoration: underline; text-underline-offset: 7px; color: #112e24; }
-@media (scripting: none) { .markets { display: none; } }
+.toolbar:has(.market) { gap: 12px; }
+.toolbar .note { margin-right: auto; }
+.market { position: relative; }
+.market select {
+  appearance: none;
+  font: 600 .92rem var(--font-sans), sans-serif;
+  min-height: 46px;
+  width: 100%;
+  border: 1px solid #b8c6be;
+  border-radius: 28px;
+  padding: 0 40px 0 18px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.market select:focus-visible { outline: 2px solid #366349; outline-offset: 2px; }
+.market svg { position: absolute; top: 50%; right: 16px; translate: 0 -50%; pointer-events: none; }
+@media (max-width: 800px) {
+  .toolbar:has(.market) { display: grid; grid-template-columns: 1fr 1fr; }
+  .toolbar .note { grid-column: 1 / -1; }
+  .market, .toolbar:has(.market) .search { width: 100%; min-width: 0; }
+}
+@media (max-width: 490px) {
+  .toolbar:has(.market) { grid-template-columns: 1fr; }
+}
+@media (scripting: none) { .market { display: none; } }
 
 .capabilities { display: grid; grid-template-columns: 2fr 3fr; gap: 6vw; margin-top: clamp(84px,10vw,145px); }
 .page .capabilities h2 { font-size: clamp(2.6rem,4.1vw,4rem); margin-bottom: 24px; }

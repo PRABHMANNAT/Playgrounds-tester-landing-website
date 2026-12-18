@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { load } from "cheerio";
 
-test("the tech host keeps all case studies and their artwork on site", async ({ request }) => {
+test("the tech host serves distinct website previews and illustrated case studies", async ({ request }) => {
   test.setTimeout(120_000);
   const options = { headers: { Host: "tech.tryplayground.net" }, maxRedirects: 0 };
   const response = await request.get("/case-studies", options);
@@ -9,6 +9,9 @@ test("the tech host keeps all case studies and their artwork on site", async ({ 
   const index = load(await response.text());
   const paths = index("main article a[href^='/case-studies/']").map((_, a) => index(a).attr("href")).get();
   expect(new Set(paths).size).toBe(44);
+  expect(index("main article img").map((_, img) => index(img).attr("src")).get()).toEqual(
+    paths.map(path => "/tech-solutions/covers/" + path.split("/").pop() + ".webp"),
+  );
   const flows = new Set<string>();
   for (const path of paths) {
     const study = await request.get(path, options);
@@ -23,6 +26,9 @@ test("the tech host keeps all case studies and their artwork on site", async ({ 
     expect(html("article small").text()).toContain("Illustrated");
     const slug = path.split("/").pop();
     expect(html("article img").first().attr("src")).toBe(`/tech-solutions/studies/${slug}.webp`);
+    const cover = await request.head(`/tech-solutions/covers/${slug}.webp`, options);
+    expect(cover.status(), slug).toBe(200);
+    expect(cover.headers()["content-type"]).toContain("image/webp");
     expect((await request.head(`/tech-solutions/studies/${slug}-thumb.webp`, options)).status()).toBe(200);
     expect(html("article a[href='/case-studies']")).toHaveLength(1);
     expect((await request.get(html("article img").attr("src")!, options)).status()).toBe(200);
@@ -54,8 +60,8 @@ test("keyboard navigation reaches the filters and footer with a visible focus ri
   await page.goto("/case-studies");
   await page.getByRole("link", { name: /Explore our work/ }).focus();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "All Work" })).toBeFocused();
-  for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+  await expect(page.getByRole("combobox", { name: "Filter by market" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("searchbox")).toBeFocused();
   await page.keyboard.press("Tab");
   const all = page.getByRole("button", { name: "All", exact: true });
@@ -104,27 +110,26 @@ test("the tech project button stays aligned with the logo and adjacent to the me
 
 test("market filters combine with search, survive refresh and clear together", async ({ page }) => {
   await page.goto("/case-studies");
-  await page.getByRole("button", { name: "Startups" }).click();
+  const market = page.getByRole("combobox", { name: "Filter by market" });
+  await market.selectOption("startups");
   await page.getByRole("button", { name: "CRM", exact: true }).click();
   await page.getByRole("searchbox").fill("Twenty");
   await expect(page).toHaveURL(/market=startups&industry=crm&q=Twenty/);
   await page.reload();
   await expect(page.getByRole("searchbox")).toHaveValue("Twenty");
   await expect(page.locator("main article:visible")).toHaveCount(1);
-  await page.getByRole("button", { name: "Enterprise" }).click();
+  await expect(market).toHaveValue("startups");
+  await market.selectOption("enterprise");
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(page).toHaveURL(/case-studies$/);
   await expect(page.locator("main article:visible")).toHaveCount(8);
 });
 
-test("clockwork respects motion preferences and manual pause", async ({ page }) => {
+test("clockwork follows the system motion preference without a playback button", async ({ page }) => {
   await page.goto("/case-studies");
-  const pause = page.getByLabel("Pause clockwork animation");
-  await expect(pause).toBeHidden();
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await pause.check();
   const wheel = page.locator("main header svg g[style]").first();
-  await expect(wheel).toHaveCSS("animation-play-state", "paused");
-  await pause.uncheck();
-  await expect(wheel).toHaveCSS("animation-play-state", "running");
+  await expect(wheel).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator("main > div > header :is(input, button)")).toHaveCount(0);
+  await expect(wheel).not.toHaveCSS("animation-name", "none");
 });

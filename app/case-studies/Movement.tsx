@@ -41,7 +41,6 @@ function Gear({ x, y, teeth, reverse, solid }: {
 
 export default function Movement() {
   return <div className={styles.movement}>
-    <input type="checkbox" aria-label="Pause clockwork animation" />
     <svg viewBox="0 0 570 540" aria-hidden="true" stroke="#c3bdb2" strokeLinejoin="round">
       <defs>
         <linearGradient id="ceramic" x2=".9" y2="1">
