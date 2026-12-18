@@ -10,7 +10,7 @@ Set `PLAYGROUND_TECH_PREVIEW=1` when starting a local preview of the tech site. 
 
 The tech homepage previews the five services, rotates selected project covers and includes project FAQs and an enquiry form. The full pages remain at `/services`, `/faqs` and `/contact`. Each `/services/[slug]` page covers the scope, a practical example, pre-launch checks and handover. Edit `app/tech-solutions/content.ts` to update the service directory, details and FAQs. The delivery process lives at `/how-we-work`. A recognised `service` on the contact URL starts an editable project message. The tech and marketing forms both use `/api/contact`.
 
-The tech navigation includes healthcare and agriculture under `/industries`, custom CRM, headless CRM and headless CMS under `/solutions` and a footer link to `/playground-tech-and-ai`. The specialist pages use `app/tech-solutions/SpecialistPage.tsx`. In `app/case-studies/studies.ts`, market labels describe the intended audience of an illustrated workflow. Use the market, category and search filters together to share a filtered view.
+Specialist Industries links to healthcare, agriculture, custom CRM and headless CRM. The headless CMS page remains available at `/solutions/headless-cms`. The tech footer links to `/playground-tech-and-ai`. The specialist pages use `app/tech-solutions/SpecialistPage.tsx`. In `app/case-studies/studies.ts`, market labels describe the intended audience of an illustrated workflow. Use the market, category and search filters together to share a filtered view.
 
 ## Connect the founder product locally
 

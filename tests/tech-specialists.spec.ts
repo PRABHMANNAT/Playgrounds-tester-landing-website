@@ -30,10 +30,12 @@ for (const width of [375, 1366]) {
     await expect(header.getByRole("link", { name: "Healthcare" })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(industry).toBeFocused();
-    await header.getByRole("button", { name: "Tech Solutions" }).click();
-    await header.getByRole("link", { name: "Headless CMS" }).click();
-    await expect(page).toHaveURL(/solutions\/headless-cms$/);
-    await expect(page.locator("main h1")).toContainText("Publish once");
+    await expect(header.getByRole("button", { name: "Tech Solutions" })).toHaveCount(0);
+    await industry.click();
+    await expect(header.locator(".pg-specialist:visible a")).toHaveText(["Healthcare", "Agriculture", "Custom CRM", "Headless CRM"]);
+    await header.getByRole("link", { name: "Headless CRM" }).click();
+    await expect(page).toHaveURL(/solutions\/headless-crm$/);
+    await expect(page.locator("main h1")).toContainText("One customer record");
     await page.locator("footer").getByRole("link", { name: "Playground Tech & AI" }).click();
     await expect(page.locator("main h1")).toHaveText("Playground Tech & AI");
   });

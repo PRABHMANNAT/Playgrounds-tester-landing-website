@@ -34,9 +34,11 @@ export function SiteHeader() {
   return <MarketingHeader path={path} />;
 }
 
-const specialistGroups = [
-  { label: "Specialist Industries", links: [["Healthcare", "/industries/healthcare"], ["Agriculture", "/industries/agriculture"]] },
-  { label: "Tech Solutions", links: [["Custom CRM", "/solutions/crm"], ["Headless CRM", "/solutions/headless-crm"], ["Headless CMS", "/solutions/headless-cms"]] },
+const specialistLinks = [
+  ["Healthcare", "/industries/healthcare"],
+  ["Agriculture", "/industries/agriculture"],
+  ["Custom CRM", "/solutions/crm"],
+  ["Headless CRM", "/solutions/headless-crm"],
 ];
 
 function TechHeader({ home, showHome, currentPage }: { home: string; showHome: boolean; currentPage?: string }) {
@@ -73,28 +75,25 @@ function TechHeader({ home, showHome, currentPage }: { home: string; showHome: b
     ["About", "/about"],
     ["Contact", "/contact"],
   ];
-  function menus(mobile: boolean) {
-    return specialistGroups.map(({ label, links }, index) => {
-      const id = "specialist-" + (mobile ? "mobile-" : "desktop-") + index;
-      const expanded = group === id;
-      return (
-        <div key={id} className="pg-specialist" onBlur={event => {
-          if (expanded && !event.currentTarget.contains(event.relatedTarget)) setGroup(undefined);
-        }}>
-          <button type="button" id={id + "-trigger"} aria-expanded={expanded} aria-controls={id}
-            onClick={() => setGroup(expanded ? undefined : id)}>
-            {label} <ChevronDown size={15} aria-hidden="true" />
-          </button>
-          <div id={id} hidden={!expanded}>
-            {expanded && links.map(([text, href]) =>
-              <Link key={href} href={href} aria-current={href === currentPage ? "page" : undefined} onClick={close}>
-                {text}<ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            )}
-          </div>
+  function specialistMenu(id: string) {
+    const expanded = group === id;
+    return (
+      <div className="pg-specialist" onBlur={event => {
+        if (expanded && !event.currentTarget.contains(event.relatedTarget)) setGroup(undefined);
+      }}>
+        <button type="button" id={id + "-trigger"} aria-expanded={expanded} aria-controls={id}
+          onClick={() => setGroup(expanded ? undefined : id)}>
+          Specialist Industries <ChevronDown size={15} aria-hidden="true" />
+        </button>
+        <div id={id} hidden={!expanded}>
+          {expanded && specialistLinks.map(([text, href]) =>
+            <Link key={href} href={href} aria-current={href === currentPage ? "page" : undefined} onClick={close}>
+              {text}<ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          )}
         </div>
-      );
-    });
+      </div>
+    );
   }
 
   return (
@@ -112,14 +111,14 @@ function TechHeader({ home, showHome, currentPage }: { home: string; showHome: b
         <Link href={home} onClick={close} className="pg-lockup" aria-label="Playground home"><Mark />playground</Link>
         <nav className="pg-toplinks" aria-label="Tech navigation">
           {links.map(([label, href]) => <Link key={label} href={href} aria-current={href === currentPage ? "page" : undefined}>{label}</Link>)}
-          {menus(false)}
+          {specialistMenu("specialist-desktop")}
         </nav>
         <ProjectConversation compact messageHref="/contact?topic=project#contact-form" />
         <button ref={toggle} className="pg-menu" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="pg-tech-mobile" onClick={() => open ? close() : setOpen(true)}>{open ? <X /> : <Menu />}</button>
       </div>
       <nav id="pg-tech-mobile" className="pg-mobile" aria-label="Mobile tech navigation" hidden={!open}>
         {links.map(([label, href]) => <Link key={label} href={href} aria-current={href === currentPage ? "page" : undefined} onClick={close}>{label}<ArrowUpRight className="pg-mobile-arrow" size={16} aria-hidden="true" /></Link>)}
-        {menus(true)}
+        {specialistMenu("specialist-mobile")}
       </nav>
     </header>
   );
