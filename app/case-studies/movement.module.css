@@ -1,0 +1,38 @@
+.movement { position: relative; }
+.movement svg { width: 100%; display: block; }
+.raised, .float { filter: drop-shadow(1px 4px 0 #c9c3b9); }
+.turn { animation: rotate linear infinite; }
+.float { animation: drift 5s ease-in-out infinite alternate; }
+.pulse { animation: tick 1.6s ease-in-out infinite alternate; }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes drift { from { transform: translate(-3px, 10px); } to { transform: translate(4px, -10px); } }
+@keyframes tick { from { transform: rotate(-35deg); } to { transform: rotate(40deg); } }
+.movement input {
+  appearance: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  border: 1px solid #d6d5d0;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 30%, transparent 30% 70%, currentColor 70%) center / 10px 14px no-repeat;
+}
+.movement input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 14px 0 0 17px;
+  border: solid transparent;
+  border-width: 7px 0 7px 11px;
+  border-left-color: currentColor;
+  height: 0;
+  width: 0;
+}
+.movement input:checked { background: none; }
+.movement input:checked ~ svg * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .movement input { display: none; }
+  .movement svg * { animation: none; }
+}
