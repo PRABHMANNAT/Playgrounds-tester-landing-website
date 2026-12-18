@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight, Asterisk } from "lucide-react";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { pageMetadata } from "@/components/editorial/FieldGuide";
 import home from "../validation.module.css";
 import { previews, studyOrigin } from "./studies";
-import { Screen } from "./Screen";
+import Movement from "./Movement";
 import StudyGrid from "./StudyGrid";
 import styles from "./studies.module.css";
 
@@ -14,23 +14,20 @@ export const metadata = pageMetadata(
 );
 
 export default function CaseStudies() {
-  const [featured] = previews;
   return (
     <main id="main" className={`${home.page} ${styles.page}`}>
       <div className={styles.wrap}>
-        <header className={styles.masthead}>
-          <h1>Case studies</h1>
-          <p>A closer look at how we design software, illustrated with the screens, decisions and launch plans behind each project.</p>
-        </header>
-        <Link className={styles.feature} href={`/case-studies/${featured.slug}`}>
-          <Screen item={featured} sizes="(max-width: 860px) 94vw, 680px" featured />
-          <div className={styles.featureCopy}>
-            <span className={styles.label}><Asterisk size={23} aria-hidden="true" /> Featured study <i /> {featured.name}</span>
-            <h2>{featured.title}</h2>
-            <p>{featured.summary}</p>
-            <span className={styles.action}>Read case study <ArrowUpRight size={17} aria-hidden="true" /></span>
+        <header className={styles.clockHero}>
+          <div>
+            <span className={styles.label}>Case studies</span>
+            <h1>Software for Every Market, at Every Scale.</h1>
+            <div className={styles.actions}>
+              <Link className={styles.action} href="/contact">Start a project <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <a href="#all-projects">Explore our work <ArrowDown size={17} aria-hidden="true" /></a>
+            </div>
           </div>
-        </Link>
+          <Movement />
+        </header>
         <StudyGrid items={previews} />
       </div>
     </main>
