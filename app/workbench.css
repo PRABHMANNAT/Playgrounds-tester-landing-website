@@ -667,9 +667,42 @@ body {
 /* Keep the project action beside the menu when the links collapse. */
 .pg-navbar.pg-techbar { flex-wrap: nowrap; }
 .pg-techbar .pg-menu { flex: 0 0 44px; }
-@media (max-width: 1000px) {
-  .pg-techbar > [aria-haspopup="dialog"] { margin-inline-start: auto; flex: none; }
+.pg-specialist { position: relative; }
+.pg-specialist button, .pg-specialist a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: none;
+  cursor: pointer;
 }
-@media (min-width: 1001px) and (max-width: 1160px) {
-  .pg-techbar .pg-toplinks a { padding-inline: 9px; }
+.pg-specialist button:is(:hover,[aria-expanded=true]), .pg-specialist:has([aria-current]) button,
+.pg-specialist a:is(:hover,[aria-current]) { background: #edf2ec; }
+.pg-specialist button[aria-expanded=true] svg { transform: rotate(180deg); }
+.pg-toplinks .pg-specialist div {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  width: 225px;
+  padding: 8px;
+  border-radius: 18px;
+  border: 1px solid #e2e6df;
+  background: #fff;
+  box-shadow: 0 15px 28px #122e271c;
+}
+.pg-mobile .pg-specialist button { width: 100%; padding-inline: 14px; font-size: .92rem; }
+.pg-mobile .pg-specialist div { padding-left: 16px; }
+.pg-mobile .pg-specialist a { font-size: .9rem; }
+.pg-techbar .pg-toplinks > a, .pg-techbar .pg-specialist button { padding-inline: clamp(6px,calc(4vw - 43px),12px); }
+@media (max-width: 1240px) {
+  .pg-techbar .pg-toplinks { display: none; }
+  .pg-techbar .pg-menu { display: flex; }
+  .pg-techbar > [aria-haspopup="dialog"] { margin-inline-start: auto; flex: none; }
 }
