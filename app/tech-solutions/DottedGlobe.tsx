@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useEffect, useRef } from "react";
 import land from "../about/land.json";
 import styles from "./features.module.css";
 
@@ -32,7 +31,6 @@ export function DottedGlobe() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const drag = useRef<number | null>(null);
   const turn = useRef(-1.4);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const surface = canvas.current!;
@@ -71,7 +69,7 @@ export function DottedGlobe() {
       cancelAnimationFrame(request);
       if (!visible || document.hidden) return;
       paint();
-      if (!paused && !motion.matches) request = requestAnimationFrame(tick);
+      if (!motion.matches) request = requestAnimationFrame(tick);
     }
     function move(event: PointerEvent) {
       if (drag.current === null) return;
@@ -91,7 +89,7 @@ export function DottedGlobe() {
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", sync);
     };
-  }, [paused]);
+  }, []);
 
   return (
     <div className={styles.earth}>
@@ -101,9 +99,6 @@ export function DottedGlobe() {
           drag.current = event.clientX;
         }}
         onLostPointerCapture={() => { drag.current = null; }} />
-      <button type="button" aria-label={paused ? "Start globe rotation" : "Pause globe rotation"} onClick={() => setPaused(!paused)}>
-        {paused ? <Play size={16} /> : <Pause size={16} />}
-      </button>
     </div>
   );
 }

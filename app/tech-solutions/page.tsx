@@ -43,10 +43,10 @@ export default function TechSolutions() {
         </div>
       </section>
 
+      <CapabilityGrid items={services.map(({ id, slug, label, mark }) => ({ id, slug, label, mark }))} />
       <Security />
       <Partnering />
       <Solutions />
-      <CapabilityGrid items={services.map(({ id, slug, label, mark }) => ({ id, slug, label, mark }))} />
       <BillingWorkflow />
       <SelectedWork />
 

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { useAutoplay } from "../useAutoplay";
 import folio from "../case-studies/studies.module.css";
@@ -25,7 +25,7 @@ const durations = groups.map(() => 7000);
 export function SelectedWork() {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const { root, stage, paused, reducedMotion, select, toggle } = useAutoplay(durations, hovered || focused);
+  const { root, stage, select } = useAutoplay(durations, hovered || focused);
 
   return (
     <section id="website-showcase" className={folio.selection} aria-labelledby="work-title">
@@ -54,11 +54,6 @@ export function SelectedWork() {
             <button type="button" key={index} aria-label={`Show ${group.map(item => item[1]).join(", ")}`}
               aria-pressed={index === stage} onClick={() => select(index)} />
           ))}
-          {!reducedMotion && (
-            <button type="button" onClick={toggle} aria-label={paused ? "Play selected work" : "Pause selected work"}>
-              {paused ? <Play size={15} aria-hidden /> : <Pause size={15} aria-hidden />}
-            </button>
-          )}
         </div>
       </div>
     </section>

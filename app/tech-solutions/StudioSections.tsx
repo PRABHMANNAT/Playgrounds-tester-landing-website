@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mark } from "@/components/ui/Primitives";
+import SolutionArt from "./SolutionArt";
 import { ArrowDown, ArrowUpRight, KeyRound, ListChecks, ShieldCheck } from "lucide-react";
 import { previews } from "../case-studies/studies";
 import { services } from "./content";
@@ -13,37 +13,12 @@ import styles from "./features.module.css";
 // The reference companies' badges and figures are for local design review only.
 export const referencePreview = process.env.NODE_ENV === "development" && process.env.PLAYGROUND_TECH_PREVIEW === "1";
 
-function Vault() {
-  return (
-    <svg className={styles.vault} viewBox="0 0 360 320" fill="none" aria-hidden="true">
-      <ellipse cx="180" cy="290" rx="68" ry="6" fill="#493762" opacity=".32" />
-      <g className={styles.floating} stroke="#281e3d" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-        <path fill="#8e78bd" d="m65 94 73-50 153 24-2 156-74 41-148-30Z" />
-        <path fill="#ebe2fc" d="m65 94 73-50 153 24-75 48Z" />
-        <path d="m239 130 31-18m-31 29 22-13m-20 93 29-17" strokeWidth="2" />
-        <g transform="matrix(1 .16 0 1 65 94)">
-          <rect width="151" height="147" rx="8" fill="#c4aff1" />
-          <rect x="14" y="14" width="123" height="119" rx="7" fill="#66528b" />
-          <rect x="14" y="14" width="119" height="115" rx="7" fill="#fff8e7" />
-          <rect x="6" y="28" width="16" height="28" rx="4" fill="#e1d5fd" />
-          <rect x="6" y="88" width="16" height="28" rx="4" fill="#e1d5fd" />
-          <circle cx="76" cy="70" r="37" fill="#f4bb52" />
-          <circle cx="76" cy="70" r="28" fill="#ffe7a2" />
-          <g className={styles.wheel}>
-            <path d="M76 70V38m0 32 28 16M76 70 48 86" strokeWidth="6" />
-            <circle cx="76" cy="70" r="10" fill="#fdf8ec" />
-          </g>
-        </g>
-        <path d="M39 34q0 24 18 24-18 0-18 24 0-24-18-24 18 0 18-24ZM307 221q0 19 15 19-15 0-15 19 0-19-15-19 15 0 15-19Z" fill="#fff9d1" strokeWidth="2.5" />
-      </g>
-    </svg>
-  );
-}
-
 export function Security() {
   return (
     <section aria-labelledby="security-title" className={styles.security}>
-      <Vault />
+      <div className={styles.lock} aria-hidden="true">
+        <Image src="/tech-solutions/security-lock.jpg" alt="" width={1200} height={1200} unoptimized />
+      </div>
       <div>
         <h2 id="security-title">Security from the ground up</h2>
         <p>When you’re building software that handles sensitive customer data or supports critical business processes, security can’t be an afterthought. {referencePreview
@@ -101,18 +76,18 @@ export function Partnering() {
 
 const solutions = [
   {
-    title: "Custom Software Design & Development", art: "coast", href: "/services/applications",
+    title: "Custom Software Design & Development", art: "editor", href: "/services/applications",
     copy: ["We take you from concept to launch, designing and building custom software around your business so you get a product that’s built to scale, not a patchwork of workarounds."],
   },
   {
-    title: "Recovery Mission (Software Audit)", art: "clouds", href: "/services/modernisation",
+    title: "Recovery Mission (Software Audit)", art: "inspection", href: "/services/modernisation",
     copy: ["Stalled project, missed deadlines, or a product riddled with bugs?", "We step in, assess what’s salvageable, stabilise what’s broken and get your product back on track, so you stop burning budget and start shipping again."],
   },
   {
-    title: "Ongoing Product Growth", art: "fields", href: "/how-we-work",
+    title: "Ongoing Product Growth", art: "growth", href: "/how-we-work",
     copy: ["Launched, but not sure what comes next?", "The same senior team stays on after launch, shipping new features, improving performance and using real user data to grow revenue and retention, month after month."],
   },
-];
+] as const;
 
 export function Solutions() {
   return (
@@ -121,18 +96,14 @@ export function Solutions() {
       <div className={styles.stamps}>
         {solutions.map(({ title, copy, art, href }, index) => (
           <article className={styles.stamp} key={art}>
-            <div className={styles.paper}>
-              <div className={styles.number} aria-hidden="true">
-                <Mark />0{index + 1}
-              </div>
-              <div>
-                <h3>{title}</h3>
-                {copy.map(line => <p key={line}>{line}</p>)}
-                <Link href={href} aria-label={`Learn more about ${title}`}>Learn more <ArrowUpRight size={16} aria-hidden /></Link>
-              </div>
-            </div>
             <div className={styles.print}>
-              <Image src={`/tech-solutions/prints/${art}.webp`} width={880} height={704} alt="" unoptimized />
+              <span aria-hidden="true">0{index + 1}</span>
+              <SolutionArt name={art} />
+            </div>
+            <div className={styles.paper}>
+              <h3>{title}</h3>
+              {copy.map(line => <p key={line}>{line}</p>)}
+              <Link href={href} aria-label={`Learn more about ${title}`}>Learn more <ArrowUpRight size={16} aria-hidden /></Link>
             </div>
           </article>
         ))}

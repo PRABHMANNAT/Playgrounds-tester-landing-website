@@ -22,6 +22,9 @@ test('the tech hostname serves Software Solutions directly at its root', async (
     expect(techSite('main').text()).not.toMatch(/ISO 9001|ISO 27001|143%|in-house in Brisbane/);
     expect(techSite('main img[alt*="AWS Select"]')).toHaveLength(0);
   }
+  expect(techSite('[aria-labelledby="tech-title"]').next().attr('id')).toBe('services');
+  expect(techSite('[aria-labelledby="security-title"] img[src="/tech-solutions/security-lock.jpg"]')).toHaveLength(1);
+  expect(techSite('[aria-labelledby="solutions-title"] article')).toHaveLength(3);
   expect(techSite('#billing h2').text()).toBe('Supplier invoicing and billing');
   expect(techSite('main').text()).not.toMatch(/\bstartups?\b/i);
   expect(techSite('footer h2').map((_, heading) => techSite(heading).text()).get()).toEqual([
@@ -200,15 +203,20 @@ test('the call form sends a local date and time and waits for confirmed delivery
   await expect(page.getByRole('status')).toContainText('We’ll reply by email to confirm a time.');
 });
 
-test('the reel respects reduced motion and only plays on request', async ({ page }) => {
+test('homepage animations respect reduced motion without playback buttons', async ({ page }) => {
   await page.goto('/tech-solutions');
   const reel = page.getByRole('region', { name: 'Made By Playground Tech' });
   await reel.scrollIntoViewIfNeeded();
   const movie = reel.locator('video');
   await expect(movie).toHaveJSProperty('paused', true);
-  await reel.getByRole('button', { name: 'Play showreel' }).click();
+  const lock = page.locator('img[src="/tech-solutions/security-lock.jpg"]');
+  await expect(lock).toHaveCSS('animation-name', 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(page.getByRole('button', { name: /^(Pause|Play|Start globe rotation)/ })).toHaveCount(0);
+  await expect(lock).not.toHaveCSS('animation-name', 'none');
+  await reel.scrollIntoViewIfNeeded();
   await expect.poll(() => movie.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
-  await reel.getByRole('button', { name: 'Pause showreel' }).click();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(movie).toHaveJSProperty('paused', true);
 });
 
