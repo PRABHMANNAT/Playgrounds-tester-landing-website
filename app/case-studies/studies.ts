@@ -4,6 +4,7 @@ export type Study = {
   slug: string;
   name: string;
   location: string;
+  market: "Enterprise" | "Growing Businesses" | "Startups";
   category: "Field service" | "Creative tools" | "Commerce" | "Operations" | "Web platforms" | "CRM";
   title: string;
   summary: string;
@@ -18,6 +19,7 @@ export type Study = {
 // release plans and screens labelled together until the project team verifies them.
 export const studies: Study[] = [
   {
+    market: "Startups",
     slug: "jobbit", name: "Jobbit", location: "Australia", category: "Field service",
     title: "From a site visit to a signed quote",
     summary: "A plumber can price a new hot water unit at the kitchen table, then book the installation from the same quote.",
@@ -28,6 +30,7 @@ export const studies: Study[] = [
     check: "Start with a single crew and follow one replacement through to payment. Try accepting an earlier price after the parts list changes. Only the current quote should open a booking, and the invoice should carry the agreed items.",
   },
   {
+    market: "Growing Businesses",
     slug: "nightjar", name: "Nightjar", location: "Sydney", category: "Creative tools",
     title: "A comment that stays with the photograph",
     summary: "A retoucher can tell which frame, which crop and which part of a campaign image needs attention.",
@@ -38,6 +41,7 @@ export const studies: Study[] = [
     check: "Give the photographer and retoucher the same contact sheet on different devices. Move a crop, upload a replacement and reopen the first pin. The approved export should always match the frame the reviewer saw.",
   },
   {
+    market: "Growing Businesses",
     slug: "abacus", name: "Abacus", location: "Australia", category: "Commerce",
     title: "Two flat whites, only one with oat milk",
     summary: "A café register needs to keep a change of milk attached to the right cup all the way to the barista.",
@@ -48,6 +52,7 @@ export const studies: Study[] = [
     check: "Run the bar display beside the paper printer through a breakfast service. Disconnect the tablet after a ticket arrives, then reconnect it. The barista should see one original order and one oat milk correction.",
   },
   {
+    market: "Growing Businesses",
     slug: "hatchet", name: "Hatchet", location: "Perth", category: "Operations",
     title: "When the store sends an invoice twice",
     summary: "An order can reach Xero even when the shop never receives a confirmation. The next attempt has to find the first invoice.",
@@ -58,6 +63,7 @@ export const studies: Study[] = [
     check: "Replay a week of sample orders in a test organisation. Interrupt a sale after invoice creation, then repeat it. Finance should be able to trace a single invoice from the order number without searching by customer name.",
   },
   {
+    market: "Enterprise",
     slug: "immersive-garden", name: "Immersive Garden", location: "Paris", category: "Creative tools",
     title: "A gallery that opens on a slow connection",
     summary: "A digital exhibition can put the first artwork on screen while the browser prepares the full interactive scene.",
@@ -68,6 +74,7 @@ export const studies: Study[] = [
     check: "Publish a single room and walk through it on an older phone, a laptop and a throttled connection. Check that switching rooms cancels unused downloads and that a visitor who prefers reduced motion can browse the whole collection.",
   },
   {
+    market: "Enterprise",
     slug: "attio", name: "Attio", location: "International", category: "CRM",
     title: "Merging accounts without losing the conversation",
     summary: "Two company records can share a domain and still represent different customers. A reviewer gets the final say.",
@@ -78,6 +85,7 @@ export const studies: Study[] = [
     check: "Start with suggested pairs in read-only mode. Include a parent company and its subsidiary in the sample. The reviewer should be able to keep them apart, then combine a genuine duplicate and follow either old link to the full history.",
   },
   {
+    market: "Growing Businesses",
     slug: "humaan", name: "Humaan", location: "Perth", category: "Web platforms",
     title: "Walking a website one Tab press at a time",
     summary: "A keyboard review records the route through a page so a developer can reproduce a missed link or a trapped menu.",
@@ -88,6 +96,7 @@ export const studies: Study[] = [
     check: "Begin with a menu, a search form and a booking dialog. Replay the paths after a change, then have a keyboard user repeat them. Closing the dialog should return focus to the button that opened it.",
   },
   {
+    market: "Enterprise",
     slug: "sallypos", name: "SallyPOS", location: "Australia", category: "Commerce",
     title: "Where Friday night’s takings belong",
     summary: "A bar can close after midnight and still include its last round in Friday’s figures.",
@@ -98,6 +107,7 @@ export const studies: Study[] = [
     check: "Compare two venues over a weekend, including a refund issued the following afternoon. A manager should be able to explain the difference between the night’s sales and the bank deposit from the report alone.",
   },
   {
+    market: "Enterprise",
     slug: "14islands", name: "14islands", location: "Stockholm", category: "Web platforms",
     title: "Who gets the last appointment?",
     summary: "Two people can select the same time. Only one should leave the page with a confirmation.",
@@ -108,6 +118,7 @@ export const studies: Study[] = [
     check: "Open the same appointment on two phones and submit together. Repeat after one visitor walks away. The calendar should show one booking in the first test and release the abandoned time in the second.",
   },
   {
+    market: "Enterprise",
     slug: "off-brand", name: "OFF+BRAND.", location: "Glasgow", category: "Web platforms",
     title: "A race clock that follows the start line",
     summary: "When a race start moves, a fan in another time zone should see the new countdown on an already open page.",
@@ -118,6 +129,7 @@ export const studies: Study[] = [
     check: "Rehearse a delayed start across three time zones. Leave one phone asleep through the announcement, then wake it. The event page and the calendar should agree without a second event appearing.",
   },
   {
+    market: "Growing Businesses",
     slug: "studio-brave", name: "Studio Brave", location: "Melbourne", category: "Creative tools",
     title: "Which logo goes to the printer?",
     summary: "A brand library separates artwork for print, web and signage so the right file reaches each supplier.",
@@ -128,6 +140,7 @@ export const studies: Study[] = [
     check: "Pack a first release for a printer and a digital team. Replace a colour value and open a previously shared link. The supplier should see the revision notice before downloading the new artwork.",
   },
   {
+    market: "Startups",
     slug: "assistly", name: "Assistly", location: "Australia", category: "Field service",
     title: "A missed call becomes a callback",
     summary: "A tradesperson under a sink can finish the repair and come back to a short list of people who need a reply.",
@@ -138,6 +151,7 @@ export const studies: Study[] = [
     check: "Route a selection of missed calls to a test inbox. Include a repeat caller and a message with no street number. The dispatcher should see one conversation for the repeat call and a clear request for the missing address.",
   },
   {
+    market: "Startups",
     slug: "hitpay", name: "HitPay", location: "Singapore", category: "Commerce",
     title: "Following a refund into the next payout",
     summary: "A shop owner can trace a partial refund back to the original sale, even after the money has reached the bank.",
@@ -148,6 +162,7 @@ export const studies: Study[] = [
     check: "Settle a sample order before returning one item. Send the refund confirmation twice. A merchant should find one deduction in the next payout and see both dates from the receipt.",
   },
   {
+    market: "Startups",
     slug: "13labs", name: "13labs", location: "Melbourne", category: "Operations",
     title: "Deciding what ships on Friday",
     summary: "A release board lets a small product team see which changes have actually passed review on the build going out.",
@@ -158,6 +173,7 @@ export const studies: Study[] = [
     check: "Choose one release and compare the board against a manual checklist. After approval, change a form that two tasks depend on. Those two should reopen while an unrelated copy edit stays clear to ship.",
   },
   {
+    market: "Enterprise",
     slug: "expeed", name: "Expeed", location: "Adelaide", category: "Operations",
     title: "Billing for the parts that left the warehouse",
     summary: "One sales order can leave in three vans. Accounts needs to know which lines have shipped before raising the next invoice.",
@@ -168,6 +184,7 @@ export const studies: Study[] = [
     check: "Trial the export with a split shipment and a cancelled balance. Compare the order, delivery dockets and accounting entries. The total billed should follow the quantities received, even when dockets arrive out of order.",
   },
   {
+    market: "Growing Businesses",
     slug: "itsy-bytesy", name: "Itsy Bytesy", location: "Brisbane", category: "Field service",
     title: "A fence quote that changes with the site",
     summary: "An estimator can switch the timber, add a gate and show the customer exactly where the difference in price comes from.",
@@ -178,6 +195,7 @@ export const studies: Study[] = [
     check: "Measure a completed job with the estimator and compare the draft with the actual order. Add a gate at a shared corner. The materials list should count the corner post once and add the right hinges.",
   },
   {
+    market: "Growing Businesses",
     slug: "ed-studio", name: "ED.", location: "Australia", category: "Creative tools",
     title: "One publication in two languages",
     summary: "An editor can compare translated pages side by side and see which paragraphs changed after the translation arrived.",
@@ -188,6 +206,7 @@ export const studies: Study[] = [
     check: "Prepare a short bilingual edition and move a paragraph between pages. Then edit one sentence. The translator should see the sentence change without being asked to approve every paragraph that moved.",
   },
   {
+    market: "Growing Businesses",
     slug: "christopher-doyle", name: "Christopher Doyle & Co.", location: "Sydney", category: "Creative tools",
     title: "Finding the portrait everyone picked",
     summary: "A photographer, designer and artist can make separate selections from the same contact sheet without renaming a single file.",
@@ -198,6 +217,7 @@ export const studies: Study[] = [
     check: "Import a shoot, reorder the proofs and replace one preview with a colour correction. Compare the three selections and export the agreed frames. Each exported filename should match the photographer’s original.",
   },
   {
+    market: "Growing Businesses",
     slug: "smack-bang", name: "Smack Bang", location: "Sydney", category: "Creative tools",
     title: "Catching a label change before print",
     summary: "A packaging proof puts the old and new artwork in the same position, down to the line of type that moved.",
@@ -208,6 +228,7 @@ export const studies: Study[] = [
     check: "Run a proof round on three similar packs. Approve one and replace its artwork before export. The print bundle should hold that pack for a fresh signature and leave the other two untouched.",
   },
   {
+    market: "Enterprise",
     slug: "universal-favourite", name: "Universal Favourite", location: "Sydney", category: "Creative tools",
     title: "Sharing a campaign without sharing the archive",
     summary: "A partner gets the right images for a market and a launch date through a single download link.",
@@ -218,6 +239,7 @@ export const studies: Study[] = [
     check: "Issue two partner links for different territories. Let one image expire, then revisit both links. Each partner should still receive the current files for their market, with expired assets excluded.",
   },
   {
+    market: "Growing Businesses",
     slug: "shtudio", name: "Shtudio", location: "Sydney", category: "Web platforms",
     title: "Keeping old links alive after a rebuild",
     summary: "A migration report gives each old address a destination before a new site goes public.",
@@ -228,6 +250,7 @@ export const studies: Study[] = [
     check: "Test a batch of high-traffic pages, then include a loop, a missing product and a changed language path. Editors should see the full chain for each failure and a direct replacement for each approved link.",
   },
   {
+    market: "Enterprise",
     slug: "liquorice", name: "Liquorice", location: "Melbourne", category: "Commerce",
     title: "Is that boot in my size at the local store?",
     summary: "The product page can answer a more useful question than whether a football boot is in stock somewhere.",
@@ -238,6 +261,7 @@ export const studies: Study[] = [
     check: "Start with two stores and one popular size. Have two customers reserve the final pair together, then cancel the winning order. The stock should return to that shop’s pickup list exactly once.",
   },
   {
+    market: "Growing Businesses",
     slug: "wondertabs", name: "Wondertabs", location: "Melbourne & Singapore", category: "Web platforms",
     title: "Holding a room while a guest checks the dates",
     summary: "A traveller can compare the full cost of a stay and return to the same dates after switching rooms.",
@@ -248,6 +272,7 @@ export const studies: Study[] = [
     check: "Price a stay that crosses a weekend and let the offer expire on the review screen. The guest should see what changed, keep the original dates and choose whether to accept the updated total.",
   },
   {
+    market: "Growing Businesses",
     slug: "yonder", name: "Yonder Studio", location: "Melbourne", category: "Commerce",
     title: "Skipping a delivery without losing the subscription",
     summary: "A coffee subscriber who still has a full bag can move the next shipment and see the new billing date immediately.",
@@ -258,6 +283,7 @@ export const studies: Study[] = [
     check: "Walk a sample subscription through the minutes on either side of cutoff. The customer and packing team should see the same next shipment, with no second charge when the calendar updates.",
   },
   {
+    market: "Growing Businesses",
     slug: "studiopayne", name: "studiopayne", location: "Australia", category: "Web platforms",
     title: "From a room photograph to a reservation",
     summary: "Someone looking at a garden suite should land on that suite when they open the booking engine.",
@@ -268,6 +294,7 @@ export const studies: Study[] = [
     check: "Check the handoff for every room type with the front desk. Retire one code in the test inventory. The editor should see the broken mapping before publishing the page.",
   },
   {
+    market: "Growing Businesses",
     slug: "think-big", name: "Think Big Studio", location: "Sydney", category: "Creative tools",
     title: "Keeping the shot list in step with the shoot",
     summary: "A producer can move the outdoor shots when the light changes and see which products and people need to move with them.",
@@ -278,6 +305,7 @@ export const studies: Study[] = [
     check: "Plan a small product shoot and swap two setups that share a stylist. The schedule should flag the overlap, keep the completed shots intact and send changes only to the crew involved.",
   },
   {
+    market: "Enterprise",
     slug: "zeroseven", name: "Zeroseven", location: "Brisbane", category: "Web platforms",
     title: "Finishing an application on a different device",
     summary: "An applicant can start at a desk, photograph a document on a phone and pick up where they left off.",
@@ -288,6 +316,7 @@ export const studies: Study[] = [
     check: "Try a partially completed application on a laptop and resume it on a phone. Interrupt the upload and sign in again. Completed fields should survive and the checklist should identify the missing file.",
   },
   {
+    market: "Growing Businesses",
     slug: "spacey-studios", name: "Spacey Studios", location: "Melbourne", category: "Web platforms",
     title: "A launch check for the pages behind the homepage",
     summary: "An editor can find an empty image, a missing author or an unpublished reference before a collection goes live.",
@@ -298,6 +327,7 @@ export const studies: Study[] = [
     check: "Import a small collection with a draft author and a missing lead image. Fix the author once and check that every linked article clears its warning without separate edits.",
   },
   {
+    market: "Enterprise",
     slug: "bear-meets-eagle-on-fire", name: "Bear Meets Eagle On Fire", location: "Sydney", category: "Creative tools",
     title: "Keeping edit notes on the right frame",
     summary: "A director can cut three seconds from a film without sending every existing review note three seconds out of place.",
@@ -308,6 +338,7 @@ export const studies: Study[] = [
     check: "Mark a frame, shorten the opening and export a new cut. Then remove the marked shot entirely. Reviewers should see the note move with its frame and leave the timeline when the shot is gone.",
   },
   {
+    market: "Startups",
     slug: "spruce", name: "Spruce", location: "Sydney", category: "Creative tools",
     title: "Finding the tap that stopped a prototype test",
     summary: "A researcher can jump from an unfinished task to the screen and gesture that preceded it.",
@@ -318,6 +349,7 @@ export const studies: Study[] = [
     check: "Record a consenting test session on two phone sizes. Change the prototype between sessions. Each replay should use the version the participant saw, with taps in their original positions.",
   },
   {
+    market: "Startups",
     slug: "raw-studio", name: "Jellypepper / Raw Studio", location: "Sydney", category: "Creative tools",
     title: "From a research finding back to the interview",
     summary: "A founder reading a product brief can hear the exact moment a customer described the problem.",
@@ -328,6 +360,7 @@ export const studies: Study[] = [
     check: "Tag two excerpts that disagree and send the finding to a reviewer with limited access. An authorised researcher should hear both clips. The reviewer should only receive the material cleared for sharing.",
   },
   {
+    market: "Growing Businesses",
     slug: "malvah", name: "Malvah", location: "Cape Town", category: "Creative tools",
     title: "Giving a lookbook a second rhythm on mobile",
     summary: "An art director can pace a fashion collection differently on a small screen while keeping the same set of photographs.",
@@ -338,6 +371,7 @@ export const studies: Study[] = [
     check: "Lay out the opening sequence with the art director. Replace one master shot and compare both previews. The change should reach each edition without disturbing the mobile crop or the order of the spreads.",
   },
   {
+    market: "Startups",
     slug: "better-off", name: "Better Off®", location: "International", category: "Operations",
     title: "What moves when a client moves a deadline?",
     summary: "A design subscription queue makes the cost of bringing a request forward visible before the client commits.",
@@ -348,6 +382,7 @@ export const studies: Study[] = [
     check: "Build a queue with one active job and two waiting requests. Move the last request forward while another designer starts work. The planner should refresh the plan before it accepts a stale change.",
   },
   {
+    market: "Growing Businesses",
     slug: "sidewave", name: "Sidewave", location: "Italy", category: "Creative tools",
     title: "Returning to a few seconds of sound",
     summary: "An audio editor can share the exact stretch of a recording that needs another listen.",
@@ -358,6 +393,7 @@ export const studies: Study[] = [
     check: "Mark a short passage near the end of a long recording and open it over a slow connection. The waveform should appear before the full track downloads, and the loop should start at the chosen sample.",
   },
   {
+    market: "Enterprise",
     slug: "wonder-makers", name: "Wonder Makers", location: "Prague", category: "Commerce",
     title: "Can that chair be made in that fabric?",
     summary: "A furniture configurator checks a finish against the production catalogue before it offers a price.",
@@ -368,6 +404,7 @@ export const studies: Study[] = [
     check: "Compare a short list of combinations with the workshop. Remove a fabric after a shopper has saved a design. Reopening it should keep the original choices visible and identify the one that needs replacing.",
   },
   {
+    market: "Startups",
     slug: "yes-chef", name: "Yes Chef Studio", location: "California", category: "Web platforms",
     title: "A launch page that remembers the invitation",
     summary: "A founder can tell which early-access invitation brought a visitor back after launch.",
@@ -378,6 +415,7 @@ export const studies: Study[] = [
     check: "Run a private release with two partner links. Sign up twice, including once without a campaign code. The founder should see one subscriber, the original referral and a single invitation.",
   },
   {
+    market: "Enterprise",
     slug: "waka", name: "Waka", location: "Madrid", category: "Web platforms",
     title: "Seven decades of soda bottles on one timeline",
     summary: "A visitor can scrub through the history of a drinks brand or jump straight to the bottle they remember.",
@@ -388,6 +426,7 @@ export const studies: Study[] = [
     check: "Load a chapter from a shared link halfway through the story. Try the year selector with a keyboard and turn motion off. The same bottle and the same year should remain in view.",
   },
   {
+    market: "Startups",
     slug: "properly", name: "Properly", location: "Warsaw", category: "Operations",
     title: "Handing a review to the next shift",
     summary: "An analyst taking over a payment review can see which evidence has already been checked and which question is still open.",
@@ -398,6 +437,7 @@ export const studies: Study[] = [
     check: "Pass a sample case between two reviewers, then replace one document. The incoming analyst should be able to explain the reason for the hold and identify the new evidence without requesting it again.",
   },
   {
+    market: "Growing Businesses",
     slug: "nk-studio", name: "/nk.studio", location: "Buenos Aires", category: "Creative tools",
     title: "A campaign scene in three aspect ratios",
     summary: "A motion designer can check a chrome sculpture in a phone crop, a banner and a desktop frame before sending it to render.",
@@ -408,6 +448,7 @@ export const studies: Study[] = [
     check: "Compare the opening, midpoint and final pose for every requested format. Push the subject past a safe area and check that the affected export waits for correction while the others can proceed.",
   },
   {
+    market: "Growing Businesses",
     slug: "lavva", name: "lavva", location: "Portugal", category: "Web platforms",
     title: "A map that remembers the street",
     summary: "A visitor can open an architecture project, look through the photographs and return to the same part of Lisbon.",
@@ -418,6 +459,7 @@ export const studies: Study[] = [
     check: "Choose a district, filter by building type and open a project near the edge of the map. Use Back and then share the search. Both routes should return to the same set of buildings.",
   },
   {
+    market: "Startups",
     slug: "wondermake", name: "Wondermake", location: "International", category: "Creative tools",
     title: "Spotting a calendar change across a product",
     summary: "A designer reviewing one date picker can see which booking screens changed with it.",
@@ -428,6 +470,7 @@ export const studies: Study[] = [
     check: "Capture a baseline in two languages and widen a button. Include a month with a long name. The reviewer should see the affected mobile state without working through every unchanged screenshot.",
   },
   {
+    market: "Startups",
     slug: "folk", name: "folk", location: "International", category: "CRM",
     title: "An introduction with the right person on copy",
     summary: "A contact list helps a team choose who should make an introduction before two colleagues send the same email.",
@@ -438,6 +481,7 @@ export const studies: Study[] = [
     check: "Ask two colleagues to claim the same introduction, then have the first release it. The second should be able to take over deliberately, with one owner visible throughout.",
   },
   {
+    market: "Startups",
     slug: "twenty", name: "Twenty", location: "International", category: "CRM",
     title: "Moving a spreadsheet into a working CRM",
     summary: "An import preview shows how rows of people and companies will connect before the first record is written.",
@@ -448,6 +492,7 @@ export const studies: Study[] = [
     check: "Import a sample with two contacts at the same company and one missing domain. Correct the rejected row and run it again. The result should preserve the first two contacts and link the third without duplicating the organisation.",
   },
   {
+    market: "Enterprise",
     slug: "qashier", name: "Qashier", location: "Singapore", category: "Commerce",
     title: "One kitchen queue for pickup and delivery",
     summary: "The counter can promise a collection time without putting a later delivery ahead of a customer already waiting.",
@@ -459,8 +504,8 @@ export const studies: Study[] = [
   },
 ];
 
-export type Preview = Pick<Study, "slug" | "name" | "location" | "category" | "title" | "summary">;
+export type Preview = Pick<Study, "market" | "slug" | "name" | "location" | "category" | "title" | "summary">;
 
 // Keep the full articles on the server.
-export const previews: Preview[] = studies.map(({ slug, name, location, category, title, summary }) =>
-  ({ slug, name, location, category, title, summary }));
+export const previews: Preview[] = studies.map(({ slug, name, location, category, title, summary, market }) =>
+  ({ slug, name, location, category, title, summary, market }));

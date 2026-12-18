@@ -15,12 +15,15 @@ export default function StudyGrid({ items, gallery = false }: { items: Preview[]
   const batch = 8;
   const [limit, setLimit] = useState(batch);
   const [filter, setFilter] = useState("all");
+  const [market, setMarket] = useState("all-work");
   const [search, setSearch] = useState("");
   const categories = ["All", ...new Set(items.map(item => item.category))];
 
   useEffect(() => {
     function restore() {
       const params = new URLSearchParams(window.location.search);
+      const audience = params.get("market");
+      setMarket(!gallery && audience && items.some(item => slugify(item.market) === audience) ? audience : "all-work");
       const category = params.get("industry");
       setFilter(category && items.some(item => slugify(item.category) === category) ? category : "all");
       setSearch(params.get("q") ?? "");
@@ -33,13 +36,16 @@ export default function StudyGrid({ items, gallery = false }: { items: Preview[]
       cancelAnimationFrame(frame);
       window.removeEventListener("popstate", restore);
     };
-  }, [items, batch]);
+  }, [items, batch, gallery]);
 
-  function update(category: string, query: string, count = batch) {
+  function update(category: string, query: string, count = batch, audience = market) {
+    setMarket(audience);
     setLimit(count);
     setFilter(category);
     setSearch(query);
     const url = new URL(window.location.href);
+    if (audience === "all-work") url.searchParams.delete("market");
+    else url.searchParams.set("market", audience);
     if (category === "all") url.searchParams.delete("industry");
     else url.searchParams.set("industry", category);
     if (count > batch) url.searchParams.set("page", String(count / batch));
@@ -50,7 +56,8 @@ export default function StudyGrid({ items, gallery = false }: { items: Preview[]
   }
 
   const term = search.trim().toLowerCase();
-  const visible = items.filter(({ name, category, title, summary, location }) =>
+  const visible = items.filter(({ name, category, title, summary, location, market: audience }) =>
+    (market === "all-work" || slugify(audience) === market) &&
     (filter === "all" || slugify(category) === filter) &&
     [name, title, category, location, summary].join(" ").toLowerCase().includes(term));
   const heading = gallery ? "All projects" : "Selected projects";
@@ -62,6 +69,14 @@ export default function StudyGrid({ items, gallery = false }: { items: Preview[]
         <div className={styles.sectionTitle}>
           <h2 id="collection-title">{heading}</h2>
           <p>Custom systems, mobile experiences and connected platforms. A closer look at the needs, decisions and software behind the work.</p>
+        </div>
+      )}
+      {!gallery && (
+        <div className={styles.markets} role="group" aria-label="Filter by market">
+          {["All Work", "Enterprise", "Growing Businesses", "Startups"].map(label => (
+            <button type="button" key={label} aria-pressed={market === slugify(label)}
+              onClick={() => update(filter, search, batch, slugify(label))}>{label}</button>
+          ))}
         </div>
       )}
       <header className={styles.toolbar}>
@@ -84,7 +99,7 @@ export default function StudyGrid({ items, gallery = false }: { items: Preview[]
       {!visible.length && (
         <div className={styles.empty}>
           <h3>No matches for this search</h3>
-          <button className={styles.action} onClick={() => update("all", "")}>Clear filters</button>
+          <button className={styles.action} onClick={() => update("all", "", batch, "all-work")}>Clear filters</button>
         </div>
       )}
       <div className={gallery ? styles.gallery : styles.folders}>
