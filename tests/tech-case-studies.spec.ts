@@ -36,8 +36,8 @@ test("filter and read a study using the phone menu", async ({ page }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("banner").getByRole("link", { name: "Case studies" }).click();
-  await expect(page.getByRole("heading", { name: "Case studies", exact: true })).toBeVisible();
-  const list = page.getByRole("region", { name: /All case studies/ });
+  await expect(page.getByRole("heading", { name: "Software for Every Market, at Every Scale.", exact: true })).toBeVisible();
+  const list = page.getByRole("region", { name: /Selected projects/ });
   await list.getByRole("button", { name: "CRM" }).click();
   await expect(list.getByRole("link")).toHaveCount(3);
   await list.getByRole("link", { name: /Twenty/ }).click();
@@ -47,13 +47,15 @@ test("filter and read a study using the phone menu", async ({ page }) => {
   await expect(page.locator("article h1")).toContainText("delivery");
   await page.getByRole("link", { name: "All case studies" }).click();
   await list.getByRole("button", { name: "All", exact: true }).click();
-  await expect(list.getByRole("link")).toHaveCount(9);
+  await expect(list.getByRole("link")).toHaveCount(8);
 });
 
 test("keyboard navigation reaches the filters and footer with a visible focus ring", async ({ page }) => {
   await page.goto("/case-studies");
-  await page.getByRole("link", { name: /Read case study/ }).focus();
+  await page.getByRole("link", { name: /Explore our work/ }).focus();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "All Work" })).toBeFocused();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
   await expect(page.getByRole("searchbox")).toBeFocused();
   await page.keyboard.press("Tab");
   const all = page.getByRole("button", { name: "All", exact: true });
@@ -65,6 +67,8 @@ test("keyboard navigation reaches the filters and footer with a visible focus ri
   await expect(page.getByRole("button", { name: "Field service" })).toHaveAttribute("aria-pressed", "true");
   await page.locator("main article:visible a").last().focus();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: /Explore our capabilities/ })).toBeFocused();
+  await page.keyboard.press("Tab");
   const home = page.locator("footer .pg-lockup");
   await expect(home).toBeFocused();
   await expect(home).toBeInViewport({ ratio: 1 });
@@ -75,7 +79,7 @@ test("the tech project button stays aligned with the logo and adjacent to the me
   for (const route of ["/case-studies", "/projects"]) {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [320, 360, 375, 390, 401, 600, 601, 760, 768, 978, 1000, 1001, 1024, 1161, 1440, 1920]) {
+    for (const width of [320, 360, 375, 390, 401, 600, 601, 760, 768, 978, 1000, 1001, 1024, 1161, 1240, 1241, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       const bar = page.locator(".pg-navbar");
       const boxes = await bar.evaluate(el => Array.from(el.children)
@@ -96,4 +100,31 @@ test("the tech project button stays aligned with the logo and adjacent to the me
       expect(await page.evaluate(() => document.documentElement.scrollWidth), context).toBe(width);
     }
   }
+});
+
+test("market filters combine with search, survive refresh and clear together", async ({ page }) => {
+  await page.goto("/case-studies");
+  await page.getByRole("button", { name: "Startups" }).click();
+  await page.getByRole("button", { name: "CRM", exact: true }).click();
+  await page.getByRole("searchbox").fill("Twenty");
+  await expect(page).toHaveURL(/market=startups&industry=crm&q=Twenty/);
+  await page.reload();
+  await expect(page.getByRole("searchbox")).toHaveValue("Twenty");
+  await expect(page.locator("main article:visible")).toHaveCount(1);
+  await page.getByRole("button", { name: "Enterprise" }).click();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page).toHaveURL(/case-studies$/);
+  await expect(page.locator("main article:visible")).toHaveCount(8);
+});
+
+test("clockwork respects motion preferences and manual pause", async ({ page }) => {
+  await page.goto("/case-studies");
+  const pause = page.getByLabel("Pause clockwork animation");
+  await expect(pause).toBeHidden();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await pause.check();
+  const wheel = page.locator("main header svg g[style]").first();
+  await expect(wheel).toHaveCSS("animation-play-state", "paused");
+  await pause.uncheck();
+  await expect(wheel).toHaveCSS("animation-play-state", "running");
 });

@@ -10,6 +10,8 @@ Set `PLAYGROUND_TECH_PREVIEW=1` when starting a local preview of the tech site. 
 
 The tech homepage previews the five services, rotates selected project covers and includes project FAQs and an enquiry form. The full pages remain at `/services`, `/faqs` and `/contact`. Each `/services/[slug]` page covers the scope, a practical example, pre-launch checks and handover. Edit `app/tech-solutions/content.ts` to update the service directory, details and FAQs. The delivery process lives at `/how-we-work`. A recognised `service` on the contact URL starts an editable project message. The tech and marketing forms both use `/api/contact`.
 
+The tech navigation includes healthcare and agriculture under `/industries`, custom CRM, headless CRM and headless CMS under `/solutions` and a footer link to `/playground-tech-and-ai`. The specialist pages use `app/tech-solutions/SpecialistPage.tsx`. In `app/case-studies/studies.ts`, market labels describe the intended audience of an illustrated workflow. Use the market, category and search filters together to share a filtered view.
+
 ## Connect the founder product locally
 
 Use `http://localhost:5188` for this site and `http://localhost:5189` for the founder app. In this site's `.env.local`, set `FOUNDER_PRODUCT_ORIGIN=http://localhost:5189` and `LOCAL_FOUNDER_ACCOUNTS=true`. In the founder app's `.env.local`, set `PLAYGROUND_LOCAL_LANDING_ORIGIN=http://localhost:5188` in a development environment without Supabase. Run `npm run dev -- --port 5188` here and start the founder app on 5189. Use the hostname `localhost` consistently so both ports receive the local session cookie.
