@@ -7,6 +7,9 @@ import { ContactForm } from "@/components/editorial/ContactForm";
 import home from "../validation.module.css";
 import { BillingWorkflow } from "./BillingWorkflow";
 import { SelectedWork } from "./SelectedWork";
+import { Partnering, Security, Solutions, referencePreview } from "./StudioSections";
+import { StudioReel } from "./StudioReel";
+import features from "./features.module.css";
 import { SolutionFinder } from "./SolutionFinder";
 import styles from "./studio.module.css";
 import { CapabilityGrid } from "./StudioShowcase";
@@ -25,17 +28,26 @@ export default function TechSolutions() {
         <div className={styles.heroArt} aria-hidden="true" />
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>PLAYGROUND / SOFTWARE SOLUTIONS</p>
-          <h1 id="tech-title">Custom software for complex operations</h1>
-          <p className={styles.lead}>We build software that connects to the tools your team already uses. Track supplier invoices, send them to the right person for approval and see what’s still waiting to be paid.</p>
+          <h1 id="tech-title">Complex software, made human.</h1>
+          <p className={styles.lead}>Complex operations, critical systems, and ambitious digital products. We build software for organisations that can’t afford failure.</p>
+          {referencePreview && (
+            <ul className={features.proof}>
+              <li>ISO 9001 and 27001 certified</li>
+              <li>100% Australian-based onshore team</li>
+            </ul>
+          )}
           <div className={styles.actions}>
-            <Link className={home.primary} href="/contact?topic=project">Discuss your workflow <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link className={home.primary} href="/contact?topic=project">Get in touch <ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link className={home.secondary} href="#billing">Explore billing software</Link>
           </div>
         </div>
       </section>
 
-      <BillingWorkflow />
+      <Security />
+      <Partnering />
+      <Solutions />
       <CapabilityGrid items={services.map(({ id, slug, label, mark }) => ({ id, slug, label, mark }))} />
+      <BillingWorkflow />
       <SelectedWork />
 
       <figure className={styles.commitment}>
@@ -68,6 +80,7 @@ export default function TechSolutions() {
           <Link href="/contact">Other enquiries <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </section>
       </div>
+      <StudioReel />
     </main>
   );
 }

@@ -17,7 +17,11 @@ test('the tech hostname serves Software Solutions directly at its root', async (
   ]);
   expect(techHeader.find('.pg-navbar > a').attr('href')).toBe('/');
   expect(techHeader.find('.pg-navbar > button').attr('aria-label')).toBe('Discuss your project');
-  expect(techSite('main h1').text()).toBe('Custom software for complex operations');
+  expect(techSite('main h1').text()).toBe('Complex software, made human.');
+  if (process.env.CI) {
+    expect(techSite('main').text()).not.toMatch(/ISO 9001|ISO 27001|143%|in-house in Brisbane/);
+    expect(techSite('main img[alt*="AWS Select"]')).toHaveLength(0);
+  }
   expect(techSite('#billing h2').text()).toBe('Supplier invoicing and billing');
   expect(techSite('main').text()).not.toMatch(/\bstartups?\b/i);
   expect(techSite('footer h2').map((_, heading) => techSite(heading).text()).get()).toEqual([
@@ -76,7 +80,7 @@ test('tech solutions helps visitors choose a starting point and reach the enquir
   await expect(page.locator('#questions a')).toHaveAttribute('href', '/faqs');
   await expect(page.locator('#project > a')).toHaveAttribute('href', '/contact');
   await expect(page.locator('main').getByRole('link', { name: 'Book a discovery call', exact: true })).toHaveAttribute('href', '/schedule-project');
-  await page.getByRole('link', { name: 'Discuss your workflow' }).click();
+  await page.getByRole('link', { name: 'Get in touch', exact: true }).click();
   await expect(page).toHaveURL(/\/contact\?topic=project$/);
   await expect(page.getByLabel('Your reply email')).toBeVisible();
   await expect(page.getByLabel('What is your message about?')).toHaveValue('project');
@@ -194,6 +198,18 @@ test('the call form sends a local date and time and waits for confirmed delivery
   await expect(page.getByLabel('Preferred time (your local time)')).toHaveValue('14:30');
   await requestCall.click();
   await expect(page.getByRole('status')).toContainText('We’ll reply by email to confirm a time.');
+});
+
+test('the reel respects reduced motion and only plays on request', async ({ page }) => {
+  await page.goto('/tech-solutions');
+  const reel = page.getByRole('region', { name: 'Made By Playground Tech' });
+  await reel.scrollIntoViewIfNeeded();
+  const movie = reel.locator('video');
+  await expect(movie).toHaveJSProperty('paused', true);
+  await reel.getByRole('button', { name: 'Play showreel' }).click();
+  await expect.poll(() => movie.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+  await reel.getByRole('button', { name: 'Pause showreel' }).click();
+  await expect(movie).toHaveJSProperty('paused', true);
 });
 
 test('the saved service animation is not displayed on the page', async ({ page }) => {
